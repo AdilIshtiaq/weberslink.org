@@ -1218,9 +1218,9 @@ function enhanceHome(html) {
   if (!html.includes('hreflang="x-default"')) html = html.replace(canon, () => `${canon}\n${headExtra(SITE + "/")}`);
   if (!html.includes('class="skip"')) html = html.replace(/<body>/, `<body>\n${SKIP}`);
   html = html.replace(/<meta name="google-adsense-account"[^>]*>\n?/, "").replace(/<script async src="https:\/\/pagead2\.googlesyndication\.com[^>]*><\/script>\n?/, "");
-  // Homepage: verification tag plus the AdSense code snippet in <head>, which Google checks when verifying the site.
-  // To keep Auto ads off the homepage, add a page exclusion for weberslink.org/ in AdSense (Ads -> Auto ads -> Page exclusions).
-  if (ADSENSE) html = html.replace(canon, () => `${canon}\n${adsMeta().trim()}\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>`);
+  // Homepage: only the AdSense verification meta tag, no ad script (it cost ~200 KB and 11 requests on the page that sells the service).
+  // The ad script loads on guides and plugin pages only. To bring the script back for Google's site check, add it back here.
+  if (ADSENSE) html = html.replace(canon, () => `${canon}\n${adsMeta().trim()}`);
   html = html.replace(/<main>/, '<main id="main">');
   const re = /<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/;
   const m = html.match(re);
@@ -1254,9 +1254,9 @@ write("/about", render(require("./content/about")).replace('<div class="wrap pro
 write("/work/", render({
   path: "/work/", type: "hub", kicker: "Our work",
   title: "Our Work: Automation, AI Agents, Software, Websites & CMS | WebersLink",
-  description: "Real projects built by the WebersLink team: an email outreach automation engine, an online booking platform and an AI chat assistant, designed, built and run in-house.",
-  h1: "Real projects. <em>Built in-house.</em>",
-  lead: "Automation, AI agents and software we designed, built and run ourselves. Filter by service, then open a project for the full story.",
+  description: "Real projects by the WebersLink team: websites and online stores for a handyman company, a custom home builder, an eyewear shop and a medical equipment manufacturer, plus our own outreach engine, booking platform and AI chat assistant.",
+  h1: "Real projects. <em>Live today.</em>",
+  lead: "Websites and online stores we built for clients, and the software and AI agents we designed, built and run ourselves. Filter by service, then open a project for the full story.",
   card: { title: "Our work" },
   heroCta: `<div class="hero-cta"><a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="work-hero">Book a free call →</a><a href="/#services" class="btn btn-ghost">See our services</a></div>`,
   body: `<div class="pj-filter" role="group" aria-label="Filter projects by service">
@@ -1273,22 +1273,22 @@ PROJECTS.filter((pj) => pj.detail).forEach((pj) => {
   const svcLinks = pj.services.map((id) => SVC_BY_ID[id].href);
   write(`/work/${pj.slug}`, render({
     path: `/work/${pj.slug}`, type: "project", kicker: pj.type,
-    title: `${pj.name}: ${pj.type.split(" · ")[0]} | WebersLink`,
+    title: d.title || `${pj.name}: ${pj.type.split(" · ")[0]} | WebersLink`,
     description: pj.blurb,
     h1: d.h1, lead: d.lead,
     card: { title: pj.name },
     crumbs: [["Our work", "/work/"]],
     heroCta: `<div class="hero-cta"><a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="project-${pj.slug}">Build something like this →</a>${pj.live ? `<a href="${pj.live}" class="btn btn-ghost" target="_blank" rel="noopener">Visit the live site ↗</a>` : `<a href="/work/" class="btn btn-ghost">All projects</a>`}</div>`,
     body: `
-<div class="pj-meta"><div><small>Services</small>${pj.services.map((id) => `<a href="${SVC_BY_ID[id].href}">${esc(SVC_BY_ID[id].name)}</a>`).join("")}</div><div><small>Built with</small>${pj.stack.map((t) => `<span>${esc(t)}</span>`).join("")}</div></div>
+<div class="pj-meta"><div><small>Services</small>${pj.services.map((id) => `<a href="${SVC_BY_ID[id].href}">${esc(SVC_BY_ID[id].name)}</a>`).join("")}</div><div><small>${esc(pj.stackLabel || "Built with")}</small>${pj.stack.map((t) => `<span>${esc(t)}</span>`).join("")}</div></div>
 ${d.gallery.map(([src, cap, w, h]) => `<figure class="svc-fig${h > w ? " svc-fig-tall" : ""}"><img src="${src}" alt="${esc(cap)}" width="${w}" height="${h}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join("\n")}
-<h2>The challenge</h2>
+<h2>${esc(d.challengeH || "The challenge")}</h2>
 <p>${esc(d.challenge)}</p>
 <h2>What we built</h2>
 <ul>
 ${d.built.map((b) => `  <li>${esc(b)}</li>`).join("\n")}
 </ul>
-<h2>The result</h2>
+<h2>${esc(d.outcomeH || "The result")}</h2>
 <p>${esc(d.outcome)}</p>
 ${d.quote ? `<blockquote class="pj-quote"><p>“${esc(d.quote[0])}”</p><cite>${esc(d.quote[1])}</cite></blockquote>` : ""}
 <p class="pj-next"><a href="/work/">← All projects</a></p>`,
@@ -1349,7 +1349,7 @@ ${GUIDES.map((p) => llmLink(p.path, p.card.title, p.description)).join("\n")}
 - [About WebersLink](${SITE}/about): Who we are, where we work (United Kingdom, United States, Lahore Pakistan) and how we work.
 
 ## Our work
-- [All projects](${SITE}/work/): Automation, AI agent and software projects by the WebersLink team.
+- [All projects](${SITE}/work/): Client websites and online stores, plus automation, AI agent and software projects by the WebersLink team.
 ${PROJECTS.filter((pj) => pj.detail).map((pj) => llmLink(`/work/${pj.slug}`, pj.name, pj.blurb)).join("\n")}
 
 ## Free resources
