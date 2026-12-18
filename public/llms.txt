@@ -2,15 +2,6 @@
 
 > WebersLink is an in-house tech team for growing businesses. We design, build and look after software, websites, mobile apps, AI automation and workflow automation, and provide forward deployed engineers who work inside our clients' businesses. We work with clients in the United Kingdom and the United States, with our engineering team in Lahore, Pakistan. Monthly plans are month-to-month; projects get a fixed quote after a free 20-minute call.
 
-## Offers
-- [Lead Command Center](https://weberslink.org/offers/lead-command-center): A conversion website, an AI assistant on your site and WhatsApp, and estimates booked straight into your calendar. Built in-house by WebersLink for contractors and home-service businesses. Live in 2–3 weeks.
-- [Follow-Up Engine](https://weberslink.org/offers/follow-up-engine): Automatic follow-up on every lead and quote, plus Google review requests after every job. Built in-house by WebersLink for contractors and service businesses. Included in the Lead System.
-- [Local Growth Engine](https://weberslink.org/offers/local-growth-engine): Local SEO, service-area pages, Google Business Profile management and Google & Meta ads, on top of the Lead System. Built in-house by WebersLink. Month-to-month, plain-English monthly reporting.
-- [AI Workflow Agents](https://weberslink.org/offers/ai-workflow-agents): AI agents that take over repeat customer and admin tasks inside your real workflow: answering, updating your CRM and calendar, and handing over to a person when needed. Built in-house by WebersLink.
-- [Knowledge Assistant](https://weberslink.org/offers/knowledge-assistant): An AI assistant trained on your price lists, policies and procedures, so your team and customers get answers from your own documents. Built in-house by WebersLink, with privacy set up properly.
-- [AI Team Rollout](https://weberslink.org/offers/ai-team-rollout): We set up AI tools for your team, write the rules for what goes in, and train people on the tasks they do every day. Built and delivered in-house by WebersLink.
-- [Document & Admin Automation](https://weberslink.org/offers/document-automation): Automation that reads your emails, forms and PDFs, pulls out the details, and puts them where they belong, with a review step for anything unclear. Built in-house by WebersLink.
-
 ## Services
 - [Software Development](https://weberslink.org/services/software-development): Custom software, internal tools, customer portals and SaaS products with AI built in. Designed, built and looked after by one in-house team, for businesses in the US, UK and Europe.
 - [App Development](https://weberslink.org/services/app-development): iOS and Android app development for customers and staff: one codebase where it makes sense, AI features built in, and a team that stays after launch. For businesses in the US, UK and Europe.
@@ -20,16 +11,12 @@
 - [Automation](https://weberslink.org/services/automation): Business and workflow automation: connect your website, email, CRM, calendar and spreadsheets so follow-ups, data entry and reports happen on their own. Built and looked after by one in-house team.
 - [SEO for Service Businesses](https://weberslink.org/services/seo): SEO for service businesses and contractors in the US and Europe: technical SEO, local SEO, Google Business Profile, content and links that bring in enquiries.
 - [WooCommerce & E-commerce](https://weberslink.org/services/ecommerce): WooCommerce store design and development for small brands: product variations, payments, WhatsApp ordering, fast checkout and SEO. See our live store work.
-- [Website Redesign](https://weberslink.org/services/website-redesign): Website redesign for small businesses with outdated or underperforming sites. We audit first, keep what works, protect your SEO and rebuild for speed and conversions.
 - [AI Voice & Chat Agents](https://weberslink.org/services/ai-voice-agents): An AI receptionist that answers your phone calls, website chat and WhatsApp 24/7, answers questions about your services and books appointments into your calendar. For businesses in the US, UK and Europe.
 - [Forward Deployed Engineers](https://weberslink.org/services/forward-deployed-engineers): Forward deployed engineers (FDE) from WebersLink work inside your business to build and run software, web, apps, AI and automation. One dedicated team, month-to-month, for businesses in the US, UK and Europe.
-- [CMS Design & Development](https://weberslink.org/services/cms-development): Custom CMS websites your team can update without a developer: branded WordPress or headless CMS builds, easy page blocks, SEO fields, roles and content migration. From $1,490.
 - [WooCommerce Sales Recovery Pilot](https://weberslink.org/woocommerce): Free 14-day pilot for WooCommerce stores: an AI shopping assistant that answers shoppers 24/7, automatic abandoned-cart follow-up, and mobile speed fixes. Set up in 48 hours.
 
 ## Industries
-- [Contractors & Home Services](https://weberslink.org/industries/contractors): Contractor website design for roofers, remodelers, plumbers, HVAC and handyman businesses. Quote forms, service-area pages, reviews and AI that books jobs 24/7.
-- [Home Builders & Construction](https://weberslink.org/industries/home-builders): Website design for custom home builders, design-build firms and construction companies. Portfolio galleries, 3D walkthroughs, process pages and qualified project inquiries.
-- [Accounting & Professional Services](https://weberslink.org/industries/professional-services): Websites for accounting firms, tax advisors, consultants and IT companies. Clear service pages, credibility, client portals and booking that converts visitors into consultations.
+- [Contractors & Home Builders](https://weberslink.org/industries/contractors): Website design for contractors, home service companies and home builders: roofers, remodelers, plumbers, HVAC, handyman and design-build firms. Quote forms, service-area pages, project galleries, reviews and AI that books jobs 24/7.
 - [Manufacturers & B2B Suppliers](https://weberslink.org/industries/manufacturers): Website design for manufacturers and B2B suppliers: product catalogues, certifications, spec sheets and inquiry flows that generate qualified RFQs from buyers.
 
 ## Guides

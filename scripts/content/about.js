@@ -2,7 +2,7 @@
 module.exports = {
   path: "/about",
   type: "hub",
-  title: "About WebersLink: Your In-house Tech Team | UK, USA & Lahore",
+  title: "About WebersLink: An In-house Tech Team | UK, USA & Lahore",
   description: "WebersLink is an in-house tech team building software, websites, apps, AI automation and workflow automation for businesses in the United Kingdom, the United States and beyond, with engineering in Lahore, Pakistan.",
   kicker: "About us",
   h1: "One team that builds <em>and stays.</em>",

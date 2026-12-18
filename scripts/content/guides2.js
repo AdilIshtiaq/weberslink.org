@@ -327,7 +327,7 @@ module.exports = [
     lead: "WordPress runs a huge share of the web. Headless CMS platforms promise speed and flexibility. Here's what the difference actually is, in plain English, and how to choose.",
     card: { title: "Headless CMS vs WordPress", blurb: "How they differ, what they cost and which suits your business." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/cms-development", "/blog/how-to-choose-a-cms", "/blog/wordpress-vs-custom-website", "/plugins/"],
+    related: ["/services/web-design", "/blog/how-to-choose-a-cms", "/blog/wordpress-vs-custom-website", "/plugins/"],
     body: `
 <h2>First, what is a CMS?</h2>
 <p>A content management system (CMS) is the editing screen behind a website, where you change text, images, pages and blog posts without touching code. Every CMS stores your content and lets you edit it. The difference between a traditional CMS like WordPress and a headless CMS is what happens next: how that content becomes the website visitors see.</p>
@@ -374,7 +374,7 @@ module.exports = [
 <p><strong>"WordPress is insecure."</strong> Most problems come from out-of-date plugins and weak passwords, not WordPress itself. Keeping things updated and adding sensible hardening goes a long way. <strong>"Headless is always faster."</strong> A badly built headless site can be slow too; a well-built WordPress site can be very fast. <strong>"Headless is only for big companies."</strong> It's increasingly used by smaller teams, but the build cost is still higher.</p>
 
 <h2>Our recommendation</h2>
-<p>For most small and growing businesses, a well-built WordPress site is the practical choice: affordable, flexible and easy for your team to update. Choose headless when you have a specific reason, such as performance, multi-channel content or a custom app. We build both, and we design editing screens your team can't break. See our <a href="/services/cms-development">CMS design and development</a> service, or browse our <a href="/plugins/">free WordPress plugins</a>.</p>
+<p>For most small and growing businesses, a well-built WordPress site is the practical choice: affordable, flexible and easy for your team to update. Choose headless when you have a specific reason, such as performance, multi-channel content or a custom app. We build both, and we design editing screens your team can't break. See our <a href="/services/web-design">CMS design and development</a> service, or browse our <a href="/plugins/">free WordPress plugins</a>.</p>
 `,
     faqs: [
       ["Can I move from WordPress to a headless CMS later?", "Yes. Content can be exported and moved, and redirects keep your Google rankings. It's a project, so plan it rather than doing it in a rush."],
