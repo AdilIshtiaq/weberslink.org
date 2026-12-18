@@ -5,7 +5,7 @@
   --bone:#f2f0ea; --red:#d9251c; --red-bright:#ff3b2e; --red-deep:#b0231d; --glow:#1d0c0a;
   --line-d:rgba(255,255,255,.09); --line-l:rgba(0,0,0,.09);
   --radius:14px; --ease:cubic-bezier(.2,.7,.2,1);
-  --sans:'Inter',system-ui,-apple-system,sans-serif; --serif:'Instrument Serif',Georgia,serif; --mono:'JetBrains Mono',ui-monospace,monospace;
+  --sans:'Inter',system-ui,-apple-system,sans-serif; --serif:'Instrument Serif',Georgia,serif; --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
 }
 .dark,.hero,.clients,.marquee,footer,.nav,.sticky-cta,.legal{--grey-5:#8f8c88}
 *{box-sizing:border-box;margin:0;padding:0}
