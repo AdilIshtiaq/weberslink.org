@@ -155,20 +155,6 @@
   }
   if (callForm) submitLead(callForm, 'call');
   var auditForm = $('#auditForm'); if (auditForm) submitLead(auditForm, 'audit');
-
-  // ---------- Lazy-load the 3D hero after the page has painted ----------
-  var canvas = $('#scene');
-  var lite = window.innerWidth < 860 || (navigator.connection && navigator.connection.saveData) || (navigator.hardwareConcurrency && navigator.hardwareConcurrency <= 2);
-  if (lite) document.documentElement.classList.add('lite-3d');
-  if (canvas && !reduce && !lite) {
-    var start = function () {
-      var s = document.createElement('script'); s.src = '/vendor/three.min.js';
-      s.onload = function () { var h = document.createElement('script'); h.src = '/assets/hero3d.js'; document.body.appendChild(h); };
-      document.body.appendChild(s);
-    };
-    var idle = function () { ('requestIdleCallback' in window) ? requestIdleCallback(start, { timeout: 2500 }) : setTimeout(start, 1200); };
-    if (document.readyState === 'complete') idle(); else window.addEventListener('load', idle);
-  }
 })();
 
 
