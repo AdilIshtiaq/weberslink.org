@@ -3,25 +3,27 @@ module.exports = {
   path: "/about",
   type: "hub",
   title: "About WebersLink: Your In-house Tech Team | UK, USA & Lahore",
-  description: "WebersLink is an in-house tech team building automation, AI voice and chat agents, websites, software and CMS sites for businesses in the United Kingdom, the United States and beyond, with engineering in Lahore, Pakistan.",
+  description: "WebersLink is an in-house tech team building software, websites, apps, AI automation and workflow automation for businesses in the United Kingdom, the United States and beyond, with engineering in Lahore, Pakistan.",
   kicker: "About us",
   h1: "One team that builds <em>and stays.</em>",
-  lead: "WebersLink is an in-house tech team for growing businesses. We design, build and look after the automation, AI agents, websites, software and CMS sites our clients run on, working with businesses in the United Kingdom and the United States from our engineering base in Lahore, Pakistan.",
+  lead: "WebersLink is an in-house tech team for growing businesses. We design, build and look after the software, websites, apps, AI agents and automation our clients run on, working with businesses in the United Kingdom and the United States from our engineering base in Lahore, Pakistan.",
   card: { title: "About WebersLink" },
   heroCta: `<div class="hero-cta"><a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="about-hero">Book a free call →</a><a href="/work/" class="btn btn-ghost">See our work</a></div>`,
   body: `
 <h2>Who we are</h2>
 <p>WebersLink started with a simple observation: most small and growing businesses don't need a big agency or a room full of freelancers. They need one dependable team that understands how their business works, builds the right tools, and is still there when something needs changing next month.</p>
 <p>That is what we are. The same engineers who plan your project build it, connect it to the tools you already use, and keep improving it afterwards. You always know who to ask, and nothing gets lost in a hand-off.</p>
+<p><strong>Owner:</strong> Adil Ishtiaq</p>
 
 <h2>What we do</h2>
-<p>We focus on five things, and we explain each of them in plain words:</p>
+<p>We focus on six things, and we explain each of them in plain words:</p>
 <ul>
+  <li><a href="/services/software-development"><strong>Software development</strong></a>: custom software, internal tools, customer portals and SaaS products, with AI built in.</li>
+  <li><a href="/services/web-design"><strong>Web development</strong></a>: fast websites, online stores and web apps built to turn visitors into enquiries.</li>
+  <li><a href="/services/app-development"><strong>App development</strong></a>: iOS and Android apps for customers and staff.</li>
+  <li><a href="/services/ai-automation"><strong>AI automation</strong></a>: AI chat and voice agents and knowledge assistants that answer, book and follow up, with a person stepping in when it matters.</li>
   <li><a href="/services/automation"><strong>Automation</strong></a>: software that does repetitive work for you, such as reading emails and forms, updating your CRM, sending follow-ups and building reports.</li>
-  <li><a href="/services/ai-voice-agents"><strong>AI voice and chat agents</strong></a>: an AI receptionist that answers calls, website chat and WhatsApp, answers questions and books appointments.</li>
-  <li><a href="/services/in-house-tech-team"><strong>In-house tech team</strong></a>: your own engineering team, month to month, without recruiting.</li>
-  <li><a href="/services/web-design"><strong>Web and software development</strong></a>: fast websites, web apps, portals, dashboards and online stores.</li>
-  <li><a href="/services/cms-development"><strong>CMS design and development</strong></a>: websites your team can update without calling a developer, on WordPress or a headless CMS.</li>
+  <li><a href="/services/forward-deployed-engineers"><strong>Forward deployed engineers</strong></a>: engineers embedded in your business to build and run all of the above, month to month, without recruiting.</li>
 </ul>
 
 <h2>Where we work</h2>

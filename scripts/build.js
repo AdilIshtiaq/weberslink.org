@@ -58,13 +58,14 @@ const SERVICES = pages.filter((p) => p.type === "service");
 const INDUSTRIES = pages.filter((p) => p.type === "industry");
 const GUIDES = pages.filter((p) => p.type === "guide");
 
-// The five main services, shown in the header menu (each links to its own page) and on the homepage (#svc-<id>).
+// The six core services, shown in the header menu (each links to its own page) and on the homepage.
 const MAIN_SERVICES = [
-  { id: "automation", href: "/services/automation", name: "Automation", line: "Software that does your repetitive work" },
-  { id: "voice", href: "/services/ai-voice-agents", name: "AI Voice & Chat Agents", line: "An AI receptionist for calls and chat, 24/7" },
-  { id: "inhouse", href: "/services/in-house-tech-team", name: "In-house Tech Team", line: "Your own engineers, without hiring" },
-  { id: "web", href: "/services/web-design", name: "Web & Software Development", line: "Websites, web apps and custom software" },
-  { id: "cms", href: "/services/cms-development", name: "CMS Design & Development", line: "A website your team can update itself" },
+  { id: "software", href: "/services/software-development", name: "Software Development", line: "Custom software, internal tools and SaaS" },
+  { id: "web", href: "/services/web-design", name: "Web Development", line: "Fast websites, stores and web apps" },
+  { id: "app", href: "/services/app-development", name: "App Development", line: "iOS and Android apps with AI built in" },
+  { id: "ai", href: "/services/ai-automation", name: "AI Automation", line: "AI agents that answer, book and follow up" },
+  { id: "automation", href: "/services/automation", name: "Automation", line: "Workflows that run without you" },
+  { id: "fde", href: "/services/forward-deployed-engineers", name: "Forward Deployed Engineers", line: "Engineers embedded in your business" },
 ];
 
 // ---------- Projects (real work only; see scripts/content/projects.js) ----------
@@ -85,9 +86,9 @@ const projectCard = (pj, loc) => `<a class="pj" href="${projectHref(pj)}" data-s
 </a>`;
 // Which projects appear on each service page.
 const SERVICE_PROJECTS = {
-  "/services/automation": "automation", "/services/ai-voice-agents": "voice", "/services/ai-chatbots": "voice",
-  "/services/in-house-tech-team": "inhouse", "/services/web-design": "web", "/services/website-redesign": "web",
-  "/services/ecommerce": "web", "/services/cms-development": "cms",
+  "/services/automation": "automation", "/services/ai-voice-agents": "ai", "/services/ai-chatbots": "ai", "/services/ai-automation": "ai",
+  "/services/forward-deployed-engineers": "fde", "/services/web-design": "web", "/services/website-redesign": "web",
+  "/services/ecommerce": "web", "/services/cms-development": "web", "/services/software-development": "software", "/services/app-development": "app",
 };
 const projectsSection = (id, loc) => {
   const list = PROJECTS.filter((pj) => pj.services.includes(id));
@@ -113,9 +114,8 @@ function nav(cls = "nav scrolled", logoHref = "/") {
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <div class="nav-dd"><a href="/#services" class="dd-t">Services <i aria-hidden="true"></i></a><div class="dd-menu dd-svc">${MAIN_SERVICES.map((m, i) => `<a href="${m.href}"><b>0${i + 1}</b><span>${esc(m.name)}<small>${esc(m.line)}</small></span></a>`).join("")}<a href="/services/" class="dd-all">All services →</a></div></div>
       <a href="/work/">Work</a>
-      <a href="https://clip.weberslink.org/">Video clips</a>
-      <a href="/plugins/">Free plugins</a>
       <a href="/blog/">Guides</a>
+      <a href="/about">About</a>
       <a href="/contact">Contact</a>
     </nav>
     <div class="nav-cta"><a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="nav">Book a free call</a></div>
@@ -131,24 +131,20 @@ const SOCIAL = [
 const SAME_AS = SOCIAL.map((s) => s.url);
 
 function footer() {
-  const col = (title, list) =>
-    `<div class="fcol"><h2>${title}</h2>${list.map((p) => `<a href="${p.path}">${esc(p.card.title)}</a>`).join("")}</div>`;
   return `<footer>
   <div class="wrap">
     <div class="foot-cols">
       <div class="fcol fcol-brand">
         <a href="/" class="logo"><img class="logo-img" src="/assets/logo.png" alt="WebersLink" width="196" height="32"></a>
-        <p>Your in-house tech team: automation, AI voice and chat agents, websites, software and CMS. For businesses in the US, UK &amp; Europe.</p>
+        <p>Your in-house tech team: software, web, apps, AI automation and forward deployed engineers. For businesses in the US, UK &amp; Europe.</p>
         <a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="footer">Book a free call</a>
         <div class="social">${SOCIAL.map((s) => `<a href="${s.url}" target="_blank" rel="noopener me" aria-label="WebersLink on ${s.name}" title="${s.name}" data-track="Social" data-loc="${s.name}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">${s.icon}</svg></a>`).join("")}</div>
       </div>
-      ${col("Offers", OFFERS)}
-      ${col("Services", SERVICES)}
-      ${col("Industries", INDUSTRIES)}
-      ${col("Guides", GUIDES.slice(0, 5))}
+      <div class="fcol"><h2>Services</h2>${MAIN_SERVICES.map((m) => `<a href="${m.href}">${esc(m.name)}</a>`).join("")}</div>
+      <div class="fcol"><h2>Company</h2><a href="/about">About</a><a href="/work/">Our work</a><a href="/blog/">Guides</a><a href="/plugins/">Free plugins</a><a href="/contact">Contact</a></div>
     </div>
     <div class="foot-big" aria-hidden="true">WebersLink</div>
-    <div class="copy"><span>© <span id="yr">${new Date().getFullYear()}</span> WebersLink · United Kingdom · United States · Lahore, Pakistan</span><span><a href="/about">About</a> · <a href="/plugins/">Plugins</a> · <a href="/privacy">Privacy</a> · <a href="mailto:hassan@weberslink.org">hassan@weberslink.org</a></span></div>
+    <div class="copy"><span>© <span id="yr">${new Date().getFullYear()}</span> WebersLink · United Kingdom · United States · Lahore, Pakistan</span><span><a href="/privacy">Privacy</a> · <a href="mailto:hassan@weberslink.org">hassan@weberslink.org</a> · <a href="/admin/outreach" rel="nofollow">Dashboard</a></span></div>
   </div>
 </footer>`;
 }
@@ -259,8 +255,8 @@ ${headExtra(url)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=6">
-<link rel="stylesheet" href="/assets/v2.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/v2.css?v=14">
 ${adsMeta()}${adsScript(p)}<script type="application/ld+json">
 ${schema(p)}
 </script>
@@ -343,7 +339,7 @@ ${related.map((r) => `      <a class="rel" href="${r.path}"><span class="rel-k">
 ${footer()}
 ${stickyCta()}
 <script src="/config.js"></script>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=5" defer></script>
 <script src="/assets/chat-widget.js" defer></script>
 </body>
 </html>
@@ -385,8 +381,8 @@ ${headExtra(url, p.noindex)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=6">
-<link rel="stylesheet" href="/assets/v2.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/v2.css?v=14">
 ${adsMeta()}
 <script type="application/ld+json">
 ${schema(p)}
@@ -401,7 +397,7 @@ ${main}
 ${footer()}
 ${stickyCta()}
 <script src="/config.js"></script>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=5" defer></script>
 <script src="/assets/chat-widget.js" defer></script>
 </body>
 </html>
@@ -434,7 +430,7 @@ function renderOffer(o) {
       <a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="${o.path}">Book a free call →</a>
       <a href="/#audit" class="btn btn-ghost" data-track="Audit CTA" data-loc="${o.path}">Get a free website audit</a>
     </div>
-    <p class="cta-note">${esc(o.price)} · ${esc(o.timeline || "Live in 2–3 weeks")}</p>
+    <p class="cta-note">${esc(o.timeline || "Live in 2–3 weeks")}</p>
   </div>
 </section>
 
@@ -533,7 +529,7 @@ ${stats.map((s) => `      <div class="stat"><b class="stat-n"${/^\d+$/.test(s[0]
 }
 
 function offersHub() {
-  const card = (o) => `      <a class="offer-card" href="${o.path}"><span class="offer-n">SYS/${o.n}</span><h2>${esc(o.name)}</h2><p class="offer-for">${esc(o.for)}</p><p>${esc(o.cardLine)}</p><ul>${o.cardPoints.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><span class="offer-price">${esc(o.price)}</span><span class="rel-go">See the system →</span></a>`;
+  const card = (o) => `      <a class="offer-card" href="${o.path}"><span class="offer-n">SYS/${o.n}</span><h2>${esc(o.name)}</h2><p class="offer-for">${esc(o.for)}</p><p>${esc(o.cardLine)}</p><ul>${o.cardPoints.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><span class="rel-go">See the system →</span></a>`;
   const core = OFFERS.slice(0, 3), more = OFFERS.slice(3);
   const main = `<section class="page-hero offer-hero">
   <div class="hero-grid" aria-hidden="true"></div>
@@ -621,11 +617,11 @@ function write(urlPath, html) {
 pages.forEach((p) => write(p.path, render(p)));
 write("/services/", hub({
   path: "/services/", kicker: "Services",
-  title: "Web Design, AI Chatbot & SEO Services | WebersLink",
-  description: "Website design, AI chatbots, lead automation, SEO and e-commerce for service businesses in the US and Europe. Fixed prices, booked-call focused.",
-  h1: "Services built to get you <em>booked clients.</em>",
-  lead: "Every service we offer has one job: turn more of your visitors into enquiries, calls and paying clients.",
-  items: SERVICES,
+  title: "Software, Web, App, AI Automation & FDE Services | WebersLink",
+  description: "Software development, web development, app development, AI automation, workflow automation and forward deployed engineers for businesses in the US, UK and Europe. One in-house team that builds and runs it.",
+  h1: "Six services. <em>One team that stays.</em>",
+  lead: "Software, web, apps, AI automation, automation and forward deployed engineers, built and looked after by the same people. Below them are the specialist services we're asked for most.",
+  items: [...MAIN_SERVICES.map((m) => SERVICES.find((p) => p.path === m.href)).filter(Boolean), ...SERVICES.filter((p) => !MAIN_SERVICES.some((m) => m.href === p.path))],
 }));
 write("/industries/", hub({
   path: "/industries/", kicker: "Industries",
@@ -1218,9 +1214,9 @@ function enhanceHome(html) {
   if (!html.includes('hreflang="x-default"')) html = html.replace(canon, () => `${canon}\n${headExtra(SITE + "/")}`);
   if (!html.includes('class="skip"')) html = html.replace(/<body>/, `<body>\n${SKIP}`);
   html = html.replace(/<meta name="google-adsense-account"[^>]*>\n?/, "").replace(/<script async src="https:\/\/pagead2\.googlesyndication\.com[^>]*><\/script>\n?/, "");
-  // Homepage: verification tag plus the AdSense code snippet in <head>, which Google checks when verifying the site.
-  // To keep Auto ads off the homepage, add a page exclusion for weberslink.org/ in AdSense (Ads -> Auto ads -> Page exclusions).
-  if (ADSENSE) html = html.replace(canon, () => `${canon}\n${adsMeta().trim()}\n<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${ADSENSE}" crossorigin="anonymous"></script>`);
+  // Homepage: only the AdSense verification meta tag, no ad script (it cost ~200 KB and 11 requests on the page that sells the service).
+  // The ad script loads on guides and plugin pages only. To bring the script back for Google's site check, add it back here.
+  if (ADSENSE) html = html.replace(canon, () => `${canon}\n${adsMeta().trim()}`);
   html = html.replace(/<main>/, '<main id="main">');
   const re = /<script type="application\/ld\+json">\s*([\s\S]*?)\s*<\/script>/;
   const m = html.match(re);
@@ -1229,8 +1225,8 @@ function enhanceHome(html) {
     const biz = { ...(prev["@graph"] ? prev["@graph"].find((n) => n["@type"] === "ProfessionalService") : prev) };
     delete biz["@context"];
     biz["@id"] = SITE + "/#business";
-    biz.description = "Forward-deployed engineers who build and run AI assistants, workflow automation, websites, lead response and reporting in-house for businesses in the US, UK and Europe.";
-    biz.knowsAbout = ["AI assistants and agents", "Workflow automation", "Web design and development", "Lead response and follow-up", "Local SEO", "WordPress", "E-commerce"];
+    biz.description = "Software development, web development, app development, AI automation, workflow automation and forward deployed engineers, built and run in-house for businesses in the US, UK and Europe.";
+    biz.knowsAbout = ["Software development", "Web development", "Mobile app development", "AI automation and AI agents", "Workflow automation", "Forward deployed engineering", "WordPress", "E-commerce"];
     biz.areaServed = ["United States", "United Kingdom", "Europe"];
     biz.availableLanguage = "English";
     const faqSec = (html.match(/<section class="white pad" id="faq">[\s\S]*?<\/section>/) || [""])[0];
@@ -1254,9 +1250,9 @@ write("/about", render(require("./content/about")).replace('<div class="wrap pro
 write("/work/", render({
   path: "/work/", type: "hub", kicker: "Our work",
   title: "Our Work: Automation, AI Agents, Software, Websites & CMS | WebersLink",
-  description: "Real projects built by the WebersLink team: an email outreach automation engine, an online booking platform and an AI chat assistant, designed, built and run in-house.",
-  h1: "Real projects. <em>Built in-house.</em>",
-  lead: "Automation, AI agents and software we designed, built and run ourselves. Filter by service, then open a project for the full story.",
+  description: "Real projects by the WebersLink team: websites and online stores for a handyman company, a custom home builder, an eyewear shop and a medical equipment manufacturer, plus our own outreach engine, booking platform and AI chat assistant.",
+  h1: "Real projects. <em>Live today.</em>",
+  lead: "Websites and online stores we built for clients, and the software and AI agents we designed, built and run ourselves. Filter by service, then open a project for the full story.",
   card: { title: "Our work" },
   heroCta: `<div class="hero-cta"><a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="work-hero">Book a free call →</a><a href="/#services" class="btn btn-ghost">See our services</a></div>`,
   body: `<div class="pj-filter" role="group" aria-label="Filter projects by service">
@@ -1273,22 +1269,22 @@ PROJECTS.filter((pj) => pj.detail).forEach((pj) => {
   const svcLinks = pj.services.map((id) => SVC_BY_ID[id].href);
   write(`/work/${pj.slug}`, render({
     path: `/work/${pj.slug}`, type: "project", kicker: pj.type,
-    title: `${pj.name}: ${pj.type.split(" · ")[0]} | WebersLink`,
+    title: d.title || `${pj.name}: ${pj.type.split(" · ")[0]} | WebersLink`,
     description: pj.blurb,
     h1: d.h1, lead: d.lead,
     card: { title: pj.name },
     crumbs: [["Our work", "/work/"]],
     heroCta: `<div class="hero-cta"><a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="project-${pj.slug}">Build something like this →</a>${pj.live ? `<a href="${pj.live}" class="btn btn-ghost" target="_blank" rel="noopener">Visit the live site ↗</a>` : `<a href="/work/" class="btn btn-ghost">All projects</a>`}</div>`,
     body: `
-<div class="pj-meta"><div><small>Services</small>${pj.services.map((id) => `<a href="${SVC_BY_ID[id].href}">${esc(SVC_BY_ID[id].name)}</a>`).join("")}</div><div><small>Built with</small>${pj.stack.map((t) => `<span>${esc(t)}</span>`).join("")}</div></div>
+<div class="pj-meta"><div><small>Services</small>${pj.services.map((id) => `<a href="${SVC_BY_ID[id].href}">${esc(SVC_BY_ID[id].name)}</a>`).join("")}</div><div><small>${esc(pj.stackLabel || "Built with")}</small>${pj.stack.map((t) => `<span>${esc(t)}</span>`).join("")}</div></div>
 ${d.gallery.map(([src, cap, w, h]) => `<figure class="svc-fig${h > w ? " svc-fig-tall" : ""}"><img src="${src}" alt="${esc(cap)}" width="${w}" height="${h}" loading="lazy"><figcaption>${esc(cap)}</figcaption></figure>`).join("\n")}
-<h2>The challenge</h2>
+<h2>${esc(d.challengeH || "The challenge")}</h2>
 <p>${esc(d.challenge)}</p>
 <h2>What we built</h2>
 <ul>
 ${d.built.map((b) => `  <li>${esc(b)}</li>`).join("\n")}
 </ul>
-<h2>The result</h2>
+<h2>${esc(d.outcomeH || "The result")}</h2>
 <p>${esc(d.outcome)}</p>
 ${d.quote ? `<blockquote class="pj-quote"><p>“${esc(d.quote[0])}”</p><cite>${esc(d.quote[1])}</cite></blockquote>` : ""}
 <p class="pj-next"><a href="/work/">← All projects</a></p>`,
@@ -1331,7 +1327,7 @@ const oneLine = (t) => strip(String(t)).replace(/\s+/g, " ").trim();
 const llmLink = (p, name, desc) => `- [${oneLine(name)}](${SITE}${p}): ${oneLine(desc)}`;
 fs.writeFileSync(path.join(PUBLIC, "llms.txt"), `# WebersLink
 
-> WebersLink is an in-house tech team for growing businesses. We design, build and look after automation, AI voice and chat agents, websites and custom software, and CMS websites. We work with clients in the United Kingdom and the United States, with our engineering team in Lahore, Pakistan. Monthly plans are month-to-month; projects get a fixed quote after a free 20-minute call.
+> WebersLink is an in-house tech team for growing businesses. We design, build and look after software, websites, mobile apps, AI automation and workflow automation, and provide forward deployed engineers who work inside our clients' businesses. We work with clients in the United Kingdom and the United States, with our engineering team in Lahore, Pakistan. Monthly plans are month-to-month; projects get a fixed quote after a free 20-minute call.
 
 ## Offers
 ${OFFERS.map((o) => llmLink(o.path, o.name, o.description)).join("\n")}
@@ -1349,7 +1345,7 @@ ${GUIDES.map((p) => llmLink(p.path, p.card.title, p.description)).join("\n")}
 - [About WebersLink](${SITE}/about): Who we are, where we work (United Kingdom, United States, Lahore Pakistan) and how we work.
 
 ## Our work
-- [All projects](${SITE}/work/): Automation, AI agent and software projects by the WebersLink team.
+- [All projects](${SITE}/work/): Client websites and online stores, plus automation, AI agent and software projects by the WebersLink team.
 ${PROJECTS.filter((pj) => pj.detail).map((pj) => llmLink(`/work/${pj.slug}`, pj.name, pj.blurb)).join("\n")}
 
 ## Free resources

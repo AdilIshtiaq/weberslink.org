@@ -95,7 +95,7 @@ module.exports = [
     lead: "When your business needs ongoing tech work, there are four common ways to get it done. Each has real strengths and real risks. Here's an honest comparison to help you choose.",
     card: { title: "Developer vs Agency vs Dedicated Team", blurb: "Cost, speed, skills and risk of four ways to get tech work done." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/in-house-tech-team", "/blog/zapier-vs-custom-automation", "/services/web-design", "/work/booking-platform"],
+    related: ["/services/forward-deployed-engineers", "/blog/zapier-vs-custom-automation", "/services/web-design", "/work/booking-platform"],
     body: `
 <h2>The four options</h2>
 <ol>
@@ -148,7 +148,7 @@ module.exports = [
 <p>Working with a team in another time zone can be an advantage: work moves forward while you sleep, and you wake up to progress. It works well when there's a shared board for requests, regular written updates and calls scheduled at times that suit you.</p>
 
 <h2>Making the decision</h2>
-<p>If your work is steady and in one skill, hire. If it's small and occasional, use freelancers. If it's one big project, use an agency. If it's ongoing and varied, a dedicated team is often the most practical and cost-effective choice. Learn how our <a href="/services/in-house-tech-team">in-house tech team</a> works, or see products our team has built, like the <a href="/work/booking-platform">Online Booking Platform</a>.</p>
+<p>If your work is steady and in one skill, hire. If it's small and occasional, use freelancers. If it's one big project, use an agency. If it's ongoing and varied, a dedicated team is often the most practical and cost-effective choice. Learn how our <a href="/services/forward-deployed-engineers">in-house tech team</a> works, or see products our team has built, like the <a href="/work/booking-platform">Online Booking Platform</a>.</p>
 `,
     faqs: [
       ["Is a dedicated team cheaper than hiring?", "Often, for small and growing businesses, because you avoid recruiting costs and pay for the amount of work you have rather than a full-time salary. It depends on your workload."],

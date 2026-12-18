@@ -251,14 +251,14 @@ function redirect(res, location) {
   res.writeHead(301, { Location: location, "Cache-Control": "public, max-age=86400" });
   res.end();
 }
-const LEGACY_REDIRECTS = { "/weberslink-forms-pro": "/plugins/weberslink-forms-pro" };
+const LEGACY_REDIRECTS = { "/weberslink-forms-pro": "/plugins/weberslink-forms-pro", "/services/in-house-tech-team": "/services/forward-deployed-engineers" };
 function seoRedirect(req, res) {
   const host = (req.headers.host || "").toLowerCase();
   const [rawPath, query] = req.url.split("?");
   const qs = query ? "?" + query : "";
   if (host === "www." + CANONICAL_HOST) return redirect(res, `https://${CANONICAL_HOST}${req.url}`), true;
   if (/^\/(demos|book)(\/|$)/.test(rawPath)) return redirect(res, "/"), true; // the booking system and its demo were removed
-  if (/^\/work\/(baladez-construction|senjoey-collective|sharjah-optical|hurmat-industries|devziner-studio)(\.html)?\/?$/.test(rawPath)) return redirect(res, "/work/"), true; // client sites no longer listed
+  if (/^\/work\/(devziner-studio)(\.html)?\/?$/.test(rawPath)) return redirect(res, "/work/"), true; // not listed (the other client case studies have their own pages)
   if (LEGACY_REDIRECTS[rawPath.replace(/\.html$/, "").replace(/\/+$/, "")]) return redirect(res, LEGACY_REDIRECTS[rawPath.replace(/\.html$/, "").replace(/\/+$/, "")] + qs), true;
   let p = rawPath.replace(/\/{2,}/g, "/");
   if (/\/index\.html$/.test(p)) p = p.replace(/index\.html$/, "");
