@@ -253,7 +253,7 @@ module.exports = [
     lead: "No-code automation tools are one of the best things to happen to small businesses. But they have limits. Here's how to tell when a workflow has outgrown them, and what a custom build adds.",
     card: { title: "Zapier & Make vs Custom Automation", blurb: "When no-code tools are enough, and when a custom build pays off." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/automation", "/blog/business-automation-examples", "/services/in-house-tech-team", "/work/outreach-engine"],
+    related: ["/services/automation", "/blog/business-automation-examples", "/services/forward-deployed-engineers", "/work/outreach-engine"],
     body: `
 <h2>Start with no-code. Seriously.</h2>
 <p>Tools like Zapier and Make let you connect apps and automate simple workflows without writing code: "when a form is submitted, add a row to a sheet and send me a message". For many businesses, that is all they ever need. They're quick to set up, easy to change and affordable at low volumes. If you're just starting with automation, try them first.</p>

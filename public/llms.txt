@@ -1,6 +1,6 @@
 # WebersLink
 
-> WebersLink is an in-house tech team for growing businesses. We design, build and look after automation, AI voice and chat agents, websites and custom software, and CMS websites. We work with clients in the United Kingdom and the United States, with our engineering team in Lahore, Pakistan. Monthly plans are month-to-month; projects get a fixed quote after a free 20-minute call.
+> WebersLink is an in-house tech team for growing businesses. We design, build and look after software, websites, mobile apps, AI automation and workflow automation, and provide forward deployed engineers who work inside our clients' businesses. We work with clients in the United Kingdom and the United States, with our engineering team in Lahore, Pakistan. Monthly plans are month-to-month; projects get a fixed quote after a free 20-minute call.
 
 ## Offers
 - [Lead Command Center](https://weberslink.org/offers/lead-command-center): A conversion website, an AI assistant on your site and WhatsApp, and estimates booked straight into your calendar. Built in-house by WebersLink for contractors and home-service businesses. Live in 2–3 weeks.
@@ -12,14 +12,17 @@
 - [Document & Admin Automation](https://weberslink.org/offers/document-automation): Automation that reads your emails, forms and PDFs, pulls out the details, and puts them where they belong, with a review step for anything unclear. Built in-house by WebersLink.
 
 ## Services
-- [Small Business Web Design](https://weberslink.org/services/web-design): Conversion-focused web design for small and service businesses in the US and Europe. Fast, mobile-first websites built to turn visitors into booked calls. From $1,490.
+- [Software Development](https://weberslink.org/services/software-development): Custom software, internal tools, customer portals and SaaS products with AI built in. Designed, built and looked after by one in-house team, for businesses in the US, UK and Europe.
+- [App Development](https://weberslink.org/services/app-development): iOS and Android app development for customers and staff: one codebase where it makes sense, AI features built in, and a team that stays after launch. For businesses in the US, UK and Europe.
+- [AI Automation](https://weberslink.org/services/ai-automation): AI automation for business: AI chat and voice agents, knowledge assistants and AI workflows that answer customers, book jobs and update your systems, with a person stepping in when it matters.
+- [Web Development](https://weberslink.org/services/web-design): Web development for small and service businesses in the US and Europe: fast, mobile-first websites, online stores and web apps built to turn visitors into booked calls. From $1,490.
 - [AI Chatbots for Small Business](https://weberslink.org/services/ai-chatbots): Custom AI chatbots for small business websites and WhatsApp. Answers questions 24/7, qualifies leads and books appointments into your calendar. US & EU businesses.
-- [Lead Follow-Up Automation](https://weberslink.org/services/automation): Automate lead follow-up, CRM updates, reminders and reporting. We connect your website, forms, email, calendar and CRM so no enquiry slips through the cracks.
+- [Automation](https://weberslink.org/services/automation): Business and workflow automation: connect your website, email, CRM, calendar and spreadsheets so follow-ups, data entry and reports happen on their own. Built and looked after by one in-house team.
 - [SEO for Service Businesses](https://weberslink.org/services/seo): SEO for service businesses and contractors in the US and Europe: technical SEO, local SEO, Google Business Profile, content and links that bring in enquiries.
 - [WooCommerce & E-commerce](https://weberslink.org/services/ecommerce): WooCommerce store design and development for small brands: product variations, payments, WhatsApp ordering, fast checkout and SEO. See our live store work.
 - [Website Redesign](https://weberslink.org/services/website-redesign): Website redesign for small businesses with outdated or underperforming sites. We audit first, keep what works, protect your SEO and rebuild for speed and conversions.
 - [AI Voice & Chat Agents](https://weberslink.org/services/ai-voice-agents): An AI receptionist that answers your phone calls, website chat and WhatsApp 24/7, answers questions about your services and books appointments into your calendar. For businesses in the US, UK and Europe.
-- [In-house Tech Team](https://weberslink.org/services/in-house-tech-team): Your own engineering team without the hiring: one dedicated team for websites, software, AI agents and automation that learns your business. Month-to-month, for businesses in the US, UK and Europe.
+- [Forward Deployed Engineers](https://weberslink.org/services/forward-deployed-engineers): Forward deployed engineers (FDE) from WebersLink work inside your business to build and run software, web, apps, AI and automation. One dedicated team, month-to-month, for businesses in the US, UK and Europe.
 - [CMS Design & Development](https://weberslink.org/services/cms-development): Custom CMS websites your team can update without a developer: branded WordPress or headless CMS builds, easy page blocks, SEO fields, roles and content migration. From $1,490.
 - [WooCommerce Sales Recovery Pilot](https://weberslink.org/woocommerce): Free 14-day pilot for WooCommerce stores: an AI shopping assistant that answers shoppers 24/7, automatic abandoned-cart follow-up, and mobile speed fixes. Set up in 48 hours.
 

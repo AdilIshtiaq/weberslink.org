@@ -507,3 +507,9 @@ a.x-case{text-decoration:none;cursor:pointer}
 /* ghost button on the light sections: dark text and outline so it is readable */
 .x-paper .x-btn-glass{background:#fff!important;color:#12100f;border:1px solid rgba(18,16,15,.28);-webkit-backdrop-filter:none;backdrop-filter:none}
 .x-paper .x-btn-glass:hover{border-color:#d9251c;color:#d9251c}
+/* home: six service tiles that link to their pages */
+a.x-tile-link{display:block;text-decoration:none;color:inherit;transition:transform .3s,border-color .3s,box-shadow .3s}
+a.x-tile-link:hover{transform:translateY(-3px);border-color:rgba(224,38,28,.45);box-shadow:0 14px 34px -18px rgba(18,16,15,.35)}
+.x-pill-hot{background:#d9251c;color:#fff;margin-left:8px}
+.x-tile-go{display:inline-flex;align-items:center;gap:6px;margin-top:16px;font-size:14.5px;font-weight:600;color:var(--x-ink)}
+a.x-tile-link:hover .x-tile-go{color:#d9251c}

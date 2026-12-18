@@ -58,13 +58,14 @@ const SERVICES = pages.filter((p) => p.type === "service");
 const INDUSTRIES = pages.filter((p) => p.type === "industry");
 const GUIDES = pages.filter((p) => p.type === "guide");
 
-// The five main services, shown in the header menu (each links to its own page) and on the homepage (#svc-<id>).
+// The six core services, shown in the header menu (each links to its own page) and on the homepage.
 const MAIN_SERVICES = [
-  { id: "automation", href: "/services/automation", name: "Automation", line: "Software that does your repetitive work" },
-  { id: "voice", href: "/services/ai-voice-agents", name: "AI Voice & Chat Agents", line: "An AI receptionist for calls and chat, 24/7" },
-  { id: "inhouse", href: "/services/in-house-tech-team", name: "In-house Tech Team", line: "Your own engineers, without hiring" },
-  { id: "web", href: "/services/web-design", name: "Web & Software Development", line: "Websites, web apps and custom software" },
-  { id: "cms", href: "/services/cms-development", name: "CMS Design & Development", line: "A website your team can update itself" },
+  { id: "software", href: "/services/software-development", name: "Software Development", line: "Custom software, internal tools and SaaS" },
+  { id: "web", href: "/services/web-design", name: "Web Development", line: "Fast websites, stores and web apps" },
+  { id: "app", href: "/services/app-development", name: "App Development", line: "iOS and Android apps with AI built in" },
+  { id: "ai", href: "/services/ai-automation", name: "AI Automation", line: "AI agents that answer, book and follow up" },
+  { id: "automation", href: "/services/automation", name: "Automation", line: "Workflows that run without you" },
+  { id: "fde", href: "/services/forward-deployed-engineers", name: "Forward Deployed Engineers", line: "Engineers embedded in your business" },
 ];
 
 // ---------- Projects (real work only; see scripts/content/projects.js) ----------
@@ -85,9 +86,9 @@ const projectCard = (pj, loc) => `<a class="pj" href="${projectHref(pj)}" data-s
 </a>`;
 // Which projects appear on each service page.
 const SERVICE_PROJECTS = {
-  "/services/automation": "automation", "/services/ai-voice-agents": "voice", "/services/ai-chatbots": "voice",
-  "/services/in-house-tech-team": "inhouse", "/services/web-design": "web", "/services/website-redesign": "web",
-  "/services/ecommerce": "web", "/services/cms-development": "cms",
+  "/services/automation": "automation", "/services/ai-voice-agents": "ai", "/services/ai-chatbots": "ai", "/services/ai-automation": "ai",
+  "/services/forward-deployed-engineers": "fde", "/services/web-design": "web", "/services/website-redesign": "web",
+  "/services/ecommerce": "web", "/services/cms-development": "web", "/services/software-development": "software", "/services/app-development": "app",
 };
 const projectsSection = (id, loc) => {
   const list = PROJECTS.filter((pj) => pj.services.includes(id));
@@ -135,7 +136,7 @@ function footer() {
     <div class="foot-cols">
       <div class="fcol fcol-brand">
         <a href="/" class="logo"><img class="logo-img" src="/assets/logo.png" alt="WebersLink" width="196" height="32"></a>
-        <p>Your in-house tech team: automation, AI voice and chat agents, websites, software and CMS. For businesses in the US, UK &amp; Europe.</p>
+        <p>Your in-house tech team: software, web, apps, AI automation and forward deployed engineers. For businesses in the US, UK &amp; Europe.</p>
         <a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="footer">Book a free call</a>
         <div class="social">${SOCIAL.map((s) => `<a href="${s.url}" target="_blank" rel="noopener me" aria-label="WebersLink on ${s.name}" title="${s.name}" data-track="Social" data-loc="${s.name}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">${s.icon}</svg></a>`).join("")}</div>
       </div>
@@ -616,11 +617,11 @@ function write(urlPath, html) {
 pages.forEach((p) => write(p.path, render(p)));
 write("/services/", hub({
   path: "/services/", kicker: "Services",
-  title: "Web Design, AI Chatbot & SEO Services | WebersLink",
-  description: "Website design, AI chatbots, lead automation, SEO and e-commerce for service businesses in the US and Europe. Fixed prices, booked-call focused.",
-  h1: "Services built to get you <em>booked clients.</em>",
-  lead: "Every service we offer has one job: turn more of your visitors into enquiries, calls and paying clients.",
-  items: SERVICES,
+  title: "Software, Web, App, AI Automation & FDE Services | WebersLink",
+  description: "Software development, web development, app development, AI automation, workflow automation and forward deployed engineers for businesses in the US, UK and Europe. One in-house team that builds and runs it.",
+  h1: "Six services. <em>One team that stays.</em>",
+  lead: "Software, web, apps, AI automation, automation and forward deployed engineers, built and looked after by the same people. Below them are the specialist services we're asked for most.",
+  items: [...MAIN_SERVICES.map((m) => SERVICES.find((p) => p.path === m.href)).filter(Boolean), ...SERVICES.filter((p) => !MAIN_SERVICES.some((m) => m.href === p.path))],
 }));
 write("/industries/", hub({
   path: "/industries/", kicker: "Industries",
@@ -1224,8 +1225,8 @@ function enhanceHome(html) {
     const biz = { ...(prev["@graph"] ? prev["@graph"].find((n) => n["@type"] === "ProfessionalService") : prev) };
     delete biz["@context"];
     biz["@id"] = SITE + "/#business";
-    biz.description = "Forward-deployed engineers who build and run AI assistants, workflow automation, websites, lead response and reporting in-house for businesses in the US, UK and Europe.";
-    biz.knowsAbout = ["AI assistants and agents", "Workflow automation", "Web design and development", "Lead response and follow-up", "Local SEO", "WordPress", "E-commerce"];
+    biz.description = "Software development, web development, app development, AI automation, workflow automation and forward deployed engineers, built and run in-house for businesses in the US, UK and Europe.";
+    biz.knowsAbout = ["Software development", "Web development", "Mobile app development", "AI automation and AI agents", "Workflow automation", "Forward deployed engineering", "WordPress", "E-commerce"];
     biz.areaServed = ["United States", "United Kingdom", "Europe"];
     biz.availableLanguage = "English";
     const faqSec = (html.match(/<section class="white pad" id="faq">[\s\S]*?<\/section>/) || [""])[0];
@@ -1326,7 +1327,7 @@ const oneLine = (t) => strip(String(t)).replace(/\s+/g, " ").trim();
 const llmLink = (p, name, desc) => `- [${oneLine(name)}](${SITE}${p}): ${oneLine(desc)}`;
 fs.writeFileSync(path.join(PUBLIC, "llms.txt"), `# WebersLink
 
-> WebersLink is an in-house tech team for growing businesses. We design, build and look after automation, AI voice and chat agents, websites and custom software, and CMS websites. We work with clients in the United Kingdom and the United States, with our engineering team in Lahore, Pakistan. Monthly plans are month-to-month; projects get a fixed quote after a free 20-minute call.
+> WebersLink is an in-house tech team for growing businesses. We design, build and look after software, websites, mobile apps, AI automation and workflow automation, and provide forward deployed engineers who work inside our clients' businesses. We work with clients in the United Kingdom and the United States, with our engineering team in Lahore, Pakistan. Monthly plans are month-to-month; projects get a fixed quote after a free 20-minute call.
 
 ## Offers
 ${OFFERS.map((o) => llmLink(o.path, o.name, o.description)).join("\n")}

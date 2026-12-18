@@ -1,19 +1,182 @@
 // Service pages. Primary keyword noted above each page.
 module.exports = [
+  // ---- The six core services (see MAIN_SERVICES in build.js) ----
+  // Primary: "custom software development" · Secondary: "custom software for small business", "internal tools development", "SaaS development company"
+  {
+    path: "/services/software-development",
+    type: "service",
+    serviceName: "Custom software development",
+    title: "Custom Software Development for Growing Businesses | WebersLink",
+    description: "Custom software, internal tools, customer portals and SaaS products with AI built in. Designed, built and looked after by one in-house team, for businesses in the US, UK and Europe.",
+    kicker: "Software development",
+    h1: "Custom software that fits <em>how you actually work.</em>",
+    lead: "Internal tools, customer portals, dashboards, integrations and SaaS products, built by the same team that keeps them running after launch.",
+    card: { title: "Software Development", blurb: "Custom software, internal tools and SaaS products with AI built in." },
+    crumbs: [["Services", "/services/"]],
+    related: ["/services/ai-automation", "/services/app-development", "/services/forward-deployed-engineers", "/work/"],
+    body: `
+<h2>When off-the-shelf software stops fitting</h2>
+<p>Most businesses outgrow spreadsheets and generic tools. Data is copied by hand between systems, tools almost fit but not quite, and key processes live in one person's head. <strong>Custom software</strong> replaces that patchwork with one system built around the way your business really works.</p>
+
+<h2>What we build</h2>
+<ul>
+  <li><strong>Internal tools and dashboards</strong>: operations, reporting, approvals and scheduling in one place.</li>
+  <li><strong>Customer portals</strong>: logins where clients see their documents, orders or job status.</li>
+  <li><strong>SaaS products and MVPs</strong>: a first working version you can put in front of real users, then improve.</li>
+  <li><strong>Integrations and APIs</strong>: connect your CRM, accounting, email, payment and booking systems so data moves on its own.</li>
+  <li><strong>Back-office systems</strong> that replace spreadsheets and shared inboxes.</li>
+  <li><strong>Modernising an old system</strong> step by step, without a risky big-bang rewrite.</li>
+</ul>
+
+<h2>In demand right now</h2>
+<ul>
+  <li><strong>AI inside your software.</strong> Assistants, search over your own documents, document reading and smart suggestions inside the tools your team already uses. AI features are fast becoming a standard part of new software projects.</li>
+  <li><strong>Integrations over new tools.</strong> Most businesses don't need another app; they need the ones they have to talk to each other.</li>
+  <li><strong>Security and privacy by default.</strong> Sensible access rules, backups and monitoring from the first release.</li>
+</ul>
+
+<div class="callout"><i>🛠️</i><div><strong>We build and run our own products.</strong> Our <a href="/work/outreach-engine">Outreach Engine</a> and <a href="/work/ai-assistant">AI assistant</a> were designed, built and are looked after by our team, with automated tests behind every change. Client projects get the same care.</div></div>
+
+<h2>How a software project works</h2>
+<ol>
+  <li><strong>Free 20-minute call</strong> about the problem, who will use the software and what it connects to.</li>
+  <li><strong>A written scope and plan</strong>, as a fixed price for a defined scope or a monthly team.</li>
+  <li><strong>Built in small steps</strong> you can try as we go, so surprises come early, not at the end.</li>
+  <li><strong>Launch and look after it</strong>: hosting, monitoring, fixes and improvements by the people who built it.</li>
+</ol>
+
+<h2>Pricing</h2>
+<p>Software projects are quoted after a free call. You own the code, accounts and data from day one.</p>
+`,
+    faqs: [
+      ["Do we own the code?", "Yes. Code, accounts and data are set up in your name or handed over to you, so you are never locked in."],
+      ["Can you add AI to software we already have?", "Yes. We start by looking at what you have and where AI would save time, such as answering questions from your documents or reading incoming emails and forms, then add it in small, testable steps."],
+      ["How long does a project take?", "It depends on the scope. A focused tool can be ready much sooner than a full platform, and we agree the stages with you on the call."],
+      ["Do you build SaaS products?", "Yes. We have designed and built our own software products, and we can take your idea from first working version to launch."],
+    ],
+  },
+
+  // Primary: "mobile app development" · Secondary: "iOS and Android app development", "cross-platform app development", "AI app development"
+  {
+    path: "/services/app-development",
+    type: "service",
+    serviceName: "Mobile app development",
+    title: "Mobile App Development for iOS and Android | WebersLink",
+    description: "iOS and Android app development for customers and staff: one codebase where it makes sense, AI features built in, and a team that stays after launch. For businesses in the US, UK and Europe.",
+    kicker: "App development",
+    h1: "Mobile apps your customers <em>keep on their phone.</em>",
+    lead: "iOS and Android apps for customers and staff: one codebase where it makes sense, AI features built in, and a team that looks after the app after launch.",
+    card: { title: "App Development", blurb: "iOS and Android apps for customers and staff, with AI features built in." },
+    crumbs: [["Services", "/services/"]],
+    related: ["/services/software-development", "/services/ai-automation", "/services/web-design", "/services/forward-deployed-engineers"],
+    body: `
+<h2>An app is worth building when people come back to it</h2>
+<p>A website brings people in; an app is for the customers and staff who use something again and again. Booking, ordering, account areas, job lists and loyalty programmes all work better on the home screen of a phone. We build the app, connect it to your systems and look after it once it is in the stores.</p>
+
+<h2>What we build</h2>
+<ul>
+  <li><strong>Customer apps</strong>: bookings, orders, accounts, notifications and loyalty.</li>
+  <li><strong>Staff and field apps</strong>: job lists, checklists, forms and photos, working on a phone.</li>
+  <li><strong>Companion apps</strong> for an existing website or software product.</li>
+  <li><strong>MVPs</strong>: a first version to test an idea with real users before you invest more.</li>
+  <li><strong>Apps with AI</strong>: an assistant, smart search or summaries inside the app.</li>
+</ul>
+
+<h2>In demand right now</h2>
+<ul>
+  <li><strong>One codebase for iOS and Android.</strong> Cross-platform tools such as Flutter and React Native now handle most business apps, so you pay to build once instead of twice.</li>
+  <li><strong>AI features inside the app.</strong> Assistants and smart suggestions are becoming a standard request for new apps.</li>
+  <li><strong>Privacy first.</strong> Collect only what the app needs, store it safely and ask for consent clearly.</li>
+</ul>
+<p>Some apps still call for fully native code, such as games or apps that rely heavily on phone hardware. We'll tell you honestly which approach suits yours.</p>
+
+<h2>How an app project works</h2>
+<ol>
+  <li><strong>Free 20-minute call</strong> about who the app is for and what it must do first.</li>
+  <li><strong>Design</strong>: screens you can click through before anything is built.</li>
+  <li><strong>Build</strong> in small steps, with a test version you can install on your own phone.</li>
+  <li><strong>Release</strong>: we prepare and submit the app to the App Store and Google Play, then keep it updated.</li>
+</ol>
+
+<h2>Pricing</h2>
+<p>App projects are quoted after a free call, as a fixed price for a defined first version or as a monthly team. You own the code and the store accounts.</p>
+`,
+    faqs: [
+      ["Do I need both an iOS and an Android app?", "Not always. If your customers use both, a cross-platform build usually gives you both from one codebase. If they all use one platform, we can start there."],
+      ["Do you publish the app to the App Store and Google Play?", "Yes. We prepare the listing and submit the app, and you own the developer accounts."],
+      ["Can you build an app for a website or system we already have?", "Yes. We connect the app to your existing website, database or software through its API, so you don't start from scratch."],
+      ["Can the app include an AI assistant?", "Yes. An assistant that answers questions from your own information, or smart search and summaries, can be built into the app."],
+    ],
+  },
+
+  // Primary: "AI automation for business" · Secondary: "AI agents for business", "AI receptionist", "AI chatbot and voice agent development"
+  {
+    path: "/services/ai-automation",
+    type: "service",
+    serviceName: "AI automation and AI agents",
+    title: "AI Automation: AI Agents That Answer, Book and Follow Up | WebersLink",
+    description: "AI automation for business: AI chat and voice agents, knowledge assistants and AI workflows that answer customers, book jobs and update your systems, with a person stepping in when it matters.",
+    kicker: "AI automation",
+    h1: "AI that does the work, <em>and hands over to you.</em>",
+    lead: "AI agents that answer customers, book appointments, read documents and update your systems, with a person stepping in whenever it matters.",
+    card: { title: "AI Automation", blurb: "AI agents that answer, book and follow up, with a person stepping in when it matters." },
+    crumbs: [["Services", "/services/"]],
+    related: ["/services/ai-voice-agents", "/services/ai-chatbots", "/offers/knowledge-assistant", "/services/automation"],
+    body: `
+<h2>From trying AI tools to using AI at work</h2>
+<p>Many businesses have tried an AI tool. Far fewer have AI doing real work every day: answering the 11 PM enquiry, reading the incoming invoice or telling a new hire what the policy is. <strong>AI automation</strong> is the step in between: AI connected to your website, calendar, CRM and documents, with clear rules and a person who takes over the hard cases.</p>
+
+<h2>What we build</h2>
+<ul>
+  <li><strong><a href="/services/ai-chatbots">AI chat agents</a></strong> for your website and WhatsApp: they answer questions, qualify visitors and book appointments.</li>
+  <li><strong><a href="/services/ai-voice-agents">AI voice agents and receptionists</a></strong> that answer the phone, take messages and book jobs.</li>
+  <li><strong><a href="/offers/knowledge-assistant">Knowledge assistants</a></strong> trained on your price lists, policies and procedures, so your team and customers get answers from your own documents.</li>
+  <li><strong><a href="/offers/ai-workflow-agents">AI workflow agents</a></strong> that read emails, forms and PDFs, update your CRM and calendar and hand over to a person with the full context.</li>
+  <li><strong><a href="/offers/ai-team-rollout">AI rollout for teams</a></strong>: finding where AI saves time and making sure your team uses it safely.</li>
+</ul>
+
+<h2>In demand right now</h2>
+<ul>
+  <li><strong>AI agents that answer and book.</strong> Small businesses are moving from experimenting with AI to using agents for customer service, scheduling and follow-up.</li>
+  <li><strong>AI receptionists and voice agents.</strong> Answering the phone on the first ring, around the clock, is one of the most common uses of voice AI.</li>
+  <li><strong>Assistants that know your own documents.</strong> Answers that come from your price lists and procedures, not guesses from the internet.</li>
+  <li><strong>A person stays in control.</strong> Many owners are cautious about giving AI full autonomy, so we build in hand-over rules and review steps.</li>
+</ul>
+
+<h2>How we build AI you can trust</h2>
+<ul>
+  <li>The assistant tells people it is an AI, and links to your privacy policy.</li>
+  <li>It answers only from your information and says so when it doesn't know, instead of inventing prices or promises.</li>
+  <li>It hands over to a person, with the whole conversation, whenever it is unsure or the customer asks.</li>
+  <li>Usage limits and fallbacks, so it never leaves a customer stuck.</li>
+</ul>
+<p>It is the approach behind our own <a href="/work/ai-assistant">AI assistant</a> on this website.</p>
+
+<h2>Pricing</h2>
+<p>An AI chat assistant is part of our Lead System. Phone agents and stand-alone AI projects are quoted after a free call, because call volume and integrations differ from business to business.</p>
+`,
+    faqs: [
+      ["What is the difference between AI automation and regular automation?", "Regular automation follows fixed rules: when a form arrives, do these steps. AI automation adds judgement for messy inputs, such as understanding a question, reading an email or a PDF, and writing a reply. We often combine both."],
+      ["Will the AI say wrong things to my customers?", "We train it only on your information, tell it what it must never promise, and have it hand over to a person when it is unsure. We test it with real questions before it goes live."],
+      ["Can it work in our CRM and calendar?", "Yes. Agents can read from and write to common CRMs, calendars, email and spreadsheets, and we confirm what your setup supports on the first call."],
+      ["Do I need technical knowledge?", "No. We set it up, explain it in plain English and look after it afterwards."],
+    ],
+  },
+
   // Primary: "web design for small business" · Secondary: "small business website design", "website design for service businesses", "conversion-focused web design"
   {
     path: "/services/web-design",
     type: "service",
     serviceName: "Small business website design",
     offerFrom: "1490",
-    title: "Small Business Web Design That Books Clients | WebersLink",
-    description: "Conversion-focused web design for small and service businesses in the US and Europe. Fast, mobile-first websites built to turn visitors into booked calls. From $1,490.",
-    kicker: "Web design",
-    h1: "Web design for small businesses that <em>actually books clients.</em>",
+    title: "Web Development for Small Businesses That Books Clients | WebersLink",
+    description: "Web development for small and service businesses in the US and Europe: fast, mobile-first websites, online stores and web apps built to turn visitors into booked calls. From $1,490.",
+    kicker: "Web development",
+    h1: "Web development for small businesses that <em>actually books clients.</em>",
     lead: "Fast, mobile-first websites for service businesses in the US and Europe — designed around one goal: turning visitors into enquiries and booked calls.",
-    card: { title: "Small Business Web Design", blurb: "Conversion-focused, mobile-first websites for service businesses — from $1,490." },
+    card: { title: "Web Development", blurb: "Fast websites, online stores and web apps built to turn visitors into enquiries." },
     crumbs: [["Services", "/services/"]],
-    related: ["/services/ai-chatbots", "/services/website-redesign", "/blog/small-business-website-cost", "/industries/contractors"],
+    related: ["/services/software-development", "/services/app-development", "/services/website-redesign", "/blog/small-business-website-cost"],
     body: `
 <h2>A website should be your best salesperson</h2>
 <p>Most small business websites are digital brochures: they look fine, list some services and wait. Visitors land, scroll and leave — and you never know they were there. Our <strong>small business web design</strong> starts from the opposite direction: what does a visitor need to see, in what order, to trust you enough to get in touch?</p>
@@ -28,6 +191,14 @@ module.exports = [
   <li><strong>On-page SEO</strong>: page titles, meta descriptions, headings, schema markup, sitemap and Google Search Console setup.</li>
   <li><strong>GDPR-ready</strong> privacy policy, consent on forms and privacy-friendly analytics for EU and UK visitors.</li>
   <li><strong>Training</strong> so your team can update text, photos and blog posts without calling us.</li>
+</ul>
+
+<h2>In demand right now</h2>
+<ul>
+  <li><strong>Speed.</strong> Fast pages and good Core Web Vitals are now the baseline for being found and for keeping visitors.</li>
+  <li><strong>Online stores.</strong> WooCommerce stores with product variations, fast checkout and WhatsApp ordering. See <a href="/services/ecommerce">e-commerce</a>.</li>
+  <li><strong>An AI assistant on the site.</strong> Answers questions, qualifies visitors and books calls around the clock. See <a href="/services/ai-automation">AI automation</a>.</li>
+  <li><strong>Web apps and portals</strong> for customers who need logins, dashboards or bookings. See <a href="/services/software-development">software development</a>.</li>
 </ul>
 
 <h2>WordPress or custom code?</h2>
@@ -102,46 +273,53 @@ module.exports = [
     ],
   },
 
-  // Primary: "lead follow-up automation" · Secondary: "small business automation", "CRM automation for small business", "speed to lead automation"
+  // Primary: "business process automation" · Secondary: "workflow automation for small business", "lead follow-up automation", "CRM automation"
   {
     path: "/services/automation",
     type: "service",
-    serviceName: "Lead follow-up and workflow automation",
-    title: "Lead Follow-Up Automation for Small Businesses | WebersLink",
-    description: "Automate lead follow-up, CRM updates, reminders and reporting. We connect your website, forms, email, calendar and CRM so no enquiry slips through the cracks.",
+    serviceName: "Business workflow automation",
+    title: "Business Automation: Workflows That Run Themselves | WebersLink",
+    description: "Business and workflow automation: connect your website, email, CRM, calendar and spreadsheets so follow-ups, data entry and reports happen on their own. Built and looked after by one in-house team.",
     kicker: "Automation",
-    h1: "Lead follow-up automation so <em>no enquiry slips through.</em>",
-    lead: "We connect your website, forms, email, calendar and CRM so every lead gets an instant reply, the right follow-ups and a place in your pipeline — automatically.",
-    card: { title: "Lead Follow-Up Automation", blurb: "Instant replies, follow-up sequences and CRM updates that run themselves." },
+    h1: "Automation that <em>runs your repetitive work.</em>",
+    lead: "We connect your website, email, CRM, calendar, spreadsheets and accounting so data moves, follow-ups go out and reports arrive without anyone doing it by hand.",
+    card: { title: "Automation", blurb: "Workflows that move data, send follow-ups and build reports without anyone doing it by hand." },
     crumbs: [["Services", "/services/"]],
-    related: ["/services/ai-chatbots", "/blog/speed-to-lead", "/blog/website-not-generating-leads", "/services/web-design"],
+    related: ["/services/ai-automation", "/blog/business-automation-examples", "/blog/zapier-vs-custom-automation", "/blog/speed-to-lead"],
     body: `
-<h2>The leads you're losing aren't on your website — they're in your inbox</h2>
-<p>Most small businesses don't have a lead problem; they have a follow-up problem. Enquiries sit unanswered for hours, quotes go out without a follow-up, and nobody remembers to ask for a review. <strong>Lead follow-up automation</strong> fixes the boring parts so your team can focus on conversations.</p>
+<h2>Where the hours go</h2>
+<p>In most small businesses, a surprising part of the week goes on copying details from an email into a spreadsheet, chasing a quote, sending the same reminder and building the same report. <strong>Business automation</strong> takes those jobs off your team, so people spend their time on customers and decisions.</p>
 
 <h2>Automations we build most often</h2>
 <ul>
-  <li><strong>Instant lead response</strong> — a personalised email or SMS within seconds of every form submission.</li>
-  <li><strong>Follow-up sequences</strong> — gentle reminders over days 1, 3 and 7 until the lead books or says no.</li>
-  <li><strong>Quote chasers</strong> — automatic nudges after a quote is sent.</li>
-  <li><strong>CRM sync</strong> — every lead lands in HubSpot, Pipedrive, Zoho, Airtable, Notion or Google Sheets with its source.</li>
-  <li><strong>Appointment reminders</strong> by email, SMS or WhatsApp to cut no-shows.</li>
-  <li><strong>Review requests</strong> after a job is completed, linking straight to your Google review page.</li>
-  <li><strong>Reporting</strong> — a weekly summary of leads, sources and bookings in your inbox.</li>
+  <li><strong>Lead response and follow-up</strong>: an instant reply to every enquiry, gentle reminders on days 1, 3 and 7, and quote chasers, stopping the moment the lead replies.</li>
+  <li><strong>CRM sync</strong>: every lead lands in HubSpot, Pipedrive, Zoho, Airtable, Notion or Google Sheets with its source.</li>
+  <li><strong>Quotes, invoices and onboarding</strong>: documents created, sent and filed without retyping.</li>
+  <li><strong>Reminders and reviews</strong>: appointment reminders by email, SMS or WhatsApp, and review requests after a job.</li>
+  <li><strong>Data entry</strong> from emails, forms and PDFs into the systems you already use.</li>
+  <li><strong>Reporting</strong>: a weekly summary of leads, sources, bookings and sales in your inbox.</li>
+</ul>
+
+<h2>In demand right now</h2>
+<ul>
+  <li><strong>Visual workflow tools first.</strong> Tools such as n8n, Make and Zapier are the usual starting point, and custom code takes over when you outgrow them.</li>
+  <li><strong>Automations with an AI step.</strong> Sorting incoming emails, summarising long threads or drafting a reply for a person to approve. See <a href="/services/ai-automation">AI automation</a>.</li>
+  <li><strong>Start with one painful process.</strong> The best first automation is the repetitive job that your team dislikes most.</li>
 </ul>
 
 <h2>Tools we work with</h2>
-<p>We use reliable, well-supported tools — Zapier, Make, n8n, native CRM workflows and custom code via APIs where needed — and pick the simplest option that does the job. You own every account and every automation.</p>
+<p>We use reliable, well-supported tools (Zapier, Make, n8n, native CRM workflows and custom code through APIs where needed) and pick the simplest option that does the job. You own every account and every automation. Read our guide to <a href="/blog/zapier-vs-custom-automation">Zapier and Make versus custom automation</a>.</p>
 
-<div class="callout"><i>⚡</i><div><strong>Start small.</strong> Most clients start with instant response + a 3-step follow-up. It takes days to set up and is usually the single biggest win.</div></div>
+<div class="callout"><i>⚡</i><div><strong>Start small.</strong> Most clients start with an instant reply and a three-step follow-up. It takes days to set up and is usually the single biggest win.</div></div>
 
 <h2>Pricing</h2>
-<p>Lead automation is included in our <strong>Lead System</strong> ($490/month + setup), and <strong>Growth Engine</strong> ($990/month + setup) adds new automations every month. Stand-alone automation projects are quoted after a short call.</p>
+<p>Lead automation is included in our Lead System. Stand-alone automation projects are quoted after a short call.</p>
 `,
     faqs: [
-      ["Which CRM should I use?", "If you don't have one yet, we'll recommend one based on your team size and budget — often HubSpot's free CRM, Pipedrive or a simple Airtable base."],
+      ["Which CRM should I use?", "If you don't have one yet, we'll recommend one based on your team size and budget, often HubSpot's free CRM, Pipedrive or a simple Airtable base."],
       ["Do automated follow-ups feel spammy?", "Not when they're written well. We write short, personal messages in your voice and stop the sequence as soon as the lead replies or books."],
       ["Can you automate WhatsApp messages?", "Yes, using the WhatsApp Business Platform with approved message templates."],
+      ["Should I use Zapier, Make, n8n or custom code?", "It depends on the volume, the apps involved and how much control you need. We recommend the simplest option that does the job and explain why on the call."],
     ],
   },
 
@@ -336,22 +514,23 @@ module.exports = [
     ],
   },
   // Primary: "in-house development team" · Secondary: "dedicated development team", "outsourced tech team", "hire developers without hiring"
+  // Primary: "forward deployed engineer" · Secondary: "forward deployed engineering services", "embedded engineers", "dedicated engineering team"
   {
-    path: "/services/in-house-tech-team",
+    path: "/services/forward-deployed-engineers",
     type: "service",
-    serviceName: "Dedicated in-house tech team",
-    title: "Dedicated In-house Tech Team, Without Hiring | WebersLink",
-    description: "Your own engineering team without the hiring: one dedicated team for websites, software, AI agents and automation that learns your business. Month-to-month, for businesses in the US, UK and Europe.",
-    kicker: "In-house tech team",
-    h1: "Your own engineering team, <em>without the hiring.</em>",
-    lead: "A dedicated team that learns your business and builds what you need: websites, software, AI agents and automation. One team to ask, a shared board to follow, month-to-month.",
-    card: { title: "In-house Tech Team", blurb: "A dedicated engineering team for your business, without recruiting. Month-to-month." },
+    serviceName: "Forward deployed engineers",
+    title: "Forward Deployed Engineers: Engineers Embedded in Your Business | WebersLink",
+    description: "Forward deployed engineers (FDE) from WebersLink work inside your business to build and run software, web, apps, AI and automation. One dedicated team, month-to-month, for businesses in the US, UK and Europe.",
+    kicker: "Forward deployed engineers",
+    h1: "Engineers who work <em>inside your business.</em>",
+    lead: "A forward deployed engineer (FDE) learns your processes, builds what you need around them and keeps it running: software, web, apps, AI and automation from one embedded team, month-to-month.",
+    card: { title: "Forward Deployed Engineers", blurb: "Engineers embedded in your business to build and run your software, web, AI and automation. Month-to-month." },
     crumbs: [["Services", "/services/"]],
-    related: ["/services/automation", "/services/ai-voice-agents", "/services/cms-development", "/offers/ai-workflow-agents"],
+    related: ["/services/ai-automation", "/services/automation", "/services/software-development", "/offers/ai-workflow-agents"],
     body: `
-<h2>The problem with doing tech the usual way</h2>
-<p>Most growing businesses end up with a web designer for the site, a freelancer for automations, a separate chatbot tool and an agency for SEO. None of them talk to each other. When something breaks, everyone says it's someone else's problem, and you become the project manager. Hiring your own developers fixes that, but it takes months and costs full-time salaries before anything ships.</p>
-<p>An <strong>in-house tech team from WebersLink</strong> sits in the middle: a dedicated team that works inside your business like employees would, without the recruiting, payroll or management.</p>
+<h2>What is a forward deployed engineer?</h2>
+<p>The role comes from enterprise software. Instead of handing over a product and leaving, an engineer works embedded with the customer, learns the real workflow and builds around it. It has become one of the <a href="https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/" target="_blank" rel="noopener">fastest-growing roles in AI hiring</a>, because companies want AI and software to work inside their real processes, not just in a demo.</p>
+<p>Most small and growing businesses can't hire one: recruiting takes months and a salary starts before anything ships. <strong>WebersLink provides the same model as a service</strong>: a dedicated team that works inside your business like employees would, without the recruiting, payroll or management.</p>
 
 <figure class="svc-fig svc-fig-grid">
   <img src="/images/project-outreach-dashboard.webp" alt="Outreach Engine dashboard with leads, replies and mailbox warm-up" width="1200" height="592" loading="lazy">
@@ -364,7 +543,7 @@ module.exports = [
 <h2>What you get</h2>
 <ul>
   <li><strong>A dedicated engineer</strong> who learns your services, customers and tools, and stays on your account.</li>
-  <li><strong>The whole skill set under one roof</strong>: design, front-end and back-end development, AI agents, automation, CMS, SEO and hosting.</li>
+  <li><strong>The whole skill set under one roof</strong>: <a href="/services/software-development">software</a>, <a href="/services/web-design">web</a>, <a href="/services/app-development">apps</a>, <a href="/services/ai-automation">AI automation</a> and <a href="/services/automation">automation</a>.</li>
   <li><strong>A shared progress board</strong> where you add requests and watch them move from "next" to "done".</li>
   <li><strong>Weekly updates</strong> in plain English: what shipped, what's next, and anything we need from you.</li>
   <li><strong>Monitoring and fixes</strong>. We look after what we build, so problems are caught before customers notice.</li>
@@ -373,13 +552,16 @@ module.exports = [
 
 <h2>What teams like yours ask us to build</h2>
 <ul>
-  <li>A new website or a redesign, with a CMS your team can update</li>
-  <li>Customer portals, dashboards and internal tools</li>
+  <li>Internal tools, customer portals and dashboards</li>
   <li>AI chat and voice agents that answer and book customers</li>
   <li>Automations that move data between your CRM, email, sheets and accounting</li>
-  <li>Integrations with the software you already pay for</li>
-  <li>Ongoing improvements, fixes, SEO and speed work</li>
+  <li>A new website or a redesign, and web apps</li>
+  <li>A mobile app for customers or staff</li>
+  <li>Integrations with the software you already pay for, plus ongoing improvements and fixes</li>
 </ul>
+
+<h2>FDE or consultant?</h2>
+<p>A consultant advises and leaves. A forward deployed engineer builds the thing, stays on it and is accountable for it running next month. That is the difference we work to.</p>
 
 <h2>How it works</h2>
 <ol>
@@ -392,16 +574,18 @@ module.exports = [
 <div class="callout"><i>🌍</i><div><strong>Across time zones.</strong> Our team is based in Lahore, Pakistan, and works with businesses in the US, UK and Europe. We schedule calls at times that suit you, reply within 24 hours, and many clients like that work moves forward while they sleep.</div></div>
 
 <h2>Pricing</h2>
-<p>In-house team plans are month-to-month and priced on the amount of work, from a few days a month to a full-time engineer. Book a free call and we'll give you one fixed monthly price.</p>
+<p>Plans are month-to-month and priced on the amount of work, from a few days a month to a full-time engineer. Book a free call and we'll give you one fixed monthly price.</p>
 `,
     faqs: [
-      ["How is this different from hiring a freelancer?", "A freelancer usually covers one skill and one project. Our team covers design, development, AI and automation together, stays on your account, and takes responsibility for keeping things running."],
+      ["What is a forward deployed engineer?", "An engineer who works embedded in a customer's business: learning its real processes, building software, AI and automation around them and keeping it running, rather than handing over a product and leaving."],
+      ["How is this different from hiring a freelancer?", "A freelancer usually covers one skill and one project. Our team covers software, web, apps, AI and automation together, stays on your account, and takes responsibility for keeping things running."],
       ["How is it different from an agency?", "Agencies tend to deliver a project and move on. We work like part of your company: same people every month, a shared board, and ongoing improvements rather than one-off deliverables."],
       ["Who owns the code and accounts?", "You do. Everything is set up in your name or handed over to you, so you're never locked in."],
       ["Can we start small?", "Yes. Many clients start with a few days a month for one project, then add more once they see how it works."],
       ["How do we communicate?", "Through a shared board for requests, weekly written updates, and calls when they're useful. You'll have one main contact who knows your account."],
     ],
   },
+
   // Primary: "CMS website development" · Secondary: "WordPress development", "headless CMS", "custom WordPress design"
   {
     path: "/services/cms-development",
@@ -448,7 +632,7 @@ module.exports = [
 <p><strong>WordPress</strong> suits most business websites: it's familiar, affordable to run and has a plugin for almost everything. A <strong>headless CMS</strong> suits teams that need very fast sites, content shared across a website and an app, or a custom front end. We'll recommend the simpler option that does the job. <a href="/blog/wordpress-vs-custom-website">Read our WordPress vs custom website guide</a>.</p>
 
 <h2>Pricing</h2>
-<p>CMS websites start at <strong>$1,490</strong> one-time for up to 5 custom pages. Larger sites, headless builds and migrations get a fixed quote after a free call. Hosting, updates and ongoing changes are available monthly, or as part of an <a href="/services/in-house-tech-team">in-house team</a> plan.</p>
+<p>CMS websites start at <strong>$1,490</strong> one-time for up to 5 custom pages. Larger sites, headless builds and migrations get a fixed quote after a free call. Hosting, updates and ongoing changes are available monthly, or as part of an <a href="/services/forward-deployed-engineers">in-house team</a> plan.</p>
 `,
     faqs: [
       ["Will I be able to update the site myself?", "Yes, that's the point. We build editable blocks, train your team and give you a short video guide. Most changes take a few minutes."],
