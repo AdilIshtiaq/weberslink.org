@@ -15,7 +15,7 @@ module.exports = [
     lead: "Real price ranges for DIY, freelance and agency websites — what you get at each level, the hidden ongoing costs, and how to decide what's worth paying for.",
     card: { title: "How Much Does a Small Business Website Cost in 2026?", blurb: "DIY vs freelancer vs agency pricing, ongoing costs and how to budget." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/web-design", "/blog/wordpress-vs-custom-website", "/blog/ai-chatbot-cost", "/services/website-redesign"],
+    related: ["/services/web-design", "/blog/wordpress-vs-custom-website", "/blog/ai-chatbot-cost"],
     body: `
 <p><strong>Short answer:</strong> a small business website in 2026 typically costs anywhere from a few hundred dollars a year with a DIY builder to $3,000–$15,000 with a small agency, and $15,000+ for large custom builds. Most service businesses that want a professional, lead-generating site should budget roughly <strong>$1,500–$6,000</strong> up front plus <strong>$50–$500 per month</strong> for hosting, maintenance and marketing.</p>
 
@@ -187,7 +187,7 @@ module.exports = [
     lead: "An honest comparison of cost, speed, security, SEO and ease of editing — from a team that builds both every month.",
     card: { title: "WordPress vs Custom Website", blurb: "Cost, speed, security and SEO compared — and which to choose." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/web-design", "/blog/small-business-website-cost", "/services/ecommerce", "/services/website-redesign"],
+    related: ["/services/web-design", "/blog/small-business-website-cost", "/services/ecommerce"],
     body: `
 <p><strong>Short answer:</strong> choose <strong>WordPress</strong> if you want to edit everything yourself, add features with plugins and keep up-front costs low. Choose a <strong>custom-built website</strong> if speed, security and low maintenance matter most and your content doesn't change daily. Both can rank well on Google when built properly.</p>
 
@@ -300,7 +300,7 @@ module.exports = [
     lead: "Visitors are arriving but the enquiries aren't. These are the nine problems we find most often when we audit small business websites — and how to fix each one.",
     card: { title: "Why Is My Website Not Getting Leads?", blurb: "9 common reasons websites don't convert — and how to fix them." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/website-redesign", "/services/web-design", "/blog/speed-to-lead", "/blog/contractor-website-checklist"],
+    related: ["/services/web-design", "/blog/speed-to-lead", "/blog/contractor-website-checklist"],
     body: `
 <h2>1. Visitors can't tell what you do in 5 seconds</h2>
 <p>If your headline is "Welcome to our website" or a vague slogan, people leave. Say who you help, what you do and where: "Bookkeeping for restaurants in London".</p>
@@ -333,7 +333,7 @@ module.exports = [
 `,
     faqs: [
       ["What is a good conversion rate for a small business website?", "It varies by industry and traffic source, but many service business sites convert somewhere around 2–5% of visitors into enquiries. If you're well below that, the fixes above usually help."],
-      ["Should I redesign or fix my current website?", "If the problems are copy, calls-to-action and forms, fix them first. If the site is slow, dated and hard to edit, a <a href=\"/services/website-redesign\">redesign</a> is usually better value."],
+      ["Should I redesign or fix my current website?", "If the problems are copy, calls-to-action and forms, fix them first. If the site is slow, dated and hard to edit, a <a href=\"/services/web-design\">redesign</a> is usually better value."],
     ],
   },
 ];

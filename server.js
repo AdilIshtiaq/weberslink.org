@@ -216,7 +216,24 @@ function redirect(res, location) {
   res.writeHead(301, { Location: location, "Cache-Control": "public, max-age=86400" });
   res.end();
 }
-const LEGACY_REDIRECTS = { "/weberslink-forms-pro": "/plugins/weberslink-forms-pro", "/services/in-house-tech-team": "/services/forward-deployed-engineers" };
+// Old addresses that moved: pages that were merged into one of the six services keep working (301).
+const LEGACY_REDIRECTS = {
+  "/weberslink-forms-pro": "/plugins/weberslink-forms-pro",
+  "/services/in-house-tech-team": "/services/forward-deployed-engineers",
+  "/services/website-redesign": "/services/web-design",
+  "/services/cms-development": "/services/web-design",
+  "/offers": "/services/",
+  "/offers/lead-command-center": "/services/ai-automation",
+  "/offers/ai-workflow-agents": "/services/ai-automation",
+  "/offers/knowledge-assistant": "/services/ai-automation",
+  "/offers/follow-up-engine": "/services/automation",
+  "/offers/document-automation": "/services/automation",
+  "/offers/ai-team-rollout": "/services/forward-deployed-engineers",
+  "/offers/local-growth-engine": "/services/seo",
+  "/industries": "/services/web-design",
+  "/industries/home-builders": "/industries/contractors",
+  "/industries/professional-services": "/services/web-design",
+};
 function seoRedirect(req, res) {
   const host = (req.headers.host || "").toLowerCase();
   const [rawPath, query] = req.url.split("?");

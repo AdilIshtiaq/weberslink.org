@@ -23,7 +23,6 @@ const pages = [
   ...require("./content/offers"),
 ];
 const byPath = Object.fromEntries(pages.map((p) => [p.path, p]));
-const OFFERS = require("./content/fde");
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const strip = (s) => String(s).replace(/<[^>]+>/g, "");
@@ -87,8 +86,8 @@ const projectCard = (pj, loc) => `<a class="pj" href="${projectHref(pj)}" data-s
 // Which projects appear on each service page.
 const SERVICE_PROJECTS = {
   "/services/automation": "automation", "/services/ai-voice-agents": "ai", "/services/ai-chatbots": "ai", "/services/ai-automation": "ai",
-  "/services/forward-deployed-engineers": "fde", "/services/web-design": "web", "/services/website-redesign": "web",
-  "/services/ecommerce": "web", "/services/cms-development": "web", "/services/software-development": "software", "/services/app-development": "app",
+  "/services/forward-deployed-engineers": "fde", "/services/web-design": "web",
+  "/services/ecommerce": "web", "/services/software-development": "software", "/services/app-development": "app",
 };
 const projectsSection = (id, loc) => {
   const list = PROJECTS.filter((pj) => pj.services.includes(id));
@@ -404,168 +403,6 @@ ${stickyCta()}
 `;
 }
 
-const ctaBand = (loc, h2, sub) => `<section class="dark pad cta-band final-cta">
-  <div class="wrap">
-    <div class="kicker">Next step</div>
-    <h2 class="h2">${h2}</h2>
-    <p class="sub">${sub}</p>
-    <div class="hero-cta" style="margin-top:28px">
-      <a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="${loc}">Book a free call →</a>
-      <a href="mailto:hassan@weberslink.org" class="btn btn-ghost" data-track="Email CTA" data-loc="${loc}">Or email us directly</a>
-    </div>
-  </div>
-</section>`;
-
-function renderOffer(o) {
-  const p = { ...o, type: "service", serviceName: o.name, crumbs: [["Offers", "/offers/"]] };
-  const others = OFFERS.filter((x) => x.path !== o.path).slice(0, 3);
-  const main = `<section class="page-hero offer-hero">
-  <div class="hero-grid" aria-hidden="true"></div>
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><a href="/offers/">Offers</a><span>/</span><span aria-current="page">${esc(o.name)}</span></nav>
-    <div class="kicker">${esc(o.for)}</div>
-    <h1>${o.h1}</h1>
-    <p class="lead">${o.lead}</p>
-    <div class="hero-cta">
-      <a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="${o.path}">Book a free call →</a>
-      <a href="/#audit" class="btn btn-ghost" data-track="Audit CTA" data-loc="${o.path}">Get a free website audit</a>
-    </div>
-    <p class="cta-note">${esc(o.timeline || "Live in 2–3 weeks")}</p>
-  </div>
-</section>
-
-<section class="dark pad" id="pain">
-  <div class="wrap">
-    <div class="kicker">The cost of waiting</div>
-    <h2 class="h2">Four ways this <em>leaks money.</em></h2>
-    <div class="pain-grid">
-${o.pains.map((x, i) => `      <div class="pain"><span class="pain-n">PAIN/0${i + 1}</span><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join("\n")}
-    </div>
-  </div>
-</section>
-
-<section class="light pad" id="system">
-  <div class="wrap sys-grid">
-    <div>
-      <div class="kicker">${esc(o.promise.eyebrow)}</div>
-      <h2 class="h2">${esc(o.promise.title)}<em>.</em></h2>
-      <p class="sub">${esc(o.promise.line)}</p>
-    </div>
-    <div class="mock" role="img" aria-label="Illustration of the ${esc(o.name)} with sample data">
-      <div class="mock-bar"><i></i><i></i><i></i><span>${esc(o.mock.title)}</span><b>LIVE</b></div>
-      <div class="mock-rows">
-${o.mock.rows.map((r) => `        <div class="mock-row"><span class="mock-src">${esc(r[0])}</span><span class="mock-what">${esc(r[1])}</span><span class="mock-res">${esc(r[2])}</span></div>`).join("\n")}
-      </div>
-      <p class="mock-note">Illustration with sample data.</p>
-    </div>
-  </div>
-</section>
-
-<section class="white pad" id="inside">
-  <div class="wrap">
-    <div class="kicker">${esc(o.featuresTitle)}</div>
-    <h2 class="h2">Built in-house. <em>Connected to what you use.</em></h2>
-    <div class="feat-grid">
-${o.features.map((x, i) => `      <div class="feature"><span class="feature-n">${String(i + 1).padStart(2, "0")}</span><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join("\n")}
-    </div>
-  </div>
-</section>
-
-${proofSection(o.proofStats)}
-
-<section class="dark pad" id="process">
-  <div class="wrap">
-    <div class="kicker">How it works</div>
-    <h2 class="h2">${o.processTitle || "Live in 2–3 weeks. <em>Watched every month after.</em>"}</h2>
-    <div class="steps">
-${o.steps.map((x, i) => `      <div class="step"><span class="step-n">0${i + 1}</span><h3>${esc(x[0])}</h3><p>${esc(x[1])}</p></div>`).join("\n")}
-    </div>
-    <div class="guarantee"><strong>${esc(o.guarantee.lead)}</strong> ${esc(o.guarantee.text)}</div>
-  </div>
-</section>
-
-<section class="light pad-sm">
-  <div class="wrap faq-grid">
-    <div><div class="kicker">FAQ</div><h2 class="h2">Common <em>questions.</em></h2></div>
-    <div class="faq">
-${o.faqs.map(([q, a], i) => `      <details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
-    </div>
-  </div>
-</section>
-
-<section class="white pad-sm">
-  <div class="wrap">
-    <div class="kicker">More systems</div>
-    <h2 class="h2" style="margin-bottom:32px">Other things we <em>build and run.</em></h2>
-    <div class="rel-grid">
-${others.map((r) => `      <a class="rel" href="${r.path}"><span class="rel-k">SYS/${r.n}</span><h3>${esc(r.name)}</h3><p>${esc(r.card.blurb)}</p><span class="rel-go">See the system →</span></a>`).join("\n")}
-    </div>
-  </div>
-</section>
-
-${ctaBand(o.path, "Want this running on <em>your</em> leads?", "A 20-minute call about how your leads get handled today. You leave with a clear plan and a fixed price.")}`;
-  return pageShell(p, main);
-}
-
-// Real, already-published facts only (see pricing, hero and process copy on the home page).
-function proofSection(keys = ["sites", "reply", "weeks", "response"]) {
-  const all = {
-    sites: ["50", "+", "websites shipped"],
-    reply: ["60", "s", "target reply time, every channel, day or night"],
-    weeks: ["2–3", "", "weeks, typical time to go live"],
-    response: ["24", "h", "reply to every message"],
-  };
-  // The 60s and 2–3 week figures describe the Lead System, so newer offers show only the two general ones.
-  const stats = keys.map((k) => all[k]);
-  return `<section class="light pad-sm proof" id="proof">
-  <div class="wrap">
-    <div class="kicker">The numbers we stand behind</div>
-    <div class="proof-row" style="grid-template-columns:repeat(${stats.length},1fr)">
-${stats.map((s) => `      <div class="stat"><b class="stat-n"${/^\d+$/.test(s[0]) ? ` data-count="${s[0]}" data-suffix="${s[1]}"` : ""}>${s[0]}${s[1]}</b><span>${s[2]}</span></div>`).join("\n")}
-    </div>
-    <p class="proof-note">From our own client work and service terms.</p>
-  </div>
-</section>`;
-}
-
-function offersHub() {
-  const card = (o) => `      <a class="offer-card" href="${o.path}"><span class="offer-n">SYS/${o.n}</span><h2>${esc(o.name)}</h2><p class="offer-for">${esc(o.for)}</p><p>${esc(o.cardLine)}</p><ul>${o.cardPoints.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><span class="rel-go">See the system →</span></a>`;
-  const core = OFFERS.slice(0, 3), more = OFFERS.slice(3);
-  const main = `<section class="page-hero offer-hero">
-  <div class="hero-grid" aria-hidden="true"></div>
-  <div class="wrap">
-    <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Offers</span></nav>
-    <div class="kicker">Offers</div>
-    <h1>Systems we build and run. <em>One team behind all of them.</em></h1>
-    <p class="lead">Each system is built in-house, connected to the tools you already use, and reviewed after launch. Start with the one that fixes your biggest leak.</p>
-  </div>
-</section>
-<section class="dark pad">
-  <div class="wrap">
-    <div class="kicker">Core systems</div>
-    <h2 class="h2" style="margin-bottom:40px">Lead systems for <em>service businesses.</em></h2>
-    <div class="offer-cards">
-${core.map(card).join("\n")}
-    </div>
-  </div>
-</section>
-<section class="dark pad" style="padding-top:0">
-  <div class="wrap">
-    <div class="kicker">And more</div>
-    <h2 class="h2" style="margin-bottom:40px">Built on top, <em>when you're ready.</em></h2>
-    <div class="offer-cards two">
-${more.map(card).join("\n")}
-    </div>
-  </div>
-</section>
-${ctaBand("offers-hub", "Not sure which one <em>fits?</em>", "Book a 20-minute walkthrough. We'll recommend the right setup and give you a fixed price.")}`;
-  return pageShell({
-    path: "/offers/", type: "hub", title: "Offers: AI, Automation & Web Systems Built In-House | WebersLink",
-    description: "Forward-deployed engineers who build and run your systems in-house: lead response, follow-up, local growth, AI workflow agents, knowledge assistants, team rollout and document automation.",
-    card: { title: "Offers" }, crumbs: [],
-  }, main);
-}
-
 function contactPage() {
   const main = `<section class="page-hero offer-hero">
   <div class="hero-grid" aria-hidden="true"></div>
@@ -594,7 +431,7 @@ function contactPage() {
   }, main);
 }
 
-// ---------- Hub pages (/services/, /industries/, /blog/) ----------
+// ---------- Hub pages (/services/, /blog/) ----------
 function hub({ path: hp, title, description, h1, lead, kicker, items }) {
   const body = `<div class="hub-grid">
 ${items.map((r) => `<a class="rel" href="${r.path}"><span class="rel-k">${r.type === "guide" ? r.readMins + " min read" : r.type === "industry" ? "Industry" : "Service"}</span><h2>${esc(r.card.title)}</h2><p>${esc(r.card.blurb)}</p><span class="rel-go">${r.type === "guide" ? "Read guide" : "Learn more"} →</span></a>`).join("\n")}
@@ -620,16 +457,8 @@ write("/services/", hub({
   title: "Software, Web, App, AI Automation & FDE Services | WebersLink",
   description: "Software development, web development, app development, AI automation, workflow automation and forward deployed engineers for businesses in the US, UK and Europe. One in-house team that builds and runs it.",
   h1: "Six services. <em>One team that stays.</em>",
-  lead: "Software, web, apps, AI automation, automation and forward deployed engineers, built and looked after by the same people. Below them are the specialist services we're asked for most.",
-  items: [...MAIN_SERVICES.map((m) => SERVICES.find((p) => p.path === m.href)).filter(Boolean), ...SERVICES.filter((p) => !MAIN_SERVICES.some((m) => m.href === p.path))],
-}));
-write("/industries/", hub({
-  path: "/industries/", kicker: "Industries",
-  title: "Websites for Contractors & Service Industries | WebersLink",
-  description: "Industry-specific websites and AI lead capture for contractors, home builders, home service companies, healthcare suppliers and e-commerce brands.",
-  h1: "Websites built for <em>your industry.</em>",
-  lead: "We've shipped sites for builders, contractors, manufacturers and retailers — here's how we approach each one.",
-  items: INDUSTRIES,
+  lead: "Software, web, apps, AI automation, automation and forward deployed engineers, built and looked after by the same people.",
+  items: MAIN_SERVICES.map((m) => SERVICES.find((p) => p.path === m.href)).filter(Boolean),
 }));
 write("/blog/", hub({
   path: "/blog/", kicker: "Guides",
@@ -1196,15 +1025,13 @@ write("/404", pageShell({
     <p class="lead">But your next client might be looking for you right now.</p>
     <div class="hero-cta">
       <a href="/" class="btn btn-light">Go to the homepage →</a>
-      <a href="/offers/" class="btn btn-ghost">See our offers</a>
+      <a href="/services/" class="btn btn-ghost">See our services</a>
       <a href="/contact" class="btn btn-ghost">Contact us</a>
     </div>
   </div>
 </section>`));
 
 // ---------- FDE pages ----------
-OFFERS.forEach((o) => write(o.path, renderOffer(o)));
-write("/offers/", offersHub());
 write("/contact", contactPage());
 
 // ---------- Homepage: head metadata, skip link, structured data ----------
@@ -1308,7 +1135,7 @@ else if (fs.existsSync(adsTxt)) fs.unlinkSync(adsTxt);
 
 // ---------- Sitemap ----------
 const urls = [
-  ["/", "1.0"], ["/offers/", "0.9"], ...OFFERS.map((o) => [o.path, "0.9"]), ["/contact", "0.6"], ["/services/", "0.9"], ["/industries/", "0.8"], ["/blog/", "0.8"],
+  ["/", "1.0"], ["/contact", "0.6"], ["/services/", "0.9"], ["/blog/", "0.8"],
   ...SERVICES.map((p) => [p.path, "0.9"]),
   ...INDUSTRIES.map((p) => [p.path, "0.8"]),
   ...GUIDES.map((p) => [p.path, "0.7"]),
@@ -1328,9 +1155,6 @@ const llmLink = (p, name, desc) => `- [${oneLine(name)}](${SITE}${p}): ${oneLine
 fs.writeFileSync(path.join(PUBLIC, "llms.txt"), `# WebersLink
 
 > WebersLink is an in-house tech team for growing businesses. We design, build and look after software, websites, mobile apps, AI automation and workflow automation, and provide forward deployed engineers who work inside our clients' businesses. We work with clients in the United Kingdom and the United States, with our engineering team in Lahore, Pakistan. Monthly plans are month-to-month; projects get a fixed quote after a free 20-minute call.
-
-## Offers
-${OFFERS.map((o) => llmLink(o.path, o.name, o.description)).join("\n")}
 
 ## Services
 ${SERVICES.map((p) => llmLink(p.path, p.card.title, p.description)).join("\n")}

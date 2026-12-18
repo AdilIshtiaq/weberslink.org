@@ -121,7 +121,7 @@ module.exports = [
     lead: "AI agents that answer customers, book appointments, read documents and update your systems, with a person stepping in whenever it matters.",
     card: { title: "AI Automation", blurb: "AI agents that answer, book and follow up, with a person stepping in when it matters." },
     crumbs: [["Services", "/services/"]],
-    related: ["/services/ai-voice-agents", "/services/ai-chatbots", "/offers/knowledge-assistant", "/services/automation"],
+    related: ["/services/ai-voice-agents", "/services/ai-chatbots", "/services/forward-deployed-engineers", "/services/automation"],
     body: `
 <h2>From trying AI tools to using AI at work</h2>
 <p>Many businesses have tried an AI tool. Far fewer have AI doing real work every day: answering the 11 PM enquiry, reading the incoming invoice or telling a new hire what the policy is. <strong>AI automation</strong> is the step in between: AI connected to your website, calendar, CRM and documents, with clear rules and a person who takes over the hard cases.</p>
@@ -130,9 +130,9 @@ module.exports = [
 <ul>
   <li><strong><a href="/services/ai-chatbots">AI chat agents</a></strong> for your website and WhatsApp: they answer questions, qualify visitors and book appointments.</li>
   <li><strong><a href="/services/ai-voice-agents">AI voice agents and receptionists</a></strong> that answer the phone, take messages and book jobs.</li>
-  <li><strong><a href="/offers/knowledge-assistant">Knowledge assistants</a></strong> trained on your price lists, policies and procedures, so your team and customers get answers from your own documents.</li>
-  <li><strong><a href="/offers/ai-workflow-agents">AI workflow agents</a></strong> that read emails, forms and PDFs, update your CRM and calendar and hand over to a person with the full context.</li>
-  <li><strong><a href="/offers/ai-team-rollout">AI rollout for teams</a></strong>: finding where AI saves time and making sure your team uses it safely.</li>
+  <li><strong>Knowledge assistants</strong> trained on your price lists, policies and procedures, so your team and customers get answers from your own documents.</li>
+  <li><strong>AI workflow agents</strong> that read emails, forms and PDFs, update your CRM and calendar and hand over to a person with the full context.</li>
+  <li><strong>AI rollout for teams</strong>: finding where AI saves time and making sure your team uses it safely.</li>
 </ul>
 
 <h2>In demand right now</h2>
@@ -176,7 +176,7 @@ module.exports = [
     lead: "Fast, mobile-first websites for service businesses in the US and Europe — designed around one goal: turning visitors into enquiries and booked calls.",
     card: { title: "Web Development", blurb: "Fast websites, online stores and web apps built to turn visitors into enquiries." },
     crumbs: [["Services", "/services/"]],
-    related: ["/services/software-development", "/services/app-development", "/services/website-redesign", "/blog/small-business-website-cost"],
+    related: ["/services/ecommerce", "/services/seo", "/services/software-development", "/blog/small-business-website-cost"],
     body: `
 <h2>A website should be your best salesperson</h2>
 <p>Most small business websites are digital brochures: they look fine, list some services and wait. Visitors land, scroll and leave — and you never know they were there. Our <strong>small business web design</strong> starts from the opposite direction: what does a visitor need to see, in what order, to trust you enough to get in touch?</p>
@@ -206,6 +206,21 @@ module.exports = [
 
 <div class="callout"><i>💡</i><div><strong>Proof, not promises.</strong> We've shipped 50+ websites, including <a href="https://bcidesignbuild.com/" target="_blank" rel="noopener">Baladez Construction</a> in Houston and <a href="https://senjoeycollectivellc.com/" target="_blank" rel="noopener">Senjoey Collective</a> in Massachusetts.</div></div>
 
+<h2>Already have a website?</h2>
+<p>A redesign shouldn't throw away what already works. We start with an audit of your analytics, Search Console data, top pages and conversion paths, keep the content and URLs that earn traffic, and rebuild around a clear path to enquiry. Every old URL gets a 301 redirect to its new home, so the Google trust your site has built carries over.</p>
+<ul>
+  <li>Visitors arrive but rarely call, book or fill in a form.</li>
+  <li>Pages take more than a few seconds to load, or the site looks poor on a phone.</li>
+  <li>You can't update it yourself, or every change costs you money.</li>
+</ul>
+<p>If any of those sound familiar, start with a <a href="/#audit">free website audit</a>.</p>
+
+<h2>A site your team can update</h2>
+<p>We build editable blocks with the design locked in, so anyone on your team can change text, photos, prices and blog posts in a few minutes without a developer. Choose WordPress for flexibility and plugins (see our <a href="/plugins/">free WordPress plugins</a>), or a headless CMS such as Sanity or Strapi for speed and custom apps. Roles and approvals let writers draft and managers publish, and we train your team and give you a short video guide.</p>
+
+<h2>Who we build for</h2>
+<p>We've built sites for <a href="/industries/contractors">contractors and home builders</a>, <a href="/industries/manufacturers">manufacturers and B2B suppliers</a> and <a href="/services/ecommerce">online stores</a>. See the sites on our <a href="/work/">work page</a>.</p>
+
 <h2>How a website project works</h2>
 <ol>
   <li><strong>Strategy call</strong> — your goals, your customers, your competitors. You get a fixed quote.</li>
@@ -216,13 +231,15 @@ module.exports = [
 </ol>
 
 <h2>Pricing</h2>
-<p>A website you own outright starts at <strong>$1,490</strong> one-time for up to 5 custom pages. Most clients choose the <strong>Lead System</strong> — <strong>$490/month</strong> plus a $1,490 setup — which adds up to 10 pages, hosting and maintenance, an AI assistant, online booking, automatic follow-up and review requests. See <a href="/offers/">all packages</a>, or read <a href="/blog/small-business-website-cost">how much a small business website costs in 2026</a>.</p>
+<p>A website you own outright starts at <strong>$1,490</strong> one-time for up to 5 custom pages. Most clients choose the <strong>Lead System</strong> — <strong>$490/month</strong> plus a $1,490 setup — which adds up to 10 pages, hosting and maintenance, an AI assistant, online booking, automatic follow-up and review requests. Read <a href="/blog/small-business-website-cost">how much a small business website costs in 2026</a>.</p>
 `,
     faqs: [
       ["How much does a small business website cost?", "A website you own outright starts at $1,490 one-time for up to 5 pages. Our Lead System — website plus AI assistant, booking and follow-up, hosted and managed — is $490/month plus a $1,490 setup."],
       ["How long does it take to build a website?", "Most websites and Lead Systems go live in 2–3 weeks, depending on how quickly content and feedback come back."],
       ["Do you work with businesses outside Pakistan?", "Yes — almost all of our clients are in the US, UK and Europe. We schedule calls in your time zone and reply within 24 hours."],
       ["Will my website rank on Google?", "Every site ships with technical and on-page SEO done properly. Ranking for competitive terms also takes content and links over time — our <a href=\"/services/seo\">SEO service</a> handles that."],
+      ["Will a redesign hurt my Google rankings?", "Not if it's done properly. We map and redirect every old URL, keep content that ranks and monitor Search Console after launch."],
+      ["Will I be able to update the site myself?", "Yes, that's the point. We build editable blocks, train your team and give you a short video guide. Most changes take a few minutes."],
     ],
   },
 
@@ -397,6 +414,8 @@ module.exports = [
 
 <div class="callout"><i>🛍️</i><div><strong>Case study:</strong> <a href="https://sharjahoptical.online/" target="_blank" rel="noopener">Sharjah Optical</a> — a full WooCommerce eyewear store with product variations and one-tap WhatsApp ordering that has held up under real traffic.</div></div>
 
+<p>Already on WooCommerce? See our <a href="/woocommerce">free 14-day AI shopping assistant pilot</a>.</p>
+
 <h2>WooCommerce or Shopify?</h2>
 <p>WooCommerce gives you full ownership, no platform transaction fees and unlimited flexibility, and it pairs with a WordPress content site for SEO. Shopify is simpler to host and maintain. We'll recommend the right one for your catalogue, team and budget on a free call.</p>
 `,
@@ -408,50 +427,6 @@ module.exports = [
   },
 
   // Primary: "website redesign services" · Secondary: "website redesign for small business", "redesign my website"
-  {
-    path: "/services/website-redesign",
-    type: "service",
-    serviceName: "Website redesign",
-    offerFrom: "1490",
-    title: "Website Redesign Services for Small Businesses | WebersLink",
-    description: "Website redesign for small businesses with outdated or underperforming sites. We audit first, keep what works, protect your SEO and rebuild for speed and conversions.",
-    kicker: "Website redesign",
-    h1: "Website redesign that keeps your SEO and <em>fixes what's not working.</em>",
-    lead: "Your current site is dated, slow or just not bringing in enquiries. We audit it, keep what works and rebuild it on a faster, conversion-focused foundation.",
-    card: { title: "Website Redesign", blurb: "Modernise an outdated site without losing your Google rankings." },
-    crumbs: [["Services", "/services/"]],
-    related: ["/services/web-design", "/blog/website-not-generating-leads", "/services/seo", "/blog/wordpress-vs-custom-website"],
-    body: `
-<h2>Signs it's time for a redesign</h2>
-<ul>
-  <li>Visitors arrive but rarely call, book or fill in a form.</li>
-  <li>The site looks dated next to your competitors — or embarrassing on a phone.</li>
-  <li>Pages take more than a few seconds to load.</li>
-  <li>You can't update it yourself, or every change costs you money.</li>
-  <li>Your services, pricing or positioning have changed and the site hasn't.</li>
-</ul>
-
-<h2>Our redesign process: audit first</h2>
-<p>A redesign shouldn't throw away what already works. Before we design anything we review your analytics, Search Console data, top pages, keywords and conversion paths. Then we keep the content and URLs that earn traffic, fix what's holding you back and rebuild around a clear path to enquiry.</p>
-<ol>
-  <li><strong>Audit</strong> — traffic, rankings, speed, UX and conversion review.</li>
-  <li><strong>Plan</strong> — sitemap, page structure and a URL redirect map.</li>
-  <li><strong>Design &amp; build</strong> — new design in Figma, then a fast, mobile-first build.</li>
-  <li><strong>Migrate</strong> — content, images, redirects and tracking.</li>
-  <li><strong>Launch &amp; monitor</strong> — we watch rankings and fix any issues in the weeks after launch.</li>
-</ol>
-
-<div class="callout"><i>🛡️</i><div><strong>Protecting your rankings:</strong> every old URL gets a 301 redirect to its new home, so the Google trust your site has built carries over.</div></div>
-
-<h2>Not sure what's wrong with your current site?</h2>
-<p>Start with a <a href="/#audit">free website audit</a>: we'll record a short video showing the biggest issues costing you enquiries.</p>
-`,
-    faqs: [
-      ["Will a redesign hurt my Google rankings?", "Not if it's done properly. We map and redirect every old URL, keep content that ranks and monitor Search Console after launch."],
-      ["Can you redesign my site on the same platform?", "Yes. We can redesign on your existing WordPress, or move you to a faster platform if that's the better option."],
-      ["How much does a website redesign cost?", "Redesigns start at $1,490 one-time for up to 5 pages, or are included in the Lead System setup — with a fixed quote after the audit."],
-    ],
-  },
   // Primary: "AI voice agent for small business" · Secondary: "AI receptionist", "AI phone answering service", "AI call answering"
   {
     path: "/services/ai-voice-agents",
@@ -526,7 +501,7 @@ module.exports = [
     lead: "A forward deployed engineer (FDE) learns your processes, builds what you need around them and keeps it running: software, web, apps, AI and automation from one embedded team, month-to-month.",
     card: { title: "Forward Deployed Engineers", blurb: "Engineers embedded in your business to build and run your software, web, AI and automation. Month-to-month." },
     crumbs: [["Services", "/services/"]],
-    related: ["/services/ai-automation", "/services/automation", "/services/software-development", "/offers/ai-workflow-agents"],
+    related: ["/services/ai-automation", "/services/automation", "/services/software-development", "/blog/developer-vs-agency-vs-dedicated-team"],
     body: `
 <h2>What is a forward deployed engineer?</h2>
 <p>The role comes from enterprise software. Instead of handing over a product and leaving, an engineer works embedded with the customer, learns the real workflow and builds around it. It has become one of the <a href="https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/" target="_blank" rel="noopener">fastest-growing roles in AI hiring</a>, because companies want AI and software to work inside their real processes, not just in a demo.</p>
@@ -587,58 +562,4 @@ module.exports = [
   },
 
   // Primary: "CMS website development" · Secondary: "WordPress development", "headless CMS", "custom WordPress design"
-  {
-    path: "/services/cms-development",
-    type: "service",
-    serviceName: "CMS design and development",
-    offerFrom: "1490",
-    title: "CMS Design & Development: WordPress & Headless | WebersLink",
-    description: "Custom CMS websites your team can update without a developer: branded WordPress or headless CMS builds, easy page blocks, SEO fields, roles and content migration. From $1,490.",
-    kicker: "CMS design & development",
-    h1: "A website your team can update <em>without calling a developer.</em>",
-    lead: "We design and build CMS websites on WordPress or a modern headless CMS, with branded page blocks your team can't break, SEO built in, and your old content moved across.",
-    card: { title: "CMS Design & Development", blurb: "Custom WordPress and headless CMS websites your team can update themselves. From $1,490." },
-    crumbs: [["Services", "/services/"]],
-    related: ["/services/web-design", "/services/website-redesign", "/plugins/", "/blog/wordpress-vs-custom-website"],
-    body: `
-<h2>What a CMS is, in plain words</h2>
-<p>A <strong>CMS (content management system)</strong> is the editing screen behind your website. With a good one, anyone on your team can change text, photos, prices, team members and blog posts, or build a new landing page, in a few minutes, without touching code and without waiting for a developer.</p>
-<p>Many business websites have a CMS that's either too rigid (every change needs a developer) or too loose (one wrong click breaks the layout). We design the middle ground: <strong>flexible blocks, locked-in design</strong>.</p>
-
-<figure class="svc-fig">
-  <img src="/images/legacy-figma-elementor.jpg" alt="An investment firm website shown on a laptop, tablet and phone" width="1200" height="1200" loading="lazy">
-  <figcaption><strong>Designed in Figma, built in the CMS.</strong> A website for an investment firm (client confidential), delivered as editable page blocks on WordPress so their team can update it themselves.</figcaption>
-</figure>
-
-<h2>What's included</h2>
-<ul>
-  <li><strong>Custom design</strong> in Figma, matched to your brand and approved before we build.</li>
-  <li><strong>Your choice of CMS</strong>: WordPress for flexibility and a huge plugin ecosystem, or a headless CMS (such as Sanity or Strapi) for speed and custom apps.</li>
-  <li><strong>Branded page blocks</strong>: hero, services, pricing, testimonials, FAQs, galleries and forms, which your team arranges like building blocks.</li>
-  <li><strong>SEO built in</strong>: titles, descriptions, social previews, schema and sitemaps on every page.</li>
-  <li><strong>Roles and approvals</strong>, so writers can draft and managers can publish.</li>
-  <li><strong>Content migration</strong> from your old website, with redirects so you keep your Google rankings.</li>
-  <li><strong>Training and a short video guide</strong> for your team.</li>
-</ul>
-
-<figure class="svc-fig svc-fig-grid svc-fig-grid-3">
-  <img src="/assets/plugins/forms-1-builder.webp" alt="WordPress form builder with fields on the left and the form layout in the middle" width="1200" height="720" loading="lazy">
-  <img src="/assets/plugins/seo-2-editor.webp" alt="WordPress SEO panel showing a Google preview, focus keyword and checklist" width="1200" height="720" loading="lazy">
-  <img src="/assets/plugins/pop-2-editor.webp" alt="WordPress popup editor with headline, text and email form settings" width="1200" height="720" loading="lazy">
-  <figcaption><strong>Editing screens we build.</strong> Forms, SEO and popups from our own WordPress plugins: simple, clearly labelled screens that non-technical teams use every day. <a href="/plugins/">See our free plugins</a>.</figcaption>
-</figure>
-
-<h2>WordPress or headless?</h2>
-<p><strong>WordPress</strong> suits most business websites: it's familiar, affordable to run and has a plugin for almost everything. A <strong>headless CMS</strong> suits teams that need very fast sites, content shared across a website and an app, or a custom front end. We'll recommend the simpler option that does the job. <a href="/blog/wordpress-vs-custom-website">Read our WordPress vs custom website guide</a>.</p>
-
-<h2>Pricing</h2>
-<p>CMS websites start at <strong>$1,490</strong> one-time for up to 5 custom pages. Larger sites, headless builds and migrations get a fixed quote after a free call. Hosting, updates and ongoing changes are available monthly, or as part of an <a href="/services/forward-deployed-engineers">in-house team</a> plan.</p>
-`,
-    faqs: [
-      ["Will I be able to update the site myself?", "Yes, that's the point. We build editable blocks, train your team and give you a short video guide. Most changes take a few minutes."],
-      ["Can you move my existing website to a new CMS?", "Yes. We migrate your pages, posts and images, and set up redirects so links and Google rankings carry over."],
-      ["Do you work with Elementor or other page builders?", "Yes. We build custom WordPress themes and Elementor sites, and we'll advise which suits your team best."],
-      ["What about security and updates?", "We keep WordPress, themes and plugins up to date, add security hardening and backups, and monitor the site if you choose a care plan."],
-    ],
-  },
 ];
