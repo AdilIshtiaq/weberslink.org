@@ -163,6 +163,8 @@ function renderHtml(main, cfg, { unsubscribeUrl = "" } = {}) {
   const optOut = unsubscribeUrl
     ? `Prefer not to hear from me? Reply &ldquo;unsubscribe&rdquo; or <a href="${esc(unsubscribeUrl)}" style="color:#8a8a8f;text-decoration:underline;">unsubscribe here</a>.`
     : esc(OPT_OUT_TEXT);
+  const initial = esc((first || String(sig.company || "?")).charAt(0).toUpperCase());
+  const logoBlock = logoUrl ? `<tr><td style="padding:22px 36px 0 36px;"><a href="${esc(href)}"><img src="${esc(logoUrl)}" width="132" height="22" alt="${esc(sig.company)}" style="display:block;border:0;width:132px;max-width:100%;height:auto;"></a></td></tr>` : "";
   return `<!DOCTYPE html>
 <html lang="en"><head>
 <meta charset="utf-8">
@@ -175,28 +177,34 @@ function renderHtml(main, cfg, { unsubscribeUrl = "" } = {}) {
   img{border:0;max-width:100%;height:auto;}
   a{word-break:break-word;}
   @media only screen and (max-width:480px){
-    .wl-wrap{padding:18px 16px !important;}
+    .wl-pad{padding:24px 20px !important;}
     .wl-body{font-size:16px !important;line-height:1.6 !important;}
-    .wl-foot{font-size:12px !important;}
+    .wl-foot{font-size:12px !important;padding:16px 20px !important;}
   }
 </style></head>
-<body style="margin:0;padding:0;background:#ffffff;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;background:#ffffff;"><tr><td align="left" style="padding:0;">
-<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:580px;border-collapse:collapse;"><tr><td class="wl-wrap" style="padding:20px 20px 28px 20px;">
-<div class="wl-body" style="font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.65;color:#1f1f23;word-wrap:break-word;overflow-wrap:break-word;">
+<body style="margin:0;padding:0;background:#f4f4f6;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;border-collapse:collapse;background:#f4f4f6;"><tr><td align="center" style="padding:28px 12px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:600px;border-collapse:collapse;background:#ffffff;border:1px solid #e8e8ec;border-radius:12px;overflow:hidden;">
+<tr><td style="height:4px;background:${accent};font-size:0;line-height:0;">&nbsp;</td></tr>
+${logoBlock}
+<tr><td class="wl-pad" style="padding:24px 36px 8px 36px;">
+<div class="wl-body" style="font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:15px;line-height:1.7;color:#26262b;word-wrap:break-word;overflow-wrap:break-word;">
 ${blocks.join("")}
-<table role="presentation" cellpadding="0" cellspacing="0" border="0" style="margin-top:4px;border-collapse:collapse;max-width:100%;">
-<tr><td style="border-left:3px solid ${accent};padding:1px 0 1px 12px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
-<div style="font-size:15px;font-weight:600;color:#111114;line-height:1.4;">${esc(sig.name)}</div>
+</div>
+</td></tr>
+<tr><td class="wl-pad" style="padding:0 36px 28px 36px;">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="border-collapse:collapse;border-top:1px solid #ececee;"><tr>
+<td width="46" valign="top" style="padding:18px 14px 0 0;"><div style="width:46px;height:46px;border-radius:23px;background:${accent};color:#ffffff;text-align:center;line-height:46px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:18px;font-weight:700;">${initial}</div></td>
+<td valign="top" style="padding:18px 0 0 0;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+<div style="font-size:15px;font-weight:700;color:#111114;line-height:1.4;">${esc(sig.name)}</div>
 <div style="font-size:13px;color:#5f5f66;line-height:1.5;">${role}</div>
 <div style="font-size:13px;line-height:1.5;"><a href="${esc(href)}" style="color:${accent};text-decoration:none;">${esc(site.replace(/^https?:\/\//i, "").replace(/\/$/, ""))}</a></div>
-</td></tr>
-${logoRow}</table>
-<div class="wl-foot" style="margin-top:30px;padding-top:12px;border-top:1px solid #ececee;font-size:11px;line-height:1.6;color:#8a8a8f;">
-${esc(sig.postal_address)}<br>${optOut}
-</div>
-</div>
 </td></tr></table>
+</td></tr>
+<tr><td class="wl-foot" style="background:#fafafb;border-top:1px solid #ececee;padding:16px 36px;font-family:-apple-system,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;font-size:11px;line-height:1.6;color:#8a8a8f;">
+${esc(sig.postal_address)}<br>${optOut}
+</td></tr>
+</table>
 </td></tr></table>
 </body></html>`;
 }

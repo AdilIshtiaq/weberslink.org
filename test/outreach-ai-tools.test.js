@@ -145,7 +145,7 @@ test("emails: the new layout has a signature, a real unsubscribe link and the po
   assert.match(withLink.text, /Prefer not to hear from me\?/);
   assert.match(withLink.html, /1 Example St/);
   assert.match(withLink.html, /Hassan Ali/);
-  assert.match(withLink.html, /border-left:3px solid #EF1421|border-left:3px solid #ef1421/i);
+  assert.match(withLink.html, /background:#EF1421/i); // accent bar and avatar
   const without = tpl.render(1, lead1, cfg, "a");
   assert.doesNotMatch(without.html, /unsubscribe here/);
   assert.doesNotMatch(without.text, /Unsubscribe:/);
