@@ -113,9 +113,8 @@ function nav(cls = "nav scrolled", logoHref = "/") {
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <div class="nav-dd"><a href="/#services" class="dd-t">Services <i aria-hidden="true"></i></a><div class="dd-menu dd-svc">${MAIN_SERVICES.map((m, i) => `<a href="${m.href}"><b>0${i + 1}</b><span>${esc(m.name)}<small>${esc(m.line)}</small></span></a>`).join("")}<a href="/services/" class="dd-all">All services →</a></div></div>
       <a href="/work/">Work</a>
-      <a href="https://clip.weberslink.org/">Video clips</a>
-      <a href="/plugins/">Free plugins</a>
       <a href="/blog/">Guides</a>
+      <a href="/about">About</a>
       <a href="/contact">Contact</a>
     </nav>
     <div class="nav-cta"><a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="nav">Book a free call</a></div>
@@ -131,8 +130,6 @@ const SOCIAL = [
 const SAME_AS = SOCIAL.map((s) => s.url);
 
 function footer() {
-  const col = (title, list) =>
-    `<div class="fcol"><h2>${title}</h2>${list.map((p) => `<a href="${p.path}">${esc(p.card.title)}</a>`).join("")}</div>`;
   return `<footer>
   <div class="wrap">
     <div class="foot-cols">
@@ -142,13 +139,11 @@ function footer() {
         <a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="footer">Book a free call</a>
         <div class="social">${SOCIAL.map((s) => `<a href="${s.url}" target="_blank" rel="noopener me" aria-label="WebersLink on ${s.name}" title="${s.name}" data-track="Social" data-loc="${s.name}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">${s.icon}</svg></a>`).join("")}</div>
       </div>
-      ${col("Offers", OFFERS)}
-      ${col("Services", SERVICES)}
-      ${col("Industries", INDUSTRIES)}
-      ${col("Guides", GUIDES.slice(0, 5))}
+      <div class="fcol"><h2>Services</h2>${MAIN_SERVICES.map((m) => `<a href="${m.href}">${esc(m.name)}</a>`).join("")}</div>
+      <div class="fcol"><h2>Company</h2><a href="/about">About</a><a href="/work/">Our work</a><a href="/blog/">Guides</a><a href="/plugins/">Free plugins</a><a href="/contact">Contact</a></div>
     </div>
     <div class="foot-big" aria-hidden="true">WebersLink</div>
-    <div class="copy"><span>© <span id="yr">${new Date().getFullYear()}</span> WebersLink · United Kingdom · United States · Lahore, Pakistan</span><span><a href="/about">About</a> · <a href="/plugins/">Plugins</a> · <a href="/privacy">Privacy</a> · <a href="mailto:hassan@weberslink.org">hassan@weberslink.org</a></span></div>
+    <div class="copy"><span>© <span id="yr">${new Date().getFullYear()}</span> WebersLink · United Kingdom · United States · Lahore, Pakistan</span><span><a href="/privacy">Privacy</a> · <a href="mailto:hassan@weberslink.org">hassan@weberslink.org</a> · <a href="/admin/outreach" rel="nofollow">Dashboard</a></span></div>
   </div>
 </footer>`;
 }
@@ -259,8 +254,8 @@ ${headExtra(url)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=6">
-<link rel="stylesheet" href="/assets/v2.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/v2.css?v=14">
 ${adsMeta()}${adsScript(p)}<script type="application/ld+json">
 ${schema(p)}
 </script>
@@ -343,7 +338,7 @@ ${related.map((r) => `      <a class="rel" href="${r.path}"><span class="rel-k">
 ${footer()}
 ${stickyCta()}
 <script src="/config.js"></script>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=5" defer></script>
 <script src="/assets/chat-widget.js" defer></script>
 </body>
 </html>
@@ -385,8 +380,8 @@ ${headExtra(url, p.noindex)}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
 <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=6">
-<link rel="stylesheet" href="/assets/v2.css?v=10">
+<link rel="stylesheet" href="/assets/site.css?v=9">
+<link rel="stylesheet" href="/assets/v2.css?v=14">
 ${adsMeta()}
 <script type="application/ld+json">
 ${schema(p)}
@@ -401,7 +396,7 @@ ${main}
 ${footer()}
 ${stickyCta()}
 <script src="/config.js"></script>
-<script src="/assets/site.js?v=3" defer></script>
+<script src="/assets/site.js?v=5" defer></script>
 <script src="/assets/chat-widget.js" defer></script>
 </body>
 </html>
@@ -434,7 +429,7 @@ function renderOffer(o) {
       <a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="${o.path}">Book a free call →</a>
       <a href="/#audit" class="btn btn-ghost" data-track="Audit CTA" data-loc="${o.path}">Get a free website audit</a>
     </div>
-    <p class="cta-note">${esc(o.price)} · ${esc(o.timeline || "Live in 2–3 weeks")}</p>
+    <p class="cta-note">${esc(o.timeline || "Live in 2–3 weeks")}</p>
   </div>
 </section>
 
@@ -533,7 +528,7 @@ ${stats.map((s) => `      <div class="stat"><b class="stat-n"${/^\d+$/.test(s[0]
 }
 
 function offersHub() {
-  const card = (o) => `      <a class="offer-card" href="${o.path}"><span class="offer-n">SYS/${o.n}</span><h2>${esc(o.name)}</h2><p class="offer-for">${esc(o.for)}</p><p>${esc(o.cardLine)}</p><ul>${o.cardPoints.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><span class="offer-price">${esc(o.price)}</span><span class="rel-go">See the system →</span></a>`;
+  const card = (o) => `      <a class="offer-card" href="${o.path}"><span class="offer-n">SYS/${o.n}</span><h2>${esc(o.name)}</h2><p class="offer-for">${esc(o.for)}</p><p>${esc(o.cardLine)}</p><ul>${o.cardPoints.map((t) => `<li>${esc(t)}</li>`).join("")}</ul><span class="rel-go">See the system →</span></a>`;
   const core = OFFERS.slice(0, 3), more = OFFERS.slice(3);
   const main = `<section class="page-hero offer-hero">
   <div class="hero-grid" aria-hidden="true"></div>

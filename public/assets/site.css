@@ -227,9 +227,8 @@ footer{overflow:hidden;border-top:1px solid var(--line-d);padding:48px 0 36px;ba
 .copy{font-size:13px;color:var(--grey-3);margin-top:24px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 
 /* ---------- Reveal ---------- */
-.rv{opacity:0;transform:translateY(28px) rotateX(8deg);transform-origin:50% 100%;transition:opacity .9s var(--ease),transform .9s var(--ease)}
-.rv.in{opacity:1;transform:none}
-.rv.d1{transition-delay:.08s}.rv.d2{transition-delay:.16s}.rv.d3{transition-delay:.24s}
+/* Content is visible immediately: no hide-until-scroll effects. */
+.rv{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
   .rv{opacity:1;transform:none}
@@ -450,7 +449,7 @@ form.sent .form-fields{display:none}
 .cta-band .h2,.cta-band .sub{margin-left:auto;margin-right:auto}
 .cta-band .hero-cta{justify-content:center}
 /* Footer columns */
-.foot-cols{display:grid;grid-template-columns:1.4fr 1fr 1fr 1.2fr;gap:40px;padding-bottom:12px}
+.foot-cols{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:40px;padding-bottom:12px}
 .fcol h2{font-family:var(--mono);font-size:11px;font-weight:400;letter-spacing:.14em;text-transform:uppercase;color:var(--grey-5);margin-bottom:14px}
 .fcol a:not(.btn):not(.logo){display:block;font-size:14px;color:var(--grey-3);padding:5px 0}
 .fcol a:not(.btn):not(.logo):hover{color:var(--white)}
@@ -833,3 +832,6 @@ footer::before{content:"";position:absolute;left:0;right:0;top:0;height:1px;back
 .offers-more{margin-top:36px;font-size:16px;color:var(--grey-3);max-width:760px}
 .offers-more a{display:inline-flex;align-items:center;gap:6px;margin-left:6px;color:#fff;font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .offers-more .ico{width:16px;height:16px}
+/* Wide tables and long links scroll or wrap inside the page instead of pushing it sideways on phones */
+.prose>table{display:block;min-width:0;max-width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+.prose a{overflow-wrap:anywhere}
