@@ -142,7 +142,7 @@
           if (!res.ok) throw new Error(res.error || 'Something went wrong.');
           form.classList.add('sent');
           var ok = $('.success', form); if (ok) ok.classList.add('show');
-          track(type === 'audit' ? 'Audit request' : 'Call request', { service: data.service || '', budget: data.budget || '' });
+          track(type === 'audit' ? 'Audit request' : type === 'brief' ? 'Project brief' : 'Call request', { service: data.service || '', budget: data.budget || '' });
         })
         .catch(function (err) {
           if (msg) {
@@ -155,6 +155,11 @@
   }
   if (callForm) submitLead(callForm, 'call');
   var auditForm = $('#auditForm'); if (auditForm) submitLead(auditForm, 'audit');
+  var briefForm = $('#briefForm');
+  if (briefForm) {
+    submitLead(briefForm, 'brief');
+    try { var pre = new URLSearchParams(location.search).get('e'), em = $('input[name=email]', briefForm); if (pre && em && !em.value) em.value = pre.slice(0, 200); } catch (e) {} // /start?e=lead@example.com
+  }
 })();
 
 

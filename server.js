@@ -4,6 +4,7 @@ const path = require("path");
 const zlib = require("zlib");
 const chat = require("./chat");
 const outreach = require("./outreach");
+const outreachStore = require("./outreach/store");
 
 let nodemailer = null;
 try {
@@ -50,6 +51,31 @@ if (!smtpReady) console.warn("SMTP_USER/SMTP_PASS not set — leads will be logg
 
 const esc = (s) => String(s || "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+/** A project brief is kept in the outreach data folder, and if the sender is one of our outreach leads the lead is
+ * marked as replied/interested so the email sequence stops. Never throws: the brief is already logged and emailed. */
+function saveBrief(lead) {
+  try {
+    outreachStore.ensureDir();
+    fs.appendFileSync(outreachStore.P("briefs.jsonl"), JSON.stringify({ ...lead, ip: undefined }) + "\n");
+  } catch (e) {
+    console.error("Could not save brief:", e.message);
+  }
+  try {
+    const row = outreachStore.loadTracking().find((t) => t.email.toLowerCase() === lead.email.toLowerCase());
+    if (row && !["unsubscribed", "bounced", "do-not-contact"].includes(row.status)) {
+      outreachStore.updateLead(lead.email, {
+        status: "replied",
+        reply_label: "interested",
+        reply_summary: `Filled the project form: ${lead.service || "service not chosen"}${lead.budget ? ", budget " + lead.budget : ""}.`,
+        reply_text: lead.message,
+        reply_subject: "Project brief (form)",
+      });
+    }
+  } catch (e) {
+    console.error("Could not update lead from brief:", e.message);
+  }
+}
+
 async function deliverLead(lead) {
   try {
     fs.mkdirSync(path.dirname(LEADS_FILE), { recursive: true });
@@ -58,10 +84,12 @@ async function deliverLead(lead) {
     console.error("Could not write lead file:", e.message);
   }
   console.log("NEW LEAD:", JSON.stringify(lead));
+  if (lead.type === "brief") saveBrief(lead);
   if (!transporter) return;
 
   const isAudit = lead.type === "audit";
   const isChat = lead.type === "chat";
+  const isBrief = lead.type === "brief";
   const rows = Object.entries(lead)
     .filter(([k]) => k !== "ip")
     .map(([k, v]) => `<tr><td style="padding:4px 12px 4px 0;color:#666">${esc(k)}</td><td style="padding:4px 0">${esc(v)}</td></tr>`)
@@ -72,16 +100,20 @@ async function deliverLead(lead) {
     replyTo: lead.email,
     subject: isAudit
       ? `New audit request — ${lead.website || lead.email}`
-      : isChat
+      : isBrief
+        ? `New project brief — ${lead.business || lead.name} (${lead.service || "general"})`
+        : isChat
         ? `New AI chat lead — ${lead.name}${lead.business ? " (" + lead.business + ")" : ""}`
         : `New call request — ${lead.name} (${lead.service || "general"})`,
-    html: `<h2>${isAudit ? "Free website audit request" : isChat ? "Lead from the AI chat assistant" : "Strategy call request"}</h2><table style="white-space:pre-wrap">${rows}</table>`,
+    html: `<h2>${isAudit ? "Free website audit request" : isBrief ? "Project brief from the /start form" : isChat ? "Lead from the AI chat assistant" : "Strategy call request"}</h2><table style="white-space:pre-wrap">${rows}</table>`,
   });
   await transporter.sendMail({
     from: `"WebersLink" <${process.env.SMTP_USER}>`,
     to: lead.email,
-    subject: isAudit ? "Your free website audit is on its way" : "Thanks — let's find a time to talk",
-    text: isAudit
+    subject: isAudit ? "Your free website audit is on its way" : isBrief ? "We got your project details" : "Thanks — let's find a time to talk",
+    text: isBrief
+      ? `Hi ${lead.name},\n\nThanks for sending the details for ${lead.business || "your project"}. We'll read everything and reply within 24 hours with next steps and any questions.\n\nIf you think of anything else, just reply to this email.\n\n— The WebersLink team\nhttps://weberslink.org`
+      : isAudit
       ? `Hi${lead.name ? " " + lead.name : ""},\n\nThanks for requesting a free audit of ${lead.website}. We'll review your site and send a short video walkthrough with the top improvements within 48 hours.\n\n— The WebersLink team\nhttps://weberslink.org`
       : `Hi ${lead.name},\n\nThanks for reaching out to WebersLink. We've received your details and will reply within 24 hours with a few times for your free strategy call${lead.timezone ? ` (in your time zone: ${lead.timezone})` : ""}.\n\nIf it's urgent, just reply to this email.\n\n— The WebersLink team\nhttps://weberslink.org`,
   });
@@ -123,7 +155,9 @@ function handleLead(req, res) {
 
     const clip = (v, n = 300) => String(v || "").trim().slice(0, n);
     const lead = {
-      type: data.type === "audit" ? "audit" : "call",
+      type: data.type === "audit" ? "audit" : data.type === "brief" ? "brief" : "call",
+      business: clip(data.business, 150),
+      links: clip(data.links, 1000),
       name: clip(data.name, 100),
       email: clip(data.email, 200),
       website: clip(data.website, 300),
@@ -139,6 +173,7 @@ function handleLead(req, res) {
     };
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(lead.email)) return sendJson(res, 400, { ok: false, error: "Please enter a valid email." });
     if (lead.type === "call" && !lead.name) return sendJson(res, 400, { ok: false, error: "Please enter your name." });
+    if (lead.type === "brief" && (!lead.name || !lead.business || !lead.message)) return sendJson(res, 400, { ok: false, error: "Please fill in your name, business and what you need." });
     if (lead.type === "audit" && !lead.website) return sendJson(res, 400, { ok: false, error: "Please enter your website." });
 
     try {
