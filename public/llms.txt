@@ -50,7 +50,11 @@
 - [About WebersLink](https://weberslink.org/about): Who we are, where we work (United Kingdom, United States, Lahore Pakistan) and how we work.
 
 ## Our work
-- [All projects](https://weberslink.org/work/): Automation, AI agent and software projects by the WebersLink team.
+- [All projects](https://weberslink.org/work/): Client websites and online stores, plus automation, AI agent and software projects by the WebersLink team.
+- [Senjoey Collective](https://weberslink.org/work/senjoey-collective): A website for a North Billerica, Massachusetts handyman company, built to turn visitors into quote requests: the services, a call-or-text number and a free-quote form are all on the first screen.
+- [Baladez Construction](https://weberslink.org/work/baladez-construction): A photo-led website for a boutique design-build firm in Fort Bend and Houston, Texas: custom homes and remodels, a project gallery, a 3D home tour and a Schedule Consultation button.
+- [Sharjah Optical](https://weberslink.org/work/sharjah-optical): A WooCommerce eyewear store with product variations and one-tap WhatsApp ordering, organised into eyeglasses, sunglasses, blue-light glasses, contact lenses and offers.
+- [Hurmat Industries](https://weberslink.org/work/hurmat-industries): A website for a Pakistani medical equipment manufacturer with a legacy since 1935: services, certifications, a product catalogue and inquiry calls to action built to read as credible to hospital buyers.
 - [Outreach Engine](https://weberslink.org/work/outreach-engine): A cold-email platform that runs itself: multi-mailbox sending with warm-up, reply and bounce detection, link-click tracking, AI personalisation and a full dashboard.
 - [Online Booking Platform](https://weberslink.org/work/booking-platform): A booking system for salons, clinics and trades: customer booking pages, a staff dashboard, reminders, client records, reports, team logins and Stripe deposits.
 - [WebersLink AI Assistant](https://weberslink.org/work/ai-assistant): A streaming AI chat agent trained on our services and prices. It answers questions, qualifies visitors and saves leads straight to our inbox, with guardrails and daily limits.
