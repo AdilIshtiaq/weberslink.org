@@ -19,7 +19,7 @@ module.exports = [
       h1: "Senjoey Collective: <em>a handyman website that asks for the quote.</em>",
       lead: "A website for a handyman company in North Billerica, Massachusetts, serving Greater Boston. Its job is simple: show what the company does, show it can be trusted, and make asking for a price the easiest thing on the page.",
       gallery: [
-        ["/images/senjoey-collective-live.webp", "The live site's first screen: the company's call-or-text number, its services and a free-quote form (screenshot of the live site)", 1200, 533],
+        ["/images/senjoey-collective-live.webp", "The live site's first screen: the company's call-or-text number, its services and a free-quote form (screenshot of the live site)", 1200, 750],
       ],
       challengeH: "What the site has to do",
       challenge: "Someone who needs a TV mounted or an appliance installed compares a few local handymen and wants three answers fast: what do you do, do you work in my town, and how do I get a price. A site that makes them hunt for any of the three loses the enquiry to the next company on the list.",

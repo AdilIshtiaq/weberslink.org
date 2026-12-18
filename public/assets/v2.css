@@ -469,7 +469,6 @@
 .prose .about-loc p{font-size:14.5px;margin:0;line-height:1.55}
 .about-flag{font-size:26px;line-height:1}
 @media(max-width:700px){.about-locs{grid-template-columns:1fr}}
-.team-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.team-av{display:grid;place-items:center;width:52px;height:52px;border-radius:50%;background:var(--ink);color:#fff;font-weight:600;font-size:18px}.team-tag{display:inline-block;margin:10px 0 0;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#ef1421}.prose .team-card h3{margin:4px 0 2px}.prose .team-card .team-role{font-weight:500;margin:0 0 4px}.prose .team-card .team-loc{font-size:13px;opacity:.7;margin:0 0 8px}@media(max-width:1000px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:700px){.team-grid{grid-template-columns:1fr}}
 
 /* ---------- Home: one offer, price and proof ---------- */
 .x-priceline{margin-top:22px;max-width:40rem;font-size:15px;line-height:1.6;color:var(--x-mut)}
@@ -504,3 +503,7 @@
 a.x-case{text-decoration:none;cursor:pointer}
 .x-proof-more a{color:var(--x-off);text-decoration:underline;text-underline-offset:3px}
 .x-proof-more a:hover{color:var(--x-red-b)}
+.x-cta-mid{justify-content:center;margin:36px 0 8px}
+/* ghost button on the light sections: dark text and outline so it is readable */
+.x-paper .x-btn-glass{background:#fff!important;color:#12100f;border:1px solid rgba(18,16,15,.28);-webkit-backdrop-filter:none;backdrop-filter:none}
+.x-paper .x-btn-glass:hover{border-color:#d9251c;color:#d9251c}
