@@ -25,6 +25,14 @@ const pages = [
 const byPath = Object.fromEntries(pages.map((p) => [p.path, p]));
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+// SERP-length helpers: Google cuts titles near 60 chars and descriptions near 160.
+const serpTitle = (t) => (t.length > 60 ? t.replace(/\s*\|\s*WebersLink$/, "") : t);
+const serpDesc = (d) => {
+  if (d.length <= 160) return d;
+  const cut = d.slice(0, 158);
+  const at = Math.max(cut.lastIndexOf(". "), cut.lastIndexOf(", "), cut.lastIndexOf(": "));
+  return (at > 90 ? cut.slice(0, at) : cut.slice(0, cut.lastIndexOf(" "))).replace(/[,:;\s]+$/, "") + ".";
+};
 const strip = (s) => String(s).replace(/<[^>]+>/g, "");
 
 // ---------- Icons, shared head metadata ----------
@@ -227,8 +235,8 @@ function render(p) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(p.title)}</title>
-<meta name="description" content="${esc(p.description)}">
+<title>${esc(serpTitle(p.title))}</title>
+<meta name="description" content="${esc(serpDesc(p.description))}">
 <link rel="canonical" href="${url}">
 ${headExtra(url)}
 <meta name="theme-color" content="#090807">
@@ -353,8 +361,8 @@ function pageShell(p, main) {
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>${esc(p.title)}</title>
-<meta name="description" content="${esc(p.description)}">
+<title>${esc(serpTitle(p.title))}</title>
+<meta name="description" content="${esc(serpDesc(p.description))}">
 <link rel="canonical" href="${url}">
 ${headExtra(url, p.noindex)}
 <meta name="theme-color" content="#090807">
@@ -637,7 +645,7 @@ const extraZipSize = (zip) => { const f = path.join(PUBLIC, zip); if (!fs.exists
 const EXTRA = [
   {
     slug: "weberslink-redirects", dir: "weberslink-redirects", file: "weberslink-redirects.php", name: "Weberslink Redirects & 404 Monitor", short: "Redirects & 404 Monitor", menu: "Redirects",
-    title: "Weberslink Redirects & 404 Monitor: Free WordPress Redirect Plugin | WebersLink",
+    title: "Free WordPress Redirect & 404 Monitor Plugin | WebersLink",
     description: "Download Weberslink Redirects & 404 Monitor: a free WordPress plugin for 301 redirects (exact, folder or regex), a 404 monitor with smart suggestions, automatic redirects when a URL changes, a URL tester and CSV import/export.",
     h1: "Weberslink Redirects &amp; 404 Monitor — <em>never lose a visitor to a dead link.</em>",
     lead: "Fix broken links in one click, keep SEO value when pages move, and see exactly where every address goes.",
@@ -669,7 +677,7 @@ const EXTRA = [
   },
   {
     slug: "weberslink-security", dir: "weberslink-security", file: "weberslink-security.php", name: "Weberslink Security Shield", short: "Security Shield", menu: "Security Shield",
-    title: "Weberslink Security Shield: Free WordPress Security & 2FA Plugin | WebersLink",
+    title: "Free WordPress Security & 2FA Plugin | WebersLink",
     description: "Download Weberslink Security Shield: a free WordPress security plugin with login attempt limiting, two-factor authentication (authenticator app and recovery codes), one-click hardening, an activity log and a security check-up.",
     h1: "Weberslink Security Shield — <em>lock the front door properly.</em>",
     lead: "Stop password guessing, add two-factor login, harden WordPress in one click and see a plain-English security score.",
@@ -738,7 +746,7 @@ const EXTRA = [
   },
   {
     slug: "weberslink-cookies", dir: "weberslink-cookies", file: "weberslink-cookies.php", name: "Weberslink Cookie Consent", short: "Cookie Consent", menu: "Cookie Consent",
-    title: "Weberslink Cookie Consent: Free WordPress Cookie Banner & GDPR Plugin | WebersLink",
+    title: "Free WordPress Cookie Banner & GDPR Plugin | WebersLink",
     description: "Download Weberslink Cookie Consent: a free WordPress cookie banner that blocks analytics and marketing scripts until visitors agree, with Google Consent Mode v2, equal Accept and Reject buttons, a consent log and CSV export.",
     h1: "Weberslink Cookie Consent — <em>tracking only after a yes.</em>",
     lead: "A clear, accessible cookie banner that really holds back your analytics and marketing tags, and keeps proof of every choice.",
@@ -773,7 +781,7 @@ const EXTRA = [
   },
   {
     slug: "weberslink-images", dir: "weberslink-images", file: "weberslink-images.php", name: "Weberslink Image Optimizer", short: "Image Optimizer", menu: "Image Optimizer",
-    title: "Weberslink Image Optimizer: Free WordPress Image Compression & WebP Plugin | WebersLink",
+    title: "Free WordPress Image Compression & WebP Plugin | WebersLink",
     description: "Download Weberslink Image Optimizer: a free WordPress plugin that compresses and resizes images on upload, fixes phone rotation, removes location data, creates WebP versions and optimises your whole media library, with no external service.",
     h1: "Weberslink Image Optimizer — <em>lighter pages, same pictures.</em>",
     lead: "Shrink every image on your site without visible loss, serve modern WebP automatically, and keep your originals safe.",
@@ -804,7 +812,7 @@ const EXTRA = [
   },
   {
     slug: "weberslink-popups", dir: "weberslink-popups", file: "weberslink-popups.php", name: "Weberslink Popups & Lead Capture", short: "Popups & Lead Capture", menu: "Popups",
-    title: "Weberslink Popups & Lead Capture: Free WordPress Popup & Email Capture Plugin | WebersLink",
+    title: "Free WordPress Popup & Email Capture Plugin | WebersLink",
     description: "Download Weberslink Popups & Lead Capture: a free WordPress plugin for popups, slide-ins and announcement bars with exit-intent, scroll and click triggers, targeting, frequency limits, spam-protected email capture, CSV export and a webhook.",
     h1: "Weberslink Popups &amp; Lead Capture — <em>turn visitors into subscribers.</em>",
     lead: "Show the right message at the right moment, collect emails safely, and see which popups actually work.",
