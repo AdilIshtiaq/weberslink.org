@@ -15,7 +15,7 @@ module.exports = [
     lead: "The right CMS makes your website easy to keep fresh. The wrong one turns every small change into a support ticket. Use this checklist to choose with confidence.",
     card: { title: "How to Choose a CMS", blurb: "A practical checklist: editors, features, SEO, security, cost and lock-in." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/cms-development", "/blog/headless-cms-vs-wordpress", "/blog/wordpress-vs-custom-website", "/services/website-redesign"],
+    related: ["/services/web-design", "/blog/headless-cms-vs-wordpress", "/blog/wordpress-vs-custom-website"],
     body: `
 <h2>Start with people, not platforms</h2>
 <p>Most CMS decisions go wrong because they start with a platform someone likes, instead of the people who'll use it every week. Before comparing WordPress, Webflow, Shopify or a headless CMS, answer the questions below. The right platform usually becomes obvious.</p>
@@ -73,7 +73,7 @@ module.exports = [
   <li>Three-year cost estimated</li>
   <li>Exit plan: content export and account ownership</li>
 </ol>
-<p>Want a second opinion? Our <a href="/services/cms-development">CMS design and development</a> team builds on WordPress and headless platforms and will recommend the simplest option that fits. For a deeper comparison, read <a href="/blog/headless-cms-vs-wordpress">headless CMS vs WordPress</a>.</p>
+<p>Want a second opinion? Our <a href="/services/web-design">CMS design and development</a> team builds on WordPress and headless platforms and will recommend the simplest option that fits. For a deeper comparison, read <a href="/blog/headless-cms-vs-wordpress">headless CMS vs WordPress</a>.</p>
 `,
     faqs: [
       ["What is the best CMS for a small business?", "For most small businesses, WordPress is a strong default: flexible, affordable and widely supported. Shopify is better if selling products is the main goal."],
