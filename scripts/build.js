@@ -200,6 +200,23 @@ function schema(p) {
       image: SITE + "/og-weberslink.jpg",
     });
   }
+  if (p.project) {
+    const pj = p.project;
+    graph.push({
+      "@type": "CreativeWork",
+      name: strip(p.h1),
+      headline: strip(p.h1),
+      description: p.description,
+      url,
+      mainEntityOfPage: url,
+      image: SITE + pj.img,
+      creator: org,
+      publisher: org,
+      about: pj.services.map((id) => ({ "@type": "Service", name: SVC_BY_ID[id].name, url: SITE + SVC_BY_ID[id].href })),
+      keywords: pj.stack.join(", "),
+      ...(pj.live ? { sameAs: pj.live } : {}),
+    });
+  }
   if (p.software) {
     graph.push({
       "@type": "SoftwareApplication",
@@ -411,6 +428,13 @@ ${stickyCta()}
 `;
 }
 
+const CONTACT_FAQS = [
+  ["How quickly will you reply?", "We reply to every email, WhatsApp message and form within 24 hours on working days, usually much sooner. Calls are scheduled in your time zone."],
+  ["What happens on the free 20-minute call?", "We ask how your leads, bookings or operations are handled today, look at where time or enquiries are being lost, and tell you honestly whether we can help. If we can, you leave with a clear plan and a fixed price for the first piece of work."],
+  ["Is there any obligation or cost to talk?", "No. The call and the website audit are free. Projects get a fixed quote before anything starts, and monthly plans are month-to-month, so you can stop whenever you need to."],
+  ["Where is the team based and which time zones do you cover?", "Our engineering team is in Lahore, Pakistan, and we work with clients in the United Kingdom, the United States and Europe. We schedule calls and handovers in your working hours."],
+  ["What kind of businesses do you work with?", "Growing small and mid-sized businesses, especially service businesses, contractors, clinics, shops and manufacturers that want a website, software, an AI receptionist or automation built and looked after by one in-house team."],
+];
 function contactPage() {
   const main = `<section class="page-hero offer-hero">
   <div class="hero-grid" aria-hidden="true"></div>
@@ -431,21 +455,29 @@ function contactPage() {
     </div>
     <p class="contact-note">United Kingdom · United States · Lahore, Pakistan · Calls scheduled in your time zone. <a href="/about">About us</a></p>
   </div>
+</section>
+<section class="light pad-sm">
+  <div class="wrap faq-grid">
+    <div><div class="kicker">FAQ</div><h2 class="h2">Before you <em>get in touch.</em></h2></div>
+    <div class="faq">
+${CONTACT_FAQS.map(([q, a], i) => `      <details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
+    </div>
+  </div>
 </section>`;
   return pageShell({
     path: "/contact", type: "hub", title: "Contact WebersLink: Book a Walkthrough",
     description: "Book a free 20-minute walkthrough, email, or message WebersLink on WhatsApp. We reply within 24 hours.",
-    card: { title: "Contact" }, crumbs: [],
+    card: { title: "Contact" }, crumbs: [], faqs: CONTACT_FAQS,
   }, main);
 }
 
 // ---------- Hub pages (/services/, /blog/) ----------
-function hub({ path: hp, title, description, h1, lead, kicker, items }) {
-  const body = `<div class="hub-grid">
+function hub({ path: hp, title, description, h1, lead, kicker, items, intro = "", faqs }) {
+  const body = `${intro}<div class="hub-grid">
 ${items.map((r) => `<a class="rel" href="${r.path}"><span class="rel-k">${r.type === "guide" ? r.readMins + " min read" : r.type === "industry" ? "Industry" : "Service"}</span><h2>${esc(r.card.title)}</h2><p>${esc(r.card.blurb)}</p><span class="rel-go">${r.type === "guide" ? "Read guide" : "Learn more"} →</span></a>`).join("\n")}
 </div>`;
   return render({
-    path: hp, type: "hub", title, description, h1, lead, kicker,
+    path: hp, type: "hub", title, description, h1, lead, kicker, faqs,
     card: { title: kicker },
     body,
   }).replace('<div class="wrap prose-wrap">', '<div class="wrap prose-wrap hub">');
@@ -467,6 +499,22 @@ write("/services/", hub({
   h1: "Six services. <em>One team that stays.</em>",
   lead: "Software, web, apps, AI automation, automation and forward deployed engineers, built and looked after by the same people.",
   items: MAIN_SERVICES.map((m) => SERVICES.find((p) => p.path === m.href)).filter(Boolean),
+  intro: `<p>WebersLink is one in-house tech team that designs, builds and looks after the software your business runs on. Instead of juggling a web agency, a freelance developer and an automation specialist, you work with the same people from the first call to long after launch.</p>
+<p>Most clients start with one thing, such as a website that brings in enquiries, an AI receptionist that answers every call, or an automation that stops leads going cold, and add more as it pays off. Plans are month-to-month, and projects get a fixed quote after a free 20-minute call.</p>
+<h2>Which service fits?</h2>
+<ul>
+<li><strong>Not getting enough enquiries?</strong> Start with <a href="/services/web-design">web development</a> and <a href="/services/seo">SEO</a>.</li>
+<li><strong>Missing calls and slow to reply?</strong> An <a href="/services/ai-voice-agents">AI receptionist</a> or <a href="/services/ai-chatbots">AI chatbot</a> answers 24/7 and books appointments.</li>
+<li><strong>Too much manual work?</strong> <a href="/services/automation">Workflow automation</a> and <a href="/services/ai-automation">AI automation</a> connect your tools.</li>
+<li><strong>Need something custom?</strong> <a href="/services/software-development">Software</a> and <a href="/services/app-development">mobile apps</a>, or embed a <a href="/services/forward-deployed-engineers">forward deployed engineer</a> in your team.</li>
+</ul>`,
+  faqs: [
+    ["Do I have to hire you for everything, or can I start with one service?", "Start with one. Most clients begin with a single project, such as a website, an AI receptionist or an automation, and add more once it has paid off."],
+    ["How much do your services cost?", "Websites start from $1,490. Other projects get a fixed quote after a free 20-minute call, and monthly plans are month-to-month with no long contract."],
+    ["Who will actually be doing the work?", "Our own in-house team in Lahore, Pakistan. We don't outsource to freelancers, so the people who build your project are the same ones who look after it afterwards."],
+    ["Which countries do you serve?", "We work with businesses in the United Kingdom, the United States and Europe, and schedule calls in your time zone."],
+    ["Can you improve a website or system I already have?", "Yes. We often take over existing WordPress sites, stores and tools, fix what is losing you enquiries, and keep looking after them."],
+  ],
 }));
 write("/blog/", hub({
   path: "/blog/", kicker: "Guides",
@@ -1103,7 +1151,7 @@ PROJECTS.filter((pj) => pj.detail).forEach((pj) => {
   const d = pj.detail;
   const svcLinks = pj.services.map((id) => SVC_BY_ID[id].href);
   write(`/work/${pj.slug}`, render({
-    path: `/work/${pj.slug}`, type: "project", kicker: pj.type,
+    path: `/work/${pj.slug}`, type: "project", kicker: pj.type, project: pj,
     title: d.title || `${pj.name}: ${pj.type.split(" · ")[0]} | WebersLink`,
     description: pj.blurb,
     h1: d.h1, lead: d.lead,
