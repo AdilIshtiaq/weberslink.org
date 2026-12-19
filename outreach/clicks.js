@@ -16,7 +16,7 @@ const store = require("./store");
 const LINKS = "links.json";
 const CLICKS = "clicks.json";
 const RECENT_MAX = 300;
-const SCANNER_WINDOW_MS = 60 * 1000;
+const SCANNER_WINDOW_MS = 3 * 60 * 1000; // company mail scanners often fetch links a minute or two after delivery
 const TOKEN_RE = /^[A-Za-z0-9]{10,24}$/;
 const BOT_UA = /bot|crawl|spider|slurp|preview|scan|check|monitor|proofpoint|mimecast|barracuda|forcepoint|symantec|trend ?micro|sophos|fortinet|cisco|ironport|zscaler|safelinks|microsoft office|ms-office|outlook-ios|google-?(safety|read-aloud)|feedfetcher|headless|phantom|python|curl|wget|java\/|go-http|okhttp|axios|node-fetch|libwww|httpclient|facebookexternalhit|whatsapp|slack|discord|telegram|skype/i;
 
@@ -56,7 +56,7 @@ function trackHtml(html, { email, source = "", cfg, now = new Date(), env = proc
   let changed = false;
   const out = String(html).replace(/<a\b([^>]*?)\bhref\s*=\s*"([^"]*)"([^>]*)>([\s\S]*?)<\/a>/gi, (all, pre, href, post, inner) => {
     const url = decode(href).trim();
-    if (!/^https?:\/\/[^\s]+$/i.test(url) || url.startsWith(base + "/r/") || url.length > 2000) return all;
+    if (!/^https?:\/\/[^\s]+$/i.test(url) || url.startsWith(base + "/r/") || url.startsWith(base + "/u/") || url.length > 2000) return all; // never track the unsubscribe link
     let tok = mine.get(url);
     if (!tok) { do tok = newToken(); while (db.tokens[tok]); mine.set(url, tok); db.tokens[tok] = { e: email.toLowerCase(), u: url, l: labelFor(inner, url), s: source, c: now.toISOString() }; }
     db.tokens[tok].t = now.toISOString(); // last time this link was emailed: clicks right after it are scanners
@@ -79,10 +79,10 @@ function record(token, { method = "GET", ua = "", now = new Date() } = {}) {
   if (!link) return "";
   if (method !== "GET") return link.u; // HEAD and friends: link checkers, not people
   const t = now.getTime();
-  const key = token + "|" + String(ua).slice(0, 200);
-  if (t - (recentHits.get(key) || 0) < 10 * 1000) return link.u;
+  const key = token; // a scanner and a second scanner, a double-click or a refresh within a minute count once
+  if (t - (recentHits.get(key) || 0) < 60 * 1000) return link.u;
   recentHits.set(key, t);
-  if (recentHits.size > 5000) for (const [k, v] of recentHits) if (t - v > 60 * 1000) recentHits.delete(k);
+  if (recentHits.size > 5000) for (const [k, v] of recentHits) if (t - v > 120 * 1000) recentHits.delete(k);
 
   const scanner = !ua || BOT_UA.test(ua) || (link.t && t - Date.parse(link.t) >= 0 && t - Date.parse(link.t) < SCANNER_WINDOW_MS);
   const db = readClicks();

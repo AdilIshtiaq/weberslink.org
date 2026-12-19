@@ -88,3 +88,15 @@ test("a dashboard reply is sent with tracked links in HTML and real links in tex
   await eng.sendReply({ email: "d@shop.com", html: '<div><a href="https://loom.com/v">watch</a></div>' }, c, { mailboxes: [box] });
   assert.ok(!/\/r\//.test(sent[1].html));
 });
+
+test("the unsubscribe link is never tracked, and a scanner's second visit inside a minute counts once", () => {
+  const html = '<a href="https://weberslink.org/u/abc.def">unsubscribe here</a> <a href="https://demo.example.com">demo</a>';
+  const out = clicks.trackHtml(html, { email: "u@shop.com", source: "email 1", cfg, now: new Date("2026-11-06T10:00:00Z"), env: {} });
+  assert.match(out, /href="https:\/\/weberslink\.org\/u\/abc\.def"/, "unsubscribe link left as it was");
+  assert.strictEqual((out.match(/\/r\//g) || []).length, 1, "only the demo link is tracked");
+  const tok = tokenOf(out), sent = new Date("2026-11-06T10:00:00Z");
+  clicks.record(tok, { ua: UA, now: new Date(sent.getTime() + 90 * 1000) }); // 90 s after sending: still a scanner
+  clicks.record(tok, { ua: "Other/1.0", now: new Date(sent.getTime() + 100 * 1000) }); // second scanner 10 s later: not counted again
+  assert.strictEqual(clicks.forLead("u@shop.com").scanner, 1);
+  assert.strictEqual(clicks.forLead("u@shop.com").clicks, 0);
+});

@@ -211,3 +211,15 @@ test("Gemini overload (503) is retried, then a backup model is used; quota and o
     assert.strictEqual(ai.isBusy({ status: 503 }), true); assert.strictEqual(ai.isBusy(new Error("bad request")), false);
   } finally { ai.setWait(null); ai.setGenerator(null); }
 });
+
+test("insights: nothing left to send, and the old video-audit offer, are called out", () => {
+  const cfg = JSON.parse(JSON.stringify(eng.DEFAULT_CONFIG));
+  cfg.ai.offer = "a free 3-minute video audit of their store's website";
+  cfg.ai.icp = "";
+  const track = [{ email: "a@a.com", status: "finished", step: "4" }, { email: "b@b.com", status: "finished", step: "4" }];
+  const box = [{ email: "m@x.com", enabled: true, paused: false }];
+  const texts = eng.insights(track, cfg, new Date(), box).map((i) => i.text).join("\n");
+  assert.match(texts, /Nothing will be sent/);
+  assert.match(texts, /video audit/);
+  assert.match(texts, /ideal customer/);
+});

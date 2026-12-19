@@ -194,6 +194,9 @@ async function parseIncoming(p) {
     if (/^(message\/|text\/rfc822)/.test(a.contentType || "") && a.content) body += "\n" + a.content.toString("utf8", 0, 8000);
   }
   const fresh = freshReply(p.text || "");
+  // Auto-responders announce themselves in headers (RFC 3834 and the common vendor ones): no person wrote this.
+  const hdr = (k) => String(p.headers && p.headers.get(k) || "").toLowerCase();
+  const auto = (hdr("auto-submitted") && hdr("auto-submitted") !== "no") || Boolean(hdr("x-autoreply") || hdr("x-autorespond") || hdr("x-auto-response-suppress")) || /auto_reply|auto-reply/.test(hdr("precedence"));
   const from = p.from && p.from.value && p.from.value[0] ? p.from.value[0] : {};
   return {
     from: String(from.address || "").toLowerCase(),
@@ -203,6 +206,7 @@ async function parseIncoming(p) {
     references: Array.isArray(p.references) ? p.references.join(" ") : p.references || "",
     body: body.slice(0, 8000),
     fresh: fresh.slice(0, 3000),
+    auto,
   };
 }
 

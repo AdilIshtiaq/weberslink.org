@@ -212,3 +212,15 @@ test("the dashboard script is valid JavaScript and the page loads it as an exter
 });
 
 test.after(() => fs.rmSync(DIR, { recursive: true, force: true }));
+
+test("an auto-responder is an auto-reply (headers or wording), not a person replying; a real reply still is", async () => {
+  const track = () => [{ email: "info@shop.com", store: "Shop", domain: "shop.com", status: "active", step: "1", first_message_id: "<abc@x>", last_message_id: "<abc@x>" }];
+  const byHeader = await mail.parseIncoming(await simpleParser(raw("Shop <info@shop.com>", "Re: quick question", "Thanks for your note.\r\n", "In-Reply-To: <abc@x>\r\nAuto-Submitted: auto-replied\r\n")));
+  assert.strictEqual(byHeader.auto, true);
+  const byWords = await mail.parseIncoming(await simpleParser(raw("Shop <info@shop.com>", "Re: quick question", "Hello! We respond to all inquiries within 24 hours.\r\n", "In-Reply-To: <abc@x>\r\n")));
+  const person = await mail.parseIncoming(await simpleParser(raw("Shop <info@shop.com>", "Re: quick question", "Sure, tell me more\r\n", "In-Reply-To: <abc@x>\r\n")));
+  assert.strictEqual(person.auto, false);
+  assert.deepStrictEqual(eng.classify([byHeader], track(), ["me@x.com"]).map((c) => c.kind), ["AUTO-REPLY"]);
+  assert.deepStrictEqual(eng.classify([byWords], track(), ["me@x.com"]).map((c) => c.kind), ["AUTO-REPLY"]);
+  assert.deepStrictEqual(eng.classify([person], track(), ["me@x.com"]).map((c) => c.kind), ["REPLIED"]);
+});

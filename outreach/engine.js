@@ -31,6 +31,8 @@ const BOUNCE_SUBJ = /undeliver|delivery (status|failure|has failed)|returned mai
 const BOUNCE_DELAY = /action:\s*(delayed|delivered|relayed)|\(delay\)|delivery (has been )?delayed|will (keep|continue) (trying|to try)|still trying|warning:/i;
 const BOUNCE_PERMANENT = /action:\s*failed|status:\s*5\.\d+\.\d+|does(n'?t| not) exist|user unknown|unknown user|no such user|address (not found|rejected)|mailbox (unavailable|not found|full|disabled)|couldn'?t be found|wasn'?t delivered|was not delivered|could not (be )?deliver(ed)?|unable to deliver|not delivered|failed permanently|permanent (error|failure)|undeliverable|\b55\d[ -]/i;
 const AUTO_REPLY = /auto.?reply|automatic reply|out of (the )?office|autoresponder|thank you for (contacting|your (email|message))/i;
+// Phrases only an auto-responder uses ("we respond to all inquiries within 24 hours"), for senders that set no header or subject.
+const AUTO_BODY = /\b(this is an automated|automated (reply|response|message)|auto-?generated|do not reply to this (email|message)|we (will )?(respond|reply|get back) to all (inquiries|enquiries|emails|messages|requests) within)\b/i;
 const FREE_MAIL = /^(gmail|googlemail|yahoo|ymail|hotmail|outlook|live|msn|aol|icloud|me|comcast|verizon|proton|protonmail|gmx|mail)\./i;
 const EMAIL_RE = /[A-Za-z0-9._%+\-]+@[A-Za-z0-9.\-]+\.[A-Za-z]{2,}/g;
 const DAYS = ["sun", "mon", "tue", "wed", "thu", "fri", "sat"];
@@ -40,6 +42,7 @@ const COUNTRY_ALIAS = { "UNITED STATES": "US", USA: "US", "UNITED KINGDOM": "UK"
 // What a fresh install (or a wiped data folder) starts with: the owner's own settings, taken from their backup of 2026-10-13.
 // Anything saved in the dashboard wins over these. Live sending stays OFF by default. The notification address is private,
 // so it is not written here: set OUTREACH_NOTIFY_EMAIL in Hostinger and it becomes the default (see loadConfig).
+const OLD_DEFAULT_OFFER = "a free 3-minute video audit of their store's website";
 const DEFAULT_CONFIG = {
   signature: { name: "Hassan Ali", title: "Founder", company: "WebersLink", website: "weberslink.org",
     postal_address: "2315 Chestnut Street, Montgomery, Alabama 36107, United States", accent_color: "#ef1421", logo: true },
@@ -55,7 +58,7 @@ const DEFAULT_CONFIG = {
     { id: 3, email: "sienna_carter@weberslink.org", from_name: "Sienna Carter", enabled: true, smtp_host: "smtp.hostinger.com", smtp_port: 465, imap_host: "imap.hostinger.com", imap_port: 993 },
   ],
   // Gemini features (need GEMINI_OUTREACH_KEY on the server). They only ever make sending MORE careful; nothing is sent by the AI.
-  ai: { classify_replies: true, draft_replies: true, icp: "", min_score: 0, prioritise_by_score: true, booking_link: "", offer: "a free 3-minute video audit of their store's website", webhook_url: "" },
+  ai: { classify_replies: true, draft_replies: true, icp: "Small local service businesses (roofing, plumbing, HVAC, electrical) that miss calls while the team is out on jobs", min_score: 0, prioritise_by_score: true, booking_link: "", offer: "an AI receptionist that answers their missed calls, books the estimate and texts them the details", webhook_url: "" },
   // Mailboxes warm each other up: a few short messages a day between your own inboxes, opened, rescued from spam and answered.
   warmup: { enabled: false, per_day: 4, reply_percent: 60 },
   // Campaigns: groups of leads by place and business type, each with its own mailboxes, daily cap and (optionally) email copy.
@@ -533,7 +536,7 @@ function classify(messages, track, myAddrs) {
     if (DONE_STATUSES.includes(lead.status) || lead.status === "new") continue;
     const snippet = fresh.replace(/\s+/g, " ").trim().slice(0, 300);
     const prevStatus = lead.status;
-    if (AUTO_REPLY.test(msg.subject) && !STOP_WORDS.test(fresh)) {
+    if ((msg.auto || AUTO_REPLY.test(msg.subject) || AUTO_BODY.test(fresh)) && !STOP_WORDS.test(fresh)) {
       lead.note = `auto-reply ${stamp}`;
       changes.push({ kind: "AUTO-REPLY", lead, snippet, text: fresh || msg.body, subject: msg.subject, prevStatus }); // the sequence goes on; Gemini may read a return date
       continue;
@@ -1144,6 +1147,12 @@ function insights(track, cfg, now, mailboxes) {
   } else if (track.length >= 20 && new Set(track.map((t) => t.country).filter(Boolean)).size + new Set(track.map((t) => t.category).filter(Boolean)).size > 3) {
     add("info", "Your leads span several places or business types. Campaigns let you email each group with its own copy, mailboxes and daily limit.", "campaigns");
   }
+  if (track.length && !waiting.length && !track.some((t) => t.status === "active") && mailboxes.some((m) => m.enabled)) {
+    add("bad", `Nothing will be sent: no leads are waiting and none are part-way through the sequence (${track.filter((t) => t.status === "finished").length} finished it). Import or find new leads.`, "leads");
+  }
+  if (cfg.ai && cfg.ai.offer === OLD_DEFAULT_OFFER) add("warn", `Settings > AI & automation still says you offer "${OLD_DEFAULT_OFFER}". Change it to what your emails sell, or Gemini's suggested replies will offer the wrong thing.`, "settings:ai");
+  if (cfg.ai && !cfg.ai.icp && track.length) add("info", "Describe your ideal customer (Settings > AI & automation) so leads can be scored and the best ones emailed first.", "settings:ai");
+  if (cfg.ai && !cfg.ai.booking_link) add("info", "Add a booking link (Settings > AI & automation) so suggested replies can offer a meeting.", "settings:ai");
   const late = track.filter((t) => t.status === "replied" && t.loom_sent !== "1" && t.replied_at && now.getTime() - Date.parse(t.replied_at) > 24 * 36e5).length;
   if (late) add("warn", `${late} repl${late === 1 ? "y has" : "ies have"} waited over 24 hours without the video. Answer them first.`, "replies");
   const pos = track.filter((t) => ai.POSITIVE.includes(t.reply_label) && t.status === "replied" && !t.outcome).length;
@@ -1438,5 +1447,5 @@ async function processScheduled(cfg = loadConfig(), deps = {}, now = new Date())
   return sent;
 }
 
-module.exports = { sendReply, fetchReplyMessage, replyFields, scheduleReply, cancelScheduled, cancelAllScheduled, listScheduled, processScheduled, autoRunDue, MAX_PER_MAILBOX_PER_DAY, RESCAN_MS, logTail, markInterrupted, readLastRun, windowState, inWindow, campaignDate, domainReceivesMail, nextEmail, sendTest, dnsHealth, resolveHeld, DEFAULT_CONFIG, loadConfig, saveConfig, sanitizeConfig, importLeads, classify, dueFollowups, runOnce,
+module.exports = { insights, sendReply, fetchReplyMessage, replyFields, scheduleReply, cancelScheduled, cancelAllScheduled, listScheduled, processScheduled, autoRunDue, MAX_PER_MAILBOX_PER_DAY, RESCAN_MS, logTail, markInterrupted, readLastRun, windowState, inWindow, campaignDate, domainReceivesMail, nextEmail, sendTest, dnsHealth, resolveHeld, DEFAULT_CONFIG, loadConfig, saveConfig, sanitizeConfig, importLeads, classify, dueFollowups, runOnce,
   startRun, requestStop, previewNext, status, markSetup, bulkLeads, leadQuery, leadFacets, STAGE_NAMES, campaignOptions, campaignPreview, assignCampaigns, leadMatches, queueOrder, cfgFor, healthScore, analytics, loadState, tzParts, isSendDay, today, run, log };
