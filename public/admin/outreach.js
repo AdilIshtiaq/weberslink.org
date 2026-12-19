@@ -871,7 +871,7 @@
   }
 
   // ---------------------------------------------------------------- templates
-  var FIELD_LABELS = [["greeting", "Hi Name,"], ["custom_line_para", "Personal line"], ["store", "Business name"], ["domain", "Website"], ["category", "Business type"], ["sender_first_name", "Your first name"], ["company", "Your company"]];
+  var FIELD_LABELS = [["greeting", "Hi Name,"], ["custom_line_para", "Personal line"], ["store", "Business name"], ["domain", "Website"], ["category", "Business type"], ["sender_first_name", "Your first name"], ["company", "Your company"], ["form_link", "Project form link (emails 2-4)"]];
   function tplLabel(t) {
     var g = (state.gaps || [])[t.step - 2];
     return "Email " + t.step + (t.step === 1 ? " · first email" + (t.variant !== "a" ? " (version " + t.variant.toUpperCase() + ")" : "") : g ? " · " + g + " day" + (g === 1 ? "" : "s") + " later" : " · follow-up");

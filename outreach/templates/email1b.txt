@@ -2,12 +2,12 @@ Subject: who answers {store}'s phone after hours?
 
 {greeting}
 
-{custom_line_para}When a roofer is up on a job, the phone still rings. A homeowner with a leak or storm damage usually calls the next company on the list if nobody picks up.
+{custom_line_para}If I called {store} after hours tonight, would someone pick up?
 
-I'm {sender_first_name} from {company}. We build and run AI call answering for local businesses: it picks up every call, day or night, answers common questions, books the inspection or estimate, and texts you the details.
+When you're out on a job, the phone still rings. A homeowner with a leak or storm damage usually calls the next company on the list if nobody answers.
 
-I'd like to record a free short video showing how it would answer calls for {store}.
+I'm {sender_first_name} from {company}. We build and run AI call answering for local businesses: it picks up every call, day or night, answers common questions, books the estimate and texts you the details.
 
-No call, no catch. Want me to send it over?
+Want me to show you what it would say when a customer calls {store}?
 
 {sender_first_name}

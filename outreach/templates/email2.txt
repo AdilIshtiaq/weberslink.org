@@ -2,8 +2,10 @@ Subject: {store} calls
 
 {greeting}
 
-Quick follow-up. For a roofing company, one missed call can be a repair or a full roof, so even a few unanswered calls a month add up.
+Quick follow-up. If it's easy, tell us a bit about {store} and what you'd want it to handle on a call, and I'll build a short demo around your business.
 
-AI call answering picks up in seconds, asks what is going on, books the estimate and sends you a text with the details. If it isn't sure, it hands the call to you. The video shows how that would sound for {store}. It is free and takes me a few minutes to record. Should I send it?
+It takes about a minute: {form_link}
+
+No call needed first. If it looks useful, we can book 15 minutes after.
 
 {sender_first_name}

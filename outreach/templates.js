@@ -127,7 +127,16 @@ function fieldsFor(lead, cfg) {
     sender_name: sig.name || "",
     company: sig.company || "",
     website: sig.website || "",
+    form_link: formLink(lead, sig),
   };
+}
+
+/** The project form on our own site, with the lead's email prefilled so a submission is matched to the lead. */
+function formLink(lead, sig) {
+  let origin = "https://weberslink.org";
+  try { const site = String(sig.website || "").trim(); if (site) origin = new URL(/^https?:/i.test(site) ? site : "https://" + site).origin; } catch (e) { /* keep default */ }
+  const email = String(lead.email || "").trim();
+  return `${origin}/start${email ? "?e=" + encodeURIComponent(email) : ""}`;
 }
 
 const SAMPLE_LEAD = { custom_line: "I saw that Example Store sells organic cotton basics with free returns.", research_status: "approved", store: "Example Store", domain: "example.com", psi: "34", lcp: "6.1", first_name: "", country: "US", category: "Apparel", niche: "Fashion & Apparel", email: "owner@example.com" };
