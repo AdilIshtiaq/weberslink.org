@@ -297,6 +297,7 @@ for "any"), with its own **mailboxes**, **daily limit** and, optionally, its own
 - **Sending rules:** with no campaigns, every lead is emailed as before. Once any campaign exists, only leads in a campaign that is **On** are emailed
   (a paused campaign sends nothing, including follow-ups). Campaigns take turns in the queue so a big one never starves the others. A campaign's daily limit is shared across its mailboxes
   and counts across runs; the mailboxes' own limits and warm-up still apply. Follow-ups always come from the mailbox that sent the first email.
+- **Ready-made campaign emails:** `outreach/templates/campaign-starters/website-offer/email1.txt` is a first email for a "Website offer" campaign (category "Website offer" in the lead file). Create the campaign, open Emails -> "Emails for" that campaign, paste the file into Email 1 and save; emails 2-4 keep using your defaults.
 - **Own emails:** Emails tab -> "Emails for" -> pick the campaign, edit and save. Anything you don't change there uses your default emails. "Reset to default" removes the campaign's edit.
 - **Dashboard:** a Campaigns table (waiting, in sequence, sent today, replies, positives, bounces, days to finish) and **Worth your attention**, which spells out problems
   and opportunities from your data: leads matching no campaign, a campaign with no mailbox or no leads, a paused mailbox or campaign, bounces, a campaign replying at twice the rate of another, replies waiting over 24 hours.

@@ -1,0 +1,11 @@
+Subject: {store}'s website
+
+{greeting}
+
+{custom_line_para}Is {domain} bringing in the enquiries you'd like?
+
+I'm {sender_first_name} at {company}. We build fast, simple websites for local businesses, and can add an AI receptionist so calls and messages get answered too.
+
+If it's useful, tell me what {store} needs here and I'll come back with ideas: {form_link}
+
+{sender_first_name}
