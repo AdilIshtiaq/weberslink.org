@@ -6,6 +6,6 @@ I'll stop emailing after this one so I don't clutter your inbox.
 
 If missed calls ever start to bug you, the form is here whenever you're ready: {form_link}
 
-Wishing {store} a great season.
+Wishing {store} a great month.
 
 {sender_first_name}
