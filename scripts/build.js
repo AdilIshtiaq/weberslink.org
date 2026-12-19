@@ -201,6 +201,15 @@ function schema(p) {
       image: SITE + "/og-weberslink.jpg",
     });
   }
+  if (p.path === "/work/") {
+    const list = PROJECTS.filter((pj) => pj.detail);
+    graph.push({
+      "@type": "ItemList",
+      name: "WebersLink projects",
+      numberOfItems: list.length,
+      itemListElement: list.map((pj, i) => ({ "@type": "ListItem", position: i + 1, name: pj.name, url: SITE + "/work/" + pj.slug })),
+    });
+  }
   if (p.project) {
     const pj = p.project;
     graph.push({
