@@ -7,6 +7,7 @@ module.exports = [
     path: "/blog/small-business-website-cost",
     type: "guide",
     date: DATE,
+    updated: "2026-12-19",
     readMins: 7,
     title: "How Much Does a Small Business Website Cost in 2026? | WebersLink",
     description: "Small business website costs in 2026: DIY builders vs freelancers vs agencies, what drives the price, ongoing costs and how to budget for a site that brings in clients.",
@@ -58,12 +59,22 @@ module.exports = [
   <li>What's included after launch, and what costs extra?</li>
 </ol>
 
+<h2>A simple way to set your budget</h2>
+<ol>
+  <li><strong>Put a value on one client.</strong> If a new client is worth $2,000 and the site brings in two a month, it is worth far more than its price tag.</li>
+  <li><strong>List what the site must do</strong>: book calls, take payments, show a gallery, rank locally. Each extra function adds cost.</li>
+  <li><strong>Get two or three fixed quotes</strong> and compare what is included after launch, not just the headline price.</li>
+  <li><strong>Keep 10–20% of the first-year cost</strong> aside for improvements once real visitors show you what to fix.</li>
+</ol>
+
 <h2>What WebersLink charges</h2>
 <p>We publish our prices: a <strong>Website</strong> you own outright from <strong>$1,490</strong> one-time, the <strong>Lead System</strong> at <strong>$490/month</strong> + $1,490 setup (website, AI assistant, booking, follow-up and reviews — hosted and managed), and <strong>Growth Engine</strong> at <strong>$990/month</strong> + setup (adds local SEO, Google Business Profile and ads). Every project gets a fixed quote before work starts. See <a href="/services/web-design">our web design service</a>.</p>
 `,
     faqs: [
       ["What is a reasonable price for a small business website?", "For a professionally designed, mobile-friendly site with proper SEO, $1,500–$6,000 is a reasonable range for most small service businesses, plus modest monthly hosting and maintenance."],
       ["Is it cheaper to build a website myself?", "Up front, yes. But DIY sites often cost more in lost enquiries, time spent and eventual rebuilds. They're a good choice when you're testing an idea on a tiny budget."],
+      ["Why do website quotes vary so much?", "Quotes differ in scope more than in hourly rate: number of pages, custom design vs template, copywriting, integrations, SEO setup and what support follows launch. Ask each provider to list exactly what is included."],
+      ["How long does it take to build a small business website?", "A simple site usually takes two to six weeks once the content is ready. Larger sites with booking, e-commerce or integrations take longer. Late content from the client is the most common cause of delay."],
       ["Do I have to pay monthly for a website?", "You'll always pay for hosting and a domain. Maintenance and marketing plans are optional but help the site keep performing."],
     ],
   },
@@ -73,6 +84,7 @@ module.exports = [
     path: "/blog/ai-chatbot-cost",
     type: "guide",
     date: DATE,
+    updated: "2026-12-19",
     readMins: 6,
     title: "How Much Does an AI Chatbot Cost? (2026 Guide) | WebersLink",
     description: "AI chatbot costs for small businesses in 2026: subscription tools vs custom builds, usage fees, setup costs and how to calculate whether a chatbot pays for itself.",
@@ -81,7 +93,7 @@ module.exports = [
     lead: "Subscription tools, custom builds, usage fees and setup — what small businesses really pay for an AI chatbot in 2026, and how to work out if it's worth it.",
     card: { title: "How Much Does an AI Chatbot Cost?", blurb: "Subscription vs custom chatbot pricing and how to calculate ROI." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/ai-chatbots", "/blog/speed-to-lead", "/services/automation", "/blog/small-business-website-cost"],
+    related: ["/services/ai-chatbots", "/blog/ai-voice-agent-cost", "/blog/speed-to-lead", "/services/automation", "/blog/small-business-website-cost"],
     body: `
 <p><strong>Short answer:</strong> most small businesses pay roughly <strong>$20–$150 per month</strong> for an off-the-shelf AI chatbot tool, while a done-for-you custom assistant typically costs a <strong>one-time setup fee in the low thousands</strong> plus modest monthly running costs. Several 2026 pricing guides, including <a href="https://denser.ai/blog/how-much-chatbot-cost/" target="_blank" rel="noopener">Denser's chatbot pricing guide</a>, report similar ranges.</p>
 
@@ -106,6 +118,10 @@ module.exports = [
 <h2>Does a chatbot pay for itself?</h2>
 <p>Use simple maths. If your average new client is worth $1,000 and the assistant books just <strong>one extra client a month</strong> from after-hours or slow-reply enquiries, a $100/month tool or even a few thousand in setup pays back quickly. The bigger win is speed: businesses that respond within minutes reach far more leads than those that reply hours later — see our <a href="/blog/speed-to-lead">speed-to-lead guide</a>.</p>
 
+<h2>A worked example (with your own numbers)</h2>
+<p>Say the assistant costs $150/month all-in. If an average job is worth $800 and you win it from half of the extra leads it saves, you need only <strong>one extra booked job every five or six months</strong> to break even. Swap in your own job value and enquiry volume: if enquiries arrive after hours or while you are busy, the case usually gets stronger. These are illustrative figures, not a guarantee.</p>
+<p>If most of your missed enquiries are phone calls rather than web chats, compare this with an AI receptionist: see <a href="/blog/ai-voice-agent-cost">what an AI voice agent costs</a>.</p>
+
 <h2>Questions to ask before you buy</h2>
 <ol>
   <li>What happens when the bot doesn't know the answer?</li>
@@ -120,6 +136,8 @@ module.exports = [
 `,
     faqs: [
       ["Are free AI chatbots good enough?", "Free tiers are fine for testing, but they usually limit conversations, branding and integrations. Most businesses that rely on a chatbot for leads end up on a paid plan."],
+      ["What costs do chatbot vendors not put on the pricing page?", "Per-conversation or per-message overage fees, charges for extra channels such as WhatsApp, fees for CRM and calendar integrations, and the time you spend keeping its answers up to date. Ask for a worst-case month, not just the headline plan."],
+      ["Is a chatbot or an AI voice agent better for my business?", "A chatbot suits businesses whose enquiries arrive through the website or WhatsApp. A voice agent suits businesses that miss phone calls, such as trades and clinics. Many use both."],
       ["Can an AI chatbot replace a receptionist?", "It can handle routine questions and bookings around the clock, freeing your team for complex conversations. Most businesses use it alongside people, not instead of them."],
     ],
   },
@@ -129,6 +147,7 @@ module.exports = [
     path: "/blog/speed-to-lead",
     type: "guide",
     date: DATE,
+    updated: "2026-12-19",
     readMins: 6,
     title: "Speed to Lead: Why 5 Minutes Wins Clients | WebersLink",
     description: "What speed to lead is, why the first business to respond usually wins the job, and 6 practical ways small businesses can reply to every lead within minutes.",
@@ -137,7 +156,7 @@ module.exports = [
     lead: "The first business to respond usually wins the job. Here's what the research says about lead response time — and how to reply to every enquiry within minutes, even when you're busy.",
     card: { title: "Speed to Lead: Why 5 Minutes Matters", blurb: "Why the first business to respond wins — and how to reply in minutes." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/ai-chatbots", "/services/automation", "/industries/contractors", "/blog/ai-chatbot-cost"],
+    related: ["/services/ai-chatbots", "/services/automation", "/industries/contractors", "/blog/ai-chatbot-cost", "/blog/ai-receptionist-vs-answering-service"],
     body: `
 <p><strong>Speed to lead</strong> is the time between a prospect enquiring — a form, a call, a chat — and your business responding. It's one of the most overlooked drivers of revenue for small businesses.</p>
 
@@ -163,6 +182,15 @@ module.exports = [
   <li><strong>Measure it</strong>. Track average response time weekly. What gets measured gets faster.</li>
 </ol>
 
+<h2>How to audit your own response time in 15 minutes</h2>
+<ol>
+  <li>Submit your website form, send a WhatsApp message and call your main number, ideally outside working hours, and note how long each takes to get a real answer.</li>
+  <li>Check where each lead lands and who is notified.</li>
+  <li>Read the auto-reply as a customer would: does it answer anything, or offer a next step?</li>
+  <li>Fix the slowest channel first, usually with an instant reply and a booking link.</li>
+</ol>
+<p>Missed phone calls are the biggest leak for many trades and clinics. See how an <a href="/blog/ai-receptionist-vs-answering-service">AI receptionist compares with an answering service</a>.</p>
+
 <div class="callout"><i>⏱️</i><div><strong>Quick test:</strong> fill in your own website's contact form right now. How long until you get a reply — and what does it say?</div></div>
 
 <h2>Speed alone isn't enough</h2>
@@ -170,6 +198,7 @@ module.exports = [
 `,
     faqs: [
       ["What is a good lead response time?", "Aim for under 5 minutes during business hours and an instant automated reply outside them. Many top performers respond in under a minute using automation or AI."],
+      ["How do I measure my speed to lead?", "Note the time each enquiry arrives and the time of the first real reply, then average it weekly by channel. A shared inbox or CRM with timestamps makes this easy."],
       ["Does speed to lead matter for B2B as well as home services?", "Yes. The research was originally done on B2B web leads, and the same principle applies to any business where prospects contact several providers."],
     ],
   },
