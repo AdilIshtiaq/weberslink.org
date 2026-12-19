@@ -2,9 +2,9 @@ Subject: quick question about {store}
 
 {greeting}
 
-{custom_line_para}Quick question: if I called {store} after hours tonight, would someone pick up?
+{custom_line_para}Quick question: if a customer called {store} after hours tonight, or sent a message, would anyone reply?
 
-I'm {sender_first_name} at {company}. We set up an AI receptionist that answers missed calls, books the appointment and texts you the details.
+I'm {sender_first_name} at {company}. We set up an AI receptionist that answers calls and messages, books the appointment and sends you the details.
 
 Happy to make a short demo for {store}. Tell me a bit about the business here and I'll send it over: {form_link}
 

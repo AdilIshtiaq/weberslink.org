@@ -48,7 +48,7 @@ test("every bundled template renders with no leftover fields; A/B differ only in
   assert.doesNotMatch(a.text, /\$|£|\{|\}/); // email 1 never sells or quotes money
   assert.strictEqual((a.text.match(/https?:\/\/\S+/g) || []).length, 1, "email 1 has exactly one link: the project form");
   assert.match(a.text, /weberslink\.org\/start\?e=/, "and it is the project form");
-  assert.match(a.text, /We set up an AI receptionist that answers missed calls/, "roofing campaign leads with the AI receptionist");
+  assert.match(a.text, /We set up an AI receptionist that answers calls and messages/, "email 1 leads with the AI receptionist");
   assert.match(a.text, /I'm [A-Za-z]+ at WebersLink/, "says who is writing and from where");
   assert.match(a.text, /Lens Hub/, "uses the business name");
   for (const step of [1, 2, 3, 4]) {
