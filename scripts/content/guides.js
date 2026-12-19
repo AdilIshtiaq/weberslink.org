@@ -208,6 +208,7 @@ module.exports = [
     path: "/blog/wordpress-vs-custom-website",
     type: "guide",
     date: DATE,
+    updated: "2026-12-19",
     readMins: 6,
     title: "WordPress vs Custom Website for Small Business | WebersLink",
     description: "WordPress vs a custom-coded website for small businesses: cost, speed, security, SEO, editing and maintenance compared — plus which to choose for your situation.",
@@ -216,7 +217,7 @@ module.exports = [
     lead: "An honest comparison of cost, speed, security, SEO and ease of editing — from a team that builds both every month.",
     card: { title: "WordPress vs Custom Website", blurb: "Cost, speed, security and SEO compared — and which to choose." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/web-design", "/blog/small-business-website-cost", "/services/ecommerce"],
+    related: ["/services/web-design", "/blog/small-business-website-cost", "/blog/headless-cms-vs-wordpress", "/services/ecommerce"],
     body: `
 <p><strong>Short answer:</strong> choose <strong>WordPress</strong> if you want to edit everything yourself, add features with plugins and keep up-front costs low. Choose a <strong>custom-built website</strong> if speed, security and low maintenance matter most and your content doesn't change daily. Both can rank well on Google when built properly.</p>
 
@@ -248,6 +249,15 @@ module.exports = [
   <li>You need custom functionality like calculators, portals or integrations.</li>
 </ul>
 
+<h2>Questions to settle before you choose</h2>
+<ol>
+  <li><strong>Who will edit the site, and how often?</strong> Frequent editing by non-developers favours WordPress.</li>
+  <li><strong>Who will do updates and backups?</strong> WordPress needs someone to own this. If nobody will, plan for a maintenance plan or choose a lower-maintenance build.</li>
+  <li><strong>What must it integrate with?</strong> Booking, CRM, payments and phone systems can be done either way, but check what each option costs.</li>
+  <li><strong>Who owns it?</strong> Whichever you choose, make sure the code, hosting account and domain are in your name.</li>
+</ol>
+<p>Also consider the middle route: a headless setup keeps a familiar editing screen with a faster front end. See <a href="/blog/headless-cms-vs-wordpress">headless CMS vs WordPress</a> and <a href="/blog/how-to-choose-a-cms">how to choose a CMS</a>.</p>
+
 <h2>What about SEO?</h2>
 <p>Google doesn't prefer one platform. It rewards fast, helpful, well-structured pages. WordPress makes SEO plugins easy; custom builds make speed easy. What matters most is content, structure and links.</p>
 
@@ -256,6 +266,8 @@ module.exports = [
 `,
     faqs: [
       ["Is WordPress still good in 2026?", "Yes. It powers a large share of the web and is still an excellent choice for content-heavy sites and stores — as long as it's kept updated."],
+      ["Is WordPress or a custom website cheaper in the long run?", "WordPress is usually cheaper to start. Over several years the gap narrows, because WordPress needs ongoing updates, backups and security care, while a custom site has fewer moving parts. Compare the total cost over three years, not just the build price."],
+      ["Which is faster, WordPress or a custom website?", "A custom build is usually faster by default because it ships only the code it needs. A well-built WordPress site with a lightweight theme and few plugins can also be fast, but heavy page builders and many plugins slow it down."],
       ["Can I switch from WordPress to a custom site later?", "Yes. With proper 301 redirects you can move platforms without losing your search rankings."],
     ],
   },
@@ -265,6 +277,7 @@ module.exports = [
     path: "/blog/contractor-website-checklist",
     type: "guide",
     date: DATE,
+    updated: "2026-12-19",
     readMins: 7,
     title: "Contractor Website Checklist: 15 Must-Haves | WebersLink",
     description: "A practical contractor website checklist: 15 things every roofing, remodeling, plumbing and HVAC website needs to rank locally and turn visitors into booked estimates.",
@@ -273,7 +286,7 @@ module.exports = [
     lead: "Use this checklist to audit your roofing, remodeling, plumbing, HVAC or handyman website — and find the gaps that are sending homeowners to your competitors.",
     card: { title: "Contractor Website Checklist: 15 Must-Haves", blurb: "Audit your contractor website against what homeowners look for." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/industries/contractors", "/blog/speed-to-lead", "/services/seo", "/services/ai-chatbots"],
+    related: ["/industries/contractors", "/blog/speed-to-lead", "/blog/ai-receptionist-vs-answering-service", "/services/seo", "/services/ai-chatbots"],
     body: `
 <p>Homeowners usually open several contractor websites and call the one that looks most trustworthy and easiest to contact. Run through this checklist and tick off what your site already does.</p>
 
@@ -308,10 +321,22 @@ module.exports = [
   <li><strong>Financing information</strong> for larger jobs, if you offer it.</li>
 </ol>
 
+<h2>Quick wins you can do this week</h2>
+<ul>
+  <li>Make the phone number tap-to-call and visible without scrolling.</li>
+  <li>Add five real project photos with a one-line caption saying the job type and town.</li>
+  <li>Ask your last five happy customers for a Google review and link to it from your homepage.</li>
+  <li>Shorten the quote form to the essentials and test it on your own phone.</li>
+  <li>Make sure your business name, address and phone number match your Google Business Profile exactly.</li>
+</ul>
+<p>Most calls come when the contractor is on a job. If you are missing them, see how an <a href="/blog/ai-receptionist-vs-answering-service">AI receptionist compares with an answering service</a>.</p>
+
 <div class="callout"><i>✅</i><div><strong>Scored under 10?</strong> Your website is probably losing jobs. Get a <a href="/#audit">free website audit</a> and we'll show you exactly what to fix first.</div></div>
 `,
     faqs: [
       ["What pages should a contractor website have?", "At minimum: home, one page per main service, service-area pages, project gallery, reviews, about, and a contact/estimate page."],
+      ["How many photos should a contractor website have?", "Enough to show the range of your work: aim for several real photos per main service, ideally before-and-after pairs, each with a short caption naming the job type and town. A few genuine photos beat dozens of stock images."],
+      ["How do I get my contractor website to show up in local searches?", "Give each main service its own page, add service-area pages with genuinely local content, keep your Google Business Profile complete and consistent with your site, collect reviews, and make sure the site loads quickly on mobile."],
       ["Do contractors need a website if they have Google Business Profile?", "Yes. Your profile gets you found, but your website is where homeowners compare you and decide. It also strengthens your Map Pack rankings."],
     ],
   },
@@ -321,6 +346,7 @@ module.exports = [
     path: "/blog/website-not-generating-leads",
     type: "guide",
     date: DATE,
+    updated: "2026-12-19",
     readMins: 6,
     title: "Why Is My Website Not Getting Leads? 9 Common Fixes | WebersLink",
     description: "Website getting visitors but no enquiries? 9 common reasons small business websites don't generate leads — and practical fixes you can make this week.",
@@ -329,7 +355,7 @@ module.exports = [
     lead: "Visitors are arriving but the enquiries aren't. These are the nine problems we find most often when we audit small business websites — and how to fix each one.",
     card: { title: "Why Is My Website Not Getting Leads?", blurb: "9 common reasons websites don't convert — and how to fix them." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/web-design", "/blog/speed-to-lead", "/blog/contractor-website-checklist"],
+    related: ["/services/web-design", "/blog/speed-to-lead", "/blog/small-business-website-cost", "/blog/contractor-website-checklist"],
     body: `
 <h2>1. Visitors can't tell what you do in 5 seconds</h2>
 <p>If your headline is "Welcome to our website" or a vague slogan, people leave. Say who you help, what you do and where: "Bookkeeping for restaurants in London".</p>
@@ -358,10 +384,22 @@ module.exports = [
 <h2>9. You're not tracking anything</h2>
 <p>Without tracking form submissions, calls and bookings, you can't tell which pages and channels work. Set up privacy-friendly analytics and conversion events.</p>
 
+<h2>A simple order to fix things</h2>
+<ol>
+  <li><strong>Measure first</strong> (fix 9), so you can tell what changed.</li>
+  <li><strong>Fix the message and the next step</strong> (fixes 1 and 2), which costs only your time.</li>
+  <li><strong>Shorten forms and add proof</strong> (fixes 3 and 5).</li>
+  <li><strong>Speed up the site and your replies</strong> (fixes 4 and 8).</li>
+  <li><strong>Revisit traffic and pricing</strong> (fixes 6 and 7) once the page converts the visitors you already have.</li>
+</ol>
+<p>Change one or two things at a time and give each a few weeks of traffic, so you know what made the difference. If the site itself is the problem, see <a href="/blog/small-business-website-cost">what a better website costs</a>.</p>
+
 <div class="callout"><i>🎥</i><div><strong>Want us to look?</strong> Send your URL for a <a href="/#audit">free website audit</a> — a short video showing the top things costing you enquiries, within 48 hours.</div></div>
 `,
     faqs: [
       ["What is a good conversion rate for a small business website?", "It varies by industry and traffic source, but many service business sites convert somewhere around 2–5% of visitors into enquiries. If you're well below that, the fixes above usually help."],
+      ["How long does it take to see more leads after fixing my website?", "Copy, call-to-action and form changes can show an effect within a few weeks if you have steady traffic. Changes to search rankings usually take longer. Track enquiries before and after each change so you can see what worked."],
+      ["How many visitors do I need before I can judge my conversion rate?", "A few hundred visits to the page you are testing gives a rough picture. With low traffic, focus on obvious fixes such as a clearer message, a visible call to action and a shorter form rather than formal tests."],
       ["Should I redesign or fix my current website?", "If the problems are copy, calls-to-action and forms, fix them first. If the site is slow, dated and hard to edit, a <a href=\"/services/web-design\">redesign</a> is usually better value."],
     ],
   },
