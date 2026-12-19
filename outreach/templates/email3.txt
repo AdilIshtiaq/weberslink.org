@@ -2,8 +2,8 @@ Subject: {store} calls
 
 {greeting}
 
-I don't want to clutter your inbox. Would a short demo of {store}'s phone line answering a call be useful, or is this not a priority right now?
+One more quick thought. Would hearing how {store}'s phone line could sound with an AI receptionist be useful, or is the timing just off right now?
 
-Either answer is fine.
+Either answer is fine. A quick "not now" helps me too.
 
 {sender_first_name}

@@ -2,10 +2,10 @@ Subject: {store} calls
 
 {greeting}
 
-Quick follow-up. If it's easy, tell us a bit about {store} and what you'd want it to handle on a call, and I'll build a short demo around your business.
+Just floating this back up in case it got buried.
 
-It takes about a minute: {form_link}
+The easiest next step: tell me a bit about {store} and what you'd want it to say on a call, and I'll put together a short demo for you. It takes about a minute: {form_link}
 
-No call needed first. If it looks useful, we can book 15 minutes after.
+No pressure, and no call needed first. If you like what you hear, we can grab 15 minutes after.
 
 {sender_first_name}

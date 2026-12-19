@@ -257,7 +257,7 @@ test("a mailbox with its own name signs as that person, without borrowing the ow
   assert.strictEqual(other.signature.name, "Sienna Carter");
   assert.strictEqual(other.signature.title, "");
   const r = tpl.render(1, tpl.SAMPLE_LEAD, other, "a");
-  assert.match(r.text, /I'm Sienna from WebersLink/);
+  assert.match(r.text, /I'm Sienna at WebersLink/);
   assert.doesNotMatch(r.html, /Founder/);
 });
 
