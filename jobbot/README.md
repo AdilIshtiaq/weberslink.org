@@ -1,7 +1,7 @@
 # jobbot
 
 Finds software jobs, writes a tailored note with Claude, and applies on Work at a Startup automatically.
-Remotive / RemoteOK listings are matched and queued in `data/state.json` (no auto-apply there).
+Remotive / RemoteOK jobs are auto-applied on the company page with a best-effort form filler. Only confirmed submissions count as `applied`; captchas, logins and odd forms are logged as `manual:*` in `data/state.json` with the letter saved.
 
 ## Setup
     cd jobbot && npm install && npx playwright install --with-deps chromium

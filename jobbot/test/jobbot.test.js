@@ -29,3 +29,11 @@ test('store round trip', () => {
   const s = store.load(); store.mark(s, 'a', 'applied'); store.save(s);
   assert.ok(store.isSeen(store.load(), 'a'));
 });
+test('generic field mapping', () => {
+  const { fieldValue } = require('../src/generic');
+  const p = { name: 'Ada Lovelace', email: 'a@b.c', phone: '1' };
+  assert.strictEqual(fieldValue('first_name', p), 'Ada');
+  assert.strictEqual(fieldValue('Last name', p), 'Lovelace');
+  assert.strictEqual(fieldValue('Email address', p), 'a@b.c');
+  assert.strictEqual(fieldValue('favorite color', p), null);
+});

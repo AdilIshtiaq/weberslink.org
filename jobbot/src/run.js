@@ -5,6 +5,7 @@ const { pick } = require('./match');
 const { letter } = require('./letter');
 const sources = require('./sources');
 const waas = require('./waas');
+const generic = require('./generic');
 
 const DRY = process.env.DRY_RUN === '1';
 const cfgPath = process.env.JOBBOT_CONFIG || path.join(__dirname, '..', 'config.json');
@@ -34,9 +35,11 @@ async function main() {
         if (!DRY) store.mark(state, job.id, res, { title: job.title, company: job.company });
         console.log(`[${res}] ${job.title} @ ${job.company}`);
       } else {
-        // No automated apply for external boards: queue for manual follow-up.
-        store.mark(state, job.id, 'queued', { title: job.title, company: job.company, url: job.url, letter: text });
-        console.log(`[queued] ${job.title} @ ${job.company} ${job.url}`);
+        let gctx = ctx;
+        if (!gctx) { try { gctx = ctx = await waas.open(true); } catch { gctx = null; } }
+        const res = gctx ? await generic.apply(gctx, job, text, cfg, DRY) : 'manual:no-browser';
+        if (!DRY) store.mark(state, job.id, res, { title: job.title, company: job.company, url: job.url, letter: text });
+        console.log(`[${res}] ${job.title} @ ${job.company} ${job.url}`);
       }
     } catch (e) {
       console.error(`[error] ${job.title}: ${e.message}`);

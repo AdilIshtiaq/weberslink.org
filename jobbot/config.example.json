@@ -2,6 +2,12 @@
   "profile": {
     "name": "Your Name",
     "headline": "Full-stack developer",
+    "email": "you@example.com",
+    "phone": "+1 555 000 0000",
+    "linkedin": "",
+    "github": "",
+    "website": "",
+    "resumePath": "/home/ubuntu/resume.pdf",
     "summary": "Short paragraph about your experience and strengths.",
     "skills": ["javascript", "node", "react", "python"]
   },
