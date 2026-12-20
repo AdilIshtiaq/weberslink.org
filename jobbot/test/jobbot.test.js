@@ -15,13 +15,13 @@ test('scores and filters', () => {
   assert.deepStrictEqual(out.map((j) => j.title), ['Node Developer']);
 });
 test('letter falls back without key / on API failure', async () => {
-  delete process.env.ANTHROPIC_API_KEY;
+  delete process.env.GEMINI_API_KEY;
   const job = { title: 'Dev', company: 'Acme' };
   assert.strictEqual(await letter(job, cfg), template(job, cfg));
-  process.env.ANTHROPIC_API_KEY = 'x';
+  process.env.GEMINI_API_KEY = 'x';
   assert.strictEqual(await letter(job, cfg, async () => { throw new Error('net'); }), template(job, cfg));
-  assert.strictEqual(await letter(job, cfg, async () => ({ ok: true, json: async () => ({ content: [{ text: ' hi ' }] }) })), 'hi');
-  delete process.env.ANTHROPIC_API_KEY;
+  assert.strictEqual(await letter(job, cfg, async () => ({ ok: true, json: async () => ({ candidates: [{ content: { parts: [{ text: ' hi ' }] } }] }) })), 'hi');
+  delete process.env.GEMINI_API_KEY;
 });
 test('store round trip', () => {
   process.env.JOBBOT_DB = require('os').tmpdir() + '/jobbot-test-' + process.pid + '.json';
