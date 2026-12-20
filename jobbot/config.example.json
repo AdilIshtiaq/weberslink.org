@@ -1,0 +1,15 @@
+{
+  "profile": {
+    "name": "Your Name",
+    "headline": "Full-stack developer",
+    "summary": "Short paragraph about your experience and strengths.",
+    "skills": ["javascript", "node", "react", "python"]
+  },
+  "match": {
+    "titleKeywords": ["developer", "engineer", "full stack", "frontend", "backend"],
+    "excludeKeywords": ["senior staff", "principal", "intern", "clearance"],
+    "minScore": 2
+  },
+  "limits": { "maxPerRun": 10, "delayMinSec": 20, "delayMaxSec": 60 },
+  "sources": { "workatastartup": true, "remotive": true, "remoteok": true }
+}
