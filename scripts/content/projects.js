@@ -112,7 +112,7 @@ module.exports = [
     stackLabel: "On the site",
     live: "https://hurmatindustries.com/",
     detail: {
-      title: "Hurmat Industries: Medical Equipment Manufacturer Website Case Study | WebersLink",
+      title: "Hurmat Industries: Medical Equipment Website Case Study",
       h1: "Hurmat Industries: <em>a website that carries a legacy since 1935.</em>",
       lead: "A website for Hurmat Group of Industries, a Pakistani manufacturer and supplier of hospital furniture, surgical equipment, ICU systems, autoclaves and operation theatre equipment. It has to look as established as the company is.",
       gallery: [
