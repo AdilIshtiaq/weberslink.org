@@ -282,6 +282,7 @@ module.exports = [
     path: "/blog/zapier-vs-custom-automation",
     type: "guide",
     date: DATE,
+    updated: "2026-12-21",
     readMins: 7,
     title: "Zapier & Make vs Custom Automation: When to Switch | WebersLink",
     description: "No-code tools like Zapier and Make are a great start. Here's when they stop being enough, what custom automation adds, and how to decide which is right for each workflow.",
@@ -290,7 +291,7 @@ module.exports = [
     lead: "No-code automation tools are one of the best things to happen to small businesses. But they have limits. Here's how to tell when a workflow has outgrown them, and what a custom build adds.",
     card: { title: "Zapier & Make vs Custom Automation", blurb: "When no-code tools are enough, and when a custom build pays off." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/automation", "/blog/business-automation-examples", "/services/forward-deployed-engineers", "/work/outreach-engine"],
+    related: ["/services/automation", "/blog/business-automation-examples", "/blog/ai-chatbot-cost", "/services/forward-deployed-engineers", "/work/outreach-engine"],
     body: `
 <h2>Start with no-code. Seriously.</h2>
 <p>Tools like Zapier and Make let you connect apps and automate simple workflows without writing code: "when a form is submitted, add a row to a sheet and send me a message". For many businesses, that is all they ever need. They're quick to set up, easy to change and affordable at low volumes. If you're just starting with automation, try them first.</p>
@@ -335,6 +336,15 @@ module.exports = [
 <h2>A real example</h2>
 <p>Cold email outreach is a good example of something that outgrows no-code tools. It needs several mailboxes sending at a natural pace, warm-up limits, threaded follow-ups, reading replies and bounces, and stopping instantly when someone answers, all without ever emailing someone twice after a crash. We built this as a custom system, our <a href="/work/outreach-engine">Outreach Engine</a>, because stitching it together from no-code steps would have been costly and fragile.</p>
 
+<h2>Before you rebuild anything: a checklist</h2>
+<ol>
+  <li><strong>List your current automations</strong> and note what each does, how often it runs and what it costs per month.</li>
+  <li><strong>Mark the ones that would hurt if they stopped</strong>, because those need monitoring first.</li>
+  <li><strong>Find the ones that fail or need constant fixing</strong>, since they are the best candidates for a rebuild.</li>
+  <li><strong>Check who can edit each one</strong>. A workflow nobody understands is a risk whichever tool it lives in.</li>
+  <li><strong>Move one workflow at a time</strong>, and run old and new side by side until the results match.</li>
+</ol>
+
 <h2>How to decide for each workflow</h2>
 <ol>
   <li>Is it simple and low-volume? Use a no-code tool.</li>
@@ -346,6 +356,8 @@ module.exports = [
 `,
     faqs: [
       ["Is Zapier or Make better?", "Both are capable. Zapier is often easier for beginners and has a huge app library; Make offers more visual control over complex scenarios. The right choice depends on your apps and how complex your workflows are."],
+      ["How much does Zapier or Make cost compared with custom automation?", "No-code tools charge per task or operation, so a busy multi-step workflow can cost more each month as volume grows. Custom automation costs more to build but usually runs on flat, modest hosting. Compare your actual monthly task usage against a quote for a custom build."],
+      ["Do I have to stop using Zapier or Make if I build something custom?", "No. Most businesses keep simple, low-volume workflows in no-code tools and move only the heavy or business-critical ones into code."],
       ["Can you move my existing Zaps to custom code?", "Yes. We usually rebuild one workflow at a time, run it alongside the old version to check the results match, then switch over."],
       ["Who maintains custom automations?", "Whoever builds them should document and monitor them. Many clients have us look after their automations as part of an in-house team plan."],
     ],
@@ -356,6 +368,7 @@ module.exports = [
     path: "/blog/headless-cms-vs-wordpress",
     type: "guide",
     date: DATE,
+    updated: "2026-12-21",
     readMins: 8,
     title: "Headless CMS vs WordPress: Which Should Your Business Use? | WebersLink",
     description: "A plain-English guide to headless CMS platforms and WordPress: how they work, cost, speed, security, editing experience and which suits your business.",
@@ -364,7 +377,7 @@ module.exports = [
     lead: "WordPress runs a huge share of the web. Headless CMS platforms promise speed and flexibility. Here's what the difference actually is, in plain English, and how to choose.",
     card: { title: "Headless CMS vs WordPress", blurb: "How they differ, what they cost and which suits your business." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/web-design", "/blog/how-to-choose-a-cms", "/blog/wordpress-vs-custom-website", "/plugins/"],
+    related: ["/services/web-design", "/blog/how-to-choose-a-cms", "/blog/wordpress-vs-custom-website", "/blog/small-business-website-cost", "/plugins/"],
     body: `
 <h2>First, what is a CMS?</h2>
 <p>A content management system (CMS) is the editing screen behind a website, where you change text, images, pages and blog posts without touching code. Every CMS stores your content and lets you edit it. The difference between a traditional CMS like WordPress and a headless CMS is what happens next: how that content becomes the website visitors see.</p>
@@ -410,12 +423,24 @@ module.exports = [
 <h2>Common myths</h2>
 <p><strong>"WordPress is insecure."</strong> Most problems come from out-of-date plugins and weak passwords, not WordPress itself. Keeping things updated and adding sensible hardening goes a long way. <strong>"Headless is always faster."</strong> A badly built headless site can be slow too; a well-built WordPress site can be very fast. <strong>"Headless is only for big companies."</strong> It's increasingly used by smaller teams, but the build cost is still higher.</p>
 
+<h2>Questions to ask before you decide</h2>
+<ol>
+  <li><strong>Who will update the site day to day?</strong> If it is non-technical staff who want to build pages, WordPress is usually easier.</li>
+  <li><strong>Who will build and maintain the front end?</strong> A headless site depends on developers for every design or feature change.</li>
+  <li><strong>Is speed a real business problem?</strong> Measure your current pages first. A well-built WordPress site is often fast enough.</li>
+  <li><strong>Does the content need to appear anywhere besides the website?</strong> Apps, kiosks and other channels are a good reason for headless.</li>
+  <li><strong>What is the three-year cost?</strong> Include the CMS plan, front-end hosting and developer time, not just the build.</li>
+</ol>
+<p>Choosing between more options than these two? Use our <a href="/blog/how-to-choose-a-cms">CMS selection checklist</a>, or compare <a href="/blog/wordpress-vs-custom-website">WordPress with a custom website</a>.</p>
+
 <h2>Our recommendation</h2>
 <p>For most small and growing businesses, a well-built WordPress site is the practical choice: affordable, flexible and easy for your team to update. Choose headless when you have a specific reason, such as performance, multi-channel content or a custom app. We build both, and we design editing screens your team can't break. See our <a href="/services/web-design">CMS design and development</a> service, or browse our <a href="/plugins/">free WordPress plugins</a>.</p>
 `,
     faqs: [
       ["Can I move from WordPress to a headless CMS later?", "Yes. Content can be exported and moved, and redirects keep your Google rankings. It's a project, so plan it rather than doing it in a rush."],
       ["Can WordPress be used headless?", "Yes. WordPress can act as the content store while a separate front end displays the site. This keeps the familiar editor with a custom, fast front end."],
+      ["Is a headless CMS better for SEO?", "Not automatically. A headless site can be very fast, which helps, but SEO depends on content, structure, links and correct technical setup. Both approaches can rank well, and a headless build needs the SEO basics (titles, metadata, redirects, sitemap) to be built in by developers."],
+      ["What are examples of headless CMS platforms?", "Common ones include Sanity, Strapi and Contentful. They store and serve your content, while a separately built front end displays it."],
       ["Which is cheaper to run?", "WordPress is usually cheaper to build and host. A headless setup has a CMS plan plus front-end hosting, and changes to the site need a developer."],
     ],
   },

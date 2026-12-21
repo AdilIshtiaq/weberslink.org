@@ -7,6 +7,7 @@ module.exports = [
     path: "/blog/how-to-choose-a-cms",
     type: "guide",
     date: DATE,
+    updated: "2026-12-21",
     readMins: 8,
     title: "How to Choose a CMS for Your Business: A Practical Checklist | WebersLink",
     description: "A step-by-step checklist for choosing the right content management system: who edits, what you publish, features, SEO, security, cost and how to avoid getting locked in.",
@@ -15,7 +16,7 @@ module.exports = [
     lead: "The right CMS makes your website easy to keep fresh. The wrong one turns every small change into a support ticket. Use this checklist to choose with confidence.",
     card: { title: "How to Choose a CMS", blurb: "A practical checklist: editors, features, SEO, security, cost and lock-in." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/web-design", "/blog/headless-cms-vs-wordpress", "/blog/wordpress-vs-custom-website"],
+    related: ["/services/web-design", "/blog/headless-cms-vs-wordpress", "/blog/wordpress-vs-custom-website", "/blog/small-business-website-cost", "/services/ecommerce"],
     body: `
 <h2>Start with people, not platforms</h2>
 <p>Most CMS decisions go wrong because they start with a platform someone likes, instead of the people who'll use it every week. Before comparing WordPress, Webflow, Shopify or a headless CMS, answer the questions below. The right platform usually becomes obvious.</p>
@@ -63,6 +64,15 @@ module.exports = [
 </tbody>
 </table>
 
+<h2>How to test a CMS before you commit</h2>
+<ol>
+  <li><strong>Ask for a demo or a trial</strong> and have the person who will edit the site try three real tasks, such as adding a page, changing an image and publishing a blog post.</li>
+  <li><strong>Check the editing experience on a phone</strong> if anyone updates the site on the go.</li>
+  <li><strong>Test the SEO fields</strong>: can you set a title, description, URL and redirect without a developer?</li>
+  <li><strong>Ask for real examples</strong> of sites built on the platform that resemble yours.</li>
+  <li><strong>Try the exit</strong>: export some content and see what you get.</li>
+</ol>
+
 <h2>Your CMS checklist</h2>
 <ol>
   <li>Editors and permissions listed</li>
@@ -77,6 +87,8 @@ module.exports = [
 `,
     faqs: [
       ["What is the best CMS for a small business?", "For most small businesses, WordPress is a strong default: flexible, affordable and widely supported. Shopify is better if selling products is the main goal."],
+      ["Is WordPress or Shopify better for an online store?", "Shopify is simpler to run when selling products is the main goal. WordPress with WooCommerce gives more control and flexibility, but you manage updates, hosting and security. Choose based on who will run the store and how custom your needs are."],
+      ["What should I do before switching CMS?", "Export and back up your content, list every URL so you can set up redirects, check that titles and descriptions carry over, and test the new site before you point the domain at it. Redirects protect your search rankings."],
       ["How long does it take to move to a new CMS?", "A small site can move in a couple of weeks. Larger sites with lots of content, custom features and SEO redirects take longer, so plan the migration carefully."],
       ["Do I need a developer to use a CMS?", "Not for everyday edits, if the site is built well. You'll want a developer for new features, design changes and maintenance."],
     ],
