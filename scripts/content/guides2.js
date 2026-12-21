@@ -8,6 +8,7 @@ module.exports = [
     path: "/blog/ai-voice-agent-cost",
     type: "guide",
     date: DATE,
+    updated: "2026-12-21",
     readMins: 8,
     title: "How Much Does an AI Voice Agent Cost in 2026? | WebersLink",
     description: "What an AI voice agent or AI receptionist really costs: per-minute usage, setup, phone numbers, integrations and ongoing tuning, plus how to work out if it pays for itself.",
@@ -16,7 +17,7 @@ module.exports = [
     lead: "AI voice agents can answer your phone 24/7, answer questions and book appointments. Here is what goes into the price, the typical ranges you'll see, and a simple way to check whether one pays for itself.",
     card: { title: "How Much Does an AI Voice Agent Cost?", blurb: "Usage, setup and running costs of an AI receptionist, and how to tell if it pays off." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/ai-voice-agents", "/blog/ai-receptionist-vs-answering-service", "/blog/speed-to-lead", "/blog/ai-chatbot-cost"],
+    related: ["/services/ai-voice-agents", "/blog/ai-receptionist-vs-answering-service", "/blog/speed-to-lead", "/blog/ai-chatbot-cost", "/blog/contractor-website-checklist"],
     body: `
 <h2>The short answer</h2>
 <p>An AI voice agent has two kinds of cost: a <strong>one-time setup</strong> to design, train and connect it, and a <strong>running cost</strong> that mostly depends on how many minutes it spends on the phone. For a small business, setup usually ranges from a few hundred dollars for a simple do-it-yourself agent to several thousand for a custom agent connected to your calendar, CRM and phone system. Running costs are often billed per minute of conversation, so a business that takes a few hundred short calls a month pays far less than a busy clinic or contact centre.</p>
@@ -81,11 +82,23 @@ module.exports = [
   <li>Can I keep my existing phone number?</li>
 </ul>
 
+<h2>A quick cost worksheet</h2>
+<ol>
+  <li><strong>Usage:</strong> calls per month × average minutes × price per minute.</li>
+  <li><strong>Telephony:</strong> the phone number, plus any call forwarding or transfer charges.</li>
+  <li><strong>Messaging:</strong> SMS confirmations or reminders, if the agent sends them.</li>
+  <li><strong>Setup:</strong> the one-time build, spread over your first year.</li>
+  <li><strong>Tuning:</strong> a monthly allowance for reviewing calls and updating answers.</li>
+</ol>
+<p>Add these up for a normal month and for your busiest month, so a spike in calls doesn't surprise you. Compare the total with the value of the calls you currently miss, using the worked example above. If the call is mostly routine questions and bookings, also read our comparison of an <a href="/blog/ai-receptionist-vs-answering-service">AI receptionist and an answering service</a>.</p>
+
 <h2>How we price AI voice agents</h2>
 <p>At WebersLink we quote AI voice agents after a free 20-minute call, with one fixed setup price and a clear monthly figure, because call volumes and integrations vary so much between businesses. If you'd like to see the approach first, read about our <a href="/services/ai-voice-agents">AI voice and chat agents</a> or see how our own <a href="/work/ai-assistant">AI assistant</a> works.</p>
 `,
     faqs: [
       ["Is an AI voice agent cheaper than a receptionist?", "For most small businesses, yes, especially for after-hours and overflow calls. A voice agent costs a setup fee plus usage, while a full-time receptionist is a salary. Many businesses use both: people during busy hours and the AI agent for everything else."],
+      ["Can I keep my existing phone number?", "Usually yes. Most setups forward your existing number to the agent, or port the number to the voice platform. Forwarding is the quickest to start and the easiest to undo, so ask which option a provider uses."],
+      ["Is an AI voice agent worth it if I only get a few calls a day?", "It can be, if those calls are valuable and you miss many of them, for example when you are on a job or closed. If you answer nearly every call yourself, a website chat assistant or better call forwarding may be a more sensible first step."],
       ["Are there hidden costs?", "Watch for phone number and call charges from your telephony provider, SMS fees, transfers to a mobile number, and the time needed to keep the agent's knowledge up to date."],
       ["How long does it take to set up?", "A simple agent can be live in days. A custom agent connected to your calendar and CRM usually takes one to two weeks, including testing."],
     ],
@@ -96,6 +109,7 @@ module.exports = [
     path: "/blog/ai-receptionist-vs-answering-service",
     type: "guide",
     date: DATE,
+    updated: "2026-12-21",
     readMins: 7,
     title: "AI Receptionist vs Answering Service: Which Is Right for You? | WebersLink",
     description: "An honest comparison of AI receptionists and human answering services: cost, availability, call quality, bookings, and when a mix of both works best.",
@@ -104,7 +118,7 @@ module.exports = [
     lead: "Both answer the calls you can't. One is software, one is people. Here is how they compare on cost, quality and what they can actually do, so you can pick the right one for your business.",
     card: { title: "AI Receptionist vs Answering Service", blurb: "Cost, quality and capabilities compared, and when to use both." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/ai-voice-agents", "/blog/ai-voice-agent-cost", "/blog/speed-to-lead", "/services/ai-chatbots"],
+    related: ["/services/ai-voice-agents", "/blog/ai-voice-agent-cost", "/blog/speed-to-lead", "/blog/contractor-website-checklist", "/services/ai-chatbots"],
     body: `
 <h2>Why this decision matters</h2>
 <p>Most callers who reach voicemail don't leave a message. They try the next business. Whether you choose a human answering service or an AI receptionist, the goal is the same: make sure every caller reaches someone who can help, at any hour. The right choice depends on the kind of calls you get.</p>
@@ -149,6 +163,15 @@ module.exports = [
 <h2>The best of both: a hybrid setup</h2>
 <p>Many businesses get the best results with a mix. The AI receptionist answers every call first, handles the routine ones and books appointments, then transfers anything urgent, sensitive or unusual to a person: you, your team, or a human answering service. Callers are never left waiting, your people only deal with calls that need them, and costs stay predictable.</p>
 
+<h2>Questions to put to any provider</h2>
+<ul>
+  <li><strong>What happens on a call it can't handle?</strong> There should be a clear route to a person, a message or a callback.</li>
+  <li><strong>Can callers always reach a human on request?</strong> They should not get stuck.</li>
+  <li><strong>What do I receive after each call?</strong> A summary, transcript or recording, and where it is stored.</li>
+  <li><strong>How are changes handled?</strong> Updating prices, hours or rules should be quick and clearly owned.</li>
+  <li><strong>What are the real costs at my call volume?</strong> Ask for a worst-case month, not only the base plan.</li>
+</ul>
+
 <h2>How to decide in 15 minutes</h2>
 <ol>
   <li>List your last 30 calls and mark each one routine or complex.</li>
@@ -160,6 +183,8 @@ module.exports = [
 `,
     faqs: [
       ["Will callers be annoyed talking to an AI?", "Most callers care about getting a quick, accurate answer. A well-built agent introduces itself as an AI assistant, keeps calls short and hands over to a person whenever the caller asks or the call needs it."],
+      ["Is an AI receptionist cheaper than an answering service?", "For routine, high-volume calls it usually is, because cost per call is low and does not rise with every minute of staff time. Human services can still be better value at low, steady volumes of sensitive calls. Compare your own call volume against each pricing model."],
+      ["Do I have to tell callers they are speaking to an AI?", "Being open about it is good practice and the rules in some places require it. A good agent introduces itself as an AI assistant and makes it easy to ask for a person. Check the rules that apply where you and your callers are."],
       ["Can an AI receptionist transfer calls to me?", "Yes. You decide the rules, for example transferring urgent jobs to your mobile and taking messages for everything else."],
       ["Can I use an AI receptionist only after hours?", "Yes. Many businesses forward calls to the AI agent only outside opening hours or when nobody picks up within a few rings."],
     ],
@@ -170,6 +195,7 @@ module.exports = [
     path: "/blog/business-automation-examples",
     type: "guide",
     date: DATE,
+    updated: "2026-12-21",
     readMins: 9,
     title: "12 Business Automation Examples That Save Hours Every Week | WebersLink",
     description: "Practical automation examples for small and growing businesses: lead handling, follow-ups, invoices, onboarding, reporting and more, with what each one needs to work.",
@@ -178,7 +204,7 @@ module.exports = [
     lead: "If someone on your team copies, pastes, chases or reminds the same way every week, it can probably be automated. Here are twelve real examples, what they need to work, and how to pick your first one.",
     card: { title: "12 Business Automation Examples", blurb: "Practical automations for leads, follow-ups, admin and reporting." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/automation", "/blog/zapier-vs-custom-automation", "/blog/speed-to-lead", "/work/outreach-engine"],
+    related: ["/services/automation", "/blog/zapier-vs-custom-automation", "/blog/speed-to-lead", "/blog/website-not-generating-leads", "/work/outreach-engine"],
     body: `
 <h2>What "automation" means here</h2>
 <p>Business automation is software that does a repeatable task for you: when something happens (a form is submitted, an email arrives, a date is reached), the software does the next steps automatically. Good automations are boring in the best way. They run quietly every day, don't make typos, and free your team for work that needs a person.</p>
@@ -224,6 +250,15 @@ module.exports = [
 </ol>
 <p>The best first automation is usually frequent, simple and close to revenue, which is why instant replies and quote follow-ups are so popular.</p>
 
+<h2>A simple plan for your first month</h2>
+<ol>
+  <li><strong>Week 1:</strong> write down the three most repetitive tasks and time each one.</li>
+  <li><strong>Week 2:</strong> pick one and map the steps, the tools involved and what should happen when something goes wrong.</li>
+  <li><strong>Week 3:</strong> build or buy it, test it with real examples and keep a person in the loop at first.</li>
+  <li><strong>Week 4:</strong> compare time saved and errors against the old way, then decide what to automate next.</li>
+</ol>
+<p>If you already use a no-code tool, read <a href="/blog/zapier-vs-custom-automation">Zapier and Make vs custom automation</a> to see when it stops being enough. Lead handling is a good place to start: see <a href="/blog/speed-to-lead">speed to lead</a>.</p>
+
 <h2>Signs an automation is well built</h2>
 <ul>
   <li>It handles errors: if a step fails, someone is told, and nothing is sent twice.</li>
@@ -236,6 +271,8 @@ module.exports = [
     faqs: [
       ["Do I need new software to automate my business?", "Usually not. Most automations connect the tools you already use, such as your forms, email, calendar, CRM and accounting software."],
       ["Is automation only for big companies?", "No. Small businesses often benefit most, because a few hours saved each week is a big share of a small team's time."],
+      ["What is the easiest business process to automate first?", "A frequent, rule-based task close to revenue, such as an instant reply to new enquiries or reminders for unanswered quotes. It is simple to describe, easy to test and the benefit is quick to see."],
+      ["How do I know if an automation is worth building?", "Estimate the hours it saves each month, multiply by what that time costs, and add the value of anything that stops slipping through, such as slow lead replies. If it saves a few hours a month and never touches revenue, it may not be worth the effort yet."],
       ["Can automation make mistakes?", "It can if it's built carelessly. Good automations check their inputs, alert someone when something fails and never act twice on the same item."],
     ],
   },
