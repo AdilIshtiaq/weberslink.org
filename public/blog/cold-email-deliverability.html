@@ -72,7 +72,7 @@
    "headline": "Cold email deliverability: how to stay out of the spam folder",
    "description": "A practical guide to cold email deliverability: domain setup (SPF, DKIM, DMARC), warm-up, sending limits, list cleaning, bounces, replies and writing emails that reach the inbox.",
    "datePublished": "2026-11-09",
-   "dateModified": "2026-11-09",
+   "dateModified": "2026-12-21",
    "author": {
     "@type": "Organization",
     "name": "WebersLink",
@@ -117,6 +117,22 @@
     },
     {
      "@type": "Question",
+     "name": "How long does it take to warm up a new mailbox?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Plan on several weeks of gradually increasing volume rather than days. The exact pace depends on the mailbox and provider, so start low, watch bounces and replies, and only increase when results stay healthy."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is cold email legal?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It depends on where your recipients are. Rules such as CAN-SPAM in the US and GDPR and PECR in the UK and EU set requirements for identifying yourself, honouring opt-outs and having a lawful basis. Check the rules that apply to you, and take legal advice if you are unsure."
+     }
+    },
+    {
+     "@type": "Question",
      "name": "Why do my emails go to spam?",
      "acceptedAnswer": {
       "@type": "Answer",
@@ -155,7 +171,7 @@
     <div class="kicker">Guide · Automation</div>
     <h1>Cold email deliverability: how to stay out of the spam folder</h1>
     <p class="lead">The best cold email in the world is worthless if it lands in spam. Here's what decides whether your emails reach the inbox, and the habits that protect your domain, from people who built their own outreach system.</p>
-    <p class="ph-meta">By <a href="/about">the WebersLink team</a> · Updated November 2026 · 9 min read</p>
+    <p class="ph-meta">By <a href="/about">the WebersLink team</a> · Updated December 2026 · 9 min read</p>
     <div class="hero-cta">
       <a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="/blog/cold-email-deliverability">Book a free call<svg class="ico ico-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></a>
       <a href="/#audit" class="btn btn-ghost" data-track="Audit CTA" data-loc="/blog/cold-email-deliverability">Get a free website audit</a>
@@ -214,6 +230,16 @@
 <h2>9. Build in safety</h2>
 <p>If your sending system crashes mid-send, it should never email the same person twice. A good system re-checks each lead right before sending and holds anything uncertain for a human to check. These details sound small, but they're the difference between a trusted sender and a blocked one.</p>
 
+<h2>If your emails are already going to spam</h2>
+<ol>
+  <li><strong>Pause sending</strong> from the affected mailbox so you stop adding to the damage.</li>
+  <li><strong>Check authentication.</strong> Confirm SPF, DKIM and DMARC are present and passing for that domain.</li>
+  <li><strong>Look at your last sends.</strong> Was there a jump in volume, a bad list or a rise in bounces?</li>
+  <li><strong>Send a few plain, personal emails</strong> to people who know you, and ask them to reply, to rebuild positive signals.</li>
+  <li><strong>Restart slowly</strong> at a low volume and raise it gradually once results are healthy.</li>
+</ol>
+<p>Recovery takes time and is not guaranteed, which is why prevention is cheaper than repair.</p>
+
 <h2>A quick deliverability checklist</h2>
 <ol>
   <li>SPF, DKIM and DMARC set up</li>
@@ -245,6 +271,8 @@
     <div class="faq">
       <details open><summary>How many cold emails can I send per day?</summary><p>Start low with new mailboxes and increase gradually. Spreading volume across several warmed-up mailboxes at a natural pace is safer than sending a lot from one.</p></details>
       <details><summary>Do I need a separate domain for cold email?</summary><p>It's a common and sensible practice, so any reputation issues don't affect your main company email. Set it up with a real website and proper authentication.</p></details>
+      <details><summary>How long does it take to warm up a new mailbox?</summary><p>Plan on several weeks of gradually increasing volume rather than days. The exact pace depends on the mailbox and provider, so start low, watch bounces and replies, and only increase when results stay healthy.</p></details>
+      <details><summary>Is cold email legal?</summary><p>It depends on where your recipients are. Rules such as CAN-SPAM in the US and GDPR and PECR in the UK and EU set requirements for identifying yourself, honouring opt-outs and having a lawful basis. Check the rules that apply to you, and take legal advice if you are unsure.</p></details>
       <details><summary>Why do my emails go to spam?</summary><p>The usual causes are missing SPF, DKIM or DMARC records, sending too much too soon, high bounce rates, and emails that look like marketing blasts rather than personal messages.</p></details>
     </div>
   </div>
@@ -257,6 +285,7 @@
     <div class="rel-grid">
       <a class="rel" href="/services/automation"><span class="rel-k">Service</span><h3>Automation</h3><p>Workflows that move data, send follow-ups and build reports without anyone doing it by hand.</p><span class="rel-go">Read more<svg class="ico ico-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>
       <a class="rel" href="/blog/business-automation-examples"><span class="rel-k">Guide</span><h3>12 Business Automation Examples</h3><p>Practical automations for leads, follow-ups, admin and reporting.</p><span class="rel-go">Read more<svg class="ico ico-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>
+      <a class="rel" href="/blog/zapier-vs-custom-automation"><span class="rel-k">Guide</span><h3>Zapier &amp; Make vs Custom Automation</h3><p>When no-code tools are enough, and when a custom build pays off.</p><span class="rel-go">Read more<svg class="ico ico-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>
       <a class="rel" href="/blog/speed-to-lead"><span class="rel-k">Guide</span><h3>Speed to Lead: Why 5 Minutes Matters</h3><p>Why the first business to respond wins — and how to reply in minutes.</p><span class="rel-go">Read more<svg class="ico ico-arrow" aria-hidden="true" focusable="false"><use href="#i-arrow"/></svg></span></a>
     </div>
   </div>

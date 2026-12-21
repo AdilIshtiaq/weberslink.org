@@ -99,6 +99,7 @@ module.exports = [
     path: "/blog/developer-vs-agency-vs-dedicated-team",
     type: "guide",
     date: DATE,
+    updated: "2026-12-21",
     readMins: 8,
     title: "Hire a Developer, Use an Agency or a Dedicated Team? | WebersLink",
     description: "Compare hiring an in-house developer, using freelancers, working with an agency and using a dedicated tech team: cost, speed, skills, risk and which fits your business.",
@@ -107,7 +108,7 @@ module.exports = [
     lead: "When your business needs ongoing tech work, there are four common ways to get it done. Each has real strengths and real risks. Here's an honest comparison to help you choose.",
     card: { title: "Developer vs Agency vs Dedicated Team", blurb: "Cost, speed, skills and risk of four ways to get tech work done." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/forward-deployed-engineers", "/blog/zapier-vs-custom-automation", "/services/web-design", "/work/booking-platform"],
+    related: ["/services/forward-deployed-engineers", "/blog/zapier-vs-custom-automation", "/blog/small-business-website-cost", "/services/web-design", "/work/booking-platform"],
     body: `
 <h2>The four options</h2>
 <ol>
@@ -156,6 +157,15 @@ module.exports = [
   <li>How do you handle time zones and response times?</li>
 </ul>
 
+<h2>How to match the option to your situation</h2>
+<ol>
+  <li><strong>Add up your tech work for the next year</strong>: website changes, automations, tools, fixes. Is it steady or occasional?</li>
+  <li><strong>Note how many skills it needs</strong>: design, front end, back end, AI, automation. One person rarely covers them all.</li>
+  <li><strong>Decide who will manage it.</strong> If nobody has time, favour an option that comes with its own project management.</li>
+  <li><strong>Check the risk if one person leaves.</strong> A single employee or freelancer is a single point of failure.</li>
+  <li><strong>Start small</strong> with a trial month or a single project before committing to a longer arrangement.</li>
+</ol>
+
 <h2>A note on time zones</h2>
 <p>Working with a team in another time zone can be an advantage: work moves forward while you sleep, and you wake up to progress. It works well when there's a shared board for requests, regular written updates and calls scheduled at times that suit you.</p>
 
@@ -164,6 +174,8 @@ module.exports = [
 `,
     faqs: [
       ["Is a dedicated team cheaper than hiring?", "Often, for small and growing businesses, because you avoid recruiting costs and pay for the amount of work you have rather than a full-time salary. It depends on your workload."],
+      ["What is the difference between an agency and a dedicated team?", "An agency usually delivers a defined project and then moves on, while a dedicated team keeps working on your business month after month. The dedicated team learns your systems over time, so changes and fixes after launch are quicker."],
+      ["When should I hire an in-house developer instead?", "When you have a steady, full-time workload in one main skill, someone who can manage technical staff, and the budget for a salary through quiet months. For varied or occasional work, outside help is usually more practical."],
       ["Can we start with a small amount of work?", "With most dedicated teams, yes. Starting with a few days a month for one project is a good way to see how it works."],
       ["Will I own what the team builds?", "You should. Make sure your agreement says the code, content, accounts and domains belong to you."],
     ],
@@ -174,6 +186,7 @@ module.exports = [
     path: "/blog/cold-email-deliverability",
     type: "guide",
     date: DATE,
+    updated: "2026-12-21",
     readMins: 9,
     title: "Cold Email Deliverability: How to Stay Out of Spam | WebersLink",
     description: "A practical guide to cold email deliverability: domain setup (SPF, DKIM, DMARC), warm-up, sending limits, list cleaning, bounces, replies and writing emails that reach the inbox.",
@@ -182,7 +195,7 @@ module.exports = [
     lead: "The best cold email in the world is worthless if it lands in spam. Here's what decides whether your emails reach the inbox, and the habits that protect your domain, from people who built their own outreach system.",
     card: { title: "Cold Email Deliverability", blurb: "Domain setup, warm-up, limits, bounces and writing for the inbox." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/work/outreach-engine", "/services/automation", "/blog/business-automation-examples", "/blog/speed-to-lead"],
+    related: ["/work/outreach-engine", "/services/automation", "/blog/business-automation-examples", "/blog/zapier-vs-custom-automation", "/blog/speed-to-lead"],
     body: `
 <h2>What "deliverability" means</h2>
 <p>Deliverability is whether your email reaches the inbox, lands in spam, or doesn't arrive at all. Email providers decide this using your domain's reputation, technical authentication, how recipients react to your emails and the content itself. Cold email is judged especially strictly, because recipients didn't ask to hear from you.</p>
@@ -232,6 +245,16 @@ module.exports = [
 <h2>9. Build in safety</h2>
 <p>If your sending system crashes mid-send, it should never email the same person twice. A good system re-checks each lead right before sending and holds anything uncertain for a human to check. These details sound small, but they're the difference between a trusted sender and a blocked one.</p>
 
+<h2>If your emails are already going to spam</h2>
+<ol>
+  <li><strong>Pause sending</strong> from the affected mailbox so you stop adding to the damage.</li>
+  <li><strong>Check authentication.</strong> Confirm SPF, DKIM and DMARC are present and passing for that domain.</li>
+  <li><strong>Look at your last sends.</strong> Was there a jump in volume, a bad list or a rise in bounces?</li>
+  <li><strong>Send a few plain, personal emails</strong> to people who know you, and ask them to reply, to rebuild positive signals.</li>
+  <li><strong>Restart slowly</strong> at a low volume and raise it gradually once results are healthy.</li>
+</ol>
+<p>Recovery takes time and is not guaranteed, which is why prevention is cheaper than repair.</p>
+
 <h2>A quick deliverability checklist</h2>
 <ol>
   <li>SPF, DKIM and DMARC set up</li>
@@ -247,6 +270,8 @@ module.exports = [
     faqs: [
       ["How many cold emails can I send per day?", "Start low with new mailboxes and increase gradually. Spreading volume across several warmed-up mailboxes at a natural pace is safer than sending a lot from one."],
       ["Do I need a separate domain for cold email?", "It's a common and sensible practice, so any reputation issues don't affect your main company email. Set it up with a real website and proper authentication."],
+      ["How long does it take to warm up a new mailbox?", "Plan on several weeks of gradually increasing volume rather than days. The exact pace depends on the mailbox and provider, so start low, watch bounces and replies, and only increase when results stay healthy."],
+      ["Is cold email legal?", "It depends on where your recipients are. Rules such as CAN-SPAM in the US and GDPR and PECR in the UK and EU set requirements for identifying yourself, honouring opt-outs and having a lawful basis. Check the rules that apply to you, and take legal advice if you are unsure."],
       ["Why do my emails go to spam?", "The usual causes are missing SPF, DKIM or DMARC records, sending too much too soon, high bounce rates, and emails that look like marketing blasts rather than personal messages."],
     ],
   },
@@ -256,6 +281,7 @@ module.exports = [
     path: "/blog/online-booking-system-guide",
     type: "guide",
     date: DATE,
+    updated: "2026-12-21",
     readMins: 8,
     title: "How to Choose an Online Booking System for Your Business | WebersLink",
     description: "What to look for in online booking software for salons, clinics and service businesses: availability rules, staff, reminders, deposits, no-shows, integrations and pricing.",
@@ -264,7 +290,7 @@ module.exports = [
     lead: "Online booking can end phone tag, fill gaps in your diary and cut no-shows. But booking tools vary a lot. Here are the features that matter, the questions to ask, and the mistakes to avoid.",
     card: { title: "Choosing an Online Booking System", blurb: "Features that matter: availability, staff, reminders, deposits and more." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/work/booking-platform", "/services/web-design", "/services/ai-voice-agents", "/blog/speed-to-lead"],
+    related: ["/work/booking-platform", "/services/web-design", "/services/ai-voice-agents", "/blog/website-not-generating-leads", "/blog/speed-to-lead"],
     body: `
 <h2>Why online booking matters</h2>
 <p>Customers increasingly expect to book the way they shop: on their phone, at any hour, in a couple of taps. If booking means calling during office hours and waiting for a call back, some will book with a competitor instead. Online booking captures those customers, saves your team time on the phone and, with reminders, reduces no-shows.</p>
@@ -302,6 +328,15 @@ module.exports = [
   <li>Where is customer data stored, and is it privacy-compliant for my customers' countries?</li>
 </ol>
 
+<h2>How to trial a booking system</h2>
+<ol>
+  <li><strong>Set up your real services, hours and staff</strong> in the trial, not a demo setup.</li>
+  <li><strong>Make five test bookings</strong> on a phone, including a reschedule and a cancellation.</li>
+  <li><strong>Check what the customer and your team receive</strong>: confirmation, reminder and calendar entry.</li>
+  <li><strong>Try to break it</strong> by booking back-to-back, across a break and at the last minute.</li>
+  <li><strong>Ask a few customers</strong> to try it and tell you where they got stuck.</li>
+</ol>
+
 <h2>Common mistakes</h2>
 <ul>
   <li><strong>Showing times you can't actually do.</strong> Set up breaks, buffers and notice periods properly before going live.</li>
@@ -319,6 +354,8 @@ module.exports = [
 `,
     faqs: [
       ["Will online booking replace my phone bookings?", "Usually not entirely. Many customers will book online, but you'll still take some calls, so choose a system where your team can add phone bookings to the same diary."],
+      ["How much does online booking software cost?", "Pricing varies: some tools charge per staff member, some per booking and some a flat monthly fee, and features such as SMS reminders or deposits may cost extra. Compare the total for your team size and booking volume, not just the headline price."],
+      ["Should I take deposits when customers book?", "Deposits help for longer or high-value appointments where no-shows are costly. For quick, low-value services they can put customers off, so many businesses use deposits selectively."],
       ["How do I reduce no-shows?", "Send confirmations and reminders, let customers reschedule easily online, and consider deposits for longer or high-value appointments."],
       ["Can online booking work on my existing website?", "Yes. Most booking tools give you a link and an embed code you can add to any website."],
     ],
