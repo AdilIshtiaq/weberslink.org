@@ -66,7 +66,7 @@ function saveBrief(lead) {
       outreachStore.updateLead(lead.email, {
         status: "replied",
         reply_label: "interested",
-        reply_summary: `Filled the project form: ${lead.service || "service not chosen"}${lead.budget ? ", budget " + lead.budget : ""}.`,
+        reply_summary: `Filled the project form: ${lead.service || "service not chosen"}${lead.package ? ", " + lead.package : ""}${lead.budget ? ", budget " + lead.budget : ""}.`,
         reply_text: lead.message,
         reply_subject: "Project brief (form)",
       });

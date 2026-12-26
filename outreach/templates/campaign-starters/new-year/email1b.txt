@@ -1,0 +1,18 @@
+Subject: a New Year gift for {store}
+
+{greeting}
+
+{custom_line_para}If a new website, an app or an AI receptionist for {store} cost nothing, which would you pick?
+
+I'm {sender_first_name} at {company}. To start the New Year, every service we offer is free until 5 January:
+
+- Websites and online stores
+- Mobile apps and custom software
+- AI receptionists that answer your calls and messages
+- Automation for bookings, follow-ups and admin
+
+Choose the one {store} needs most and tell us here. It takes about a minute: {form_link}&offer=new-year
+
+Send it by 5 January and you pay nothing for our work.
+
+{sender_first_name}

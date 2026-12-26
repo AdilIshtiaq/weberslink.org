@@ -213,7 +213,7 @@
   function renderMailboxCards() {
     var ms = state.status.mailboxes || [];
     $("mbCards").innerHTML = ms.length ? ms.map(function (m) {
-      var st = !m.enabled ? ["Off", ""] : m.paused ? ["Paused", "badc"] : !m.passwordSet ? ["Password missing", "warnc"] : ["Ready", "okc"];
+      var st = !m.enabled ? ["Off", ""] : m.paused ? ["Resting", "warnc"] : !m.passwordSet ? ["Password missing", "warnc"] : m.mode === "careful" ? ["Slowed down", "warnc"] : ["Ready", "okc"];
       var pct = m.todayLimit ? Math.min(100, Math.round(100 * m.sentToday / m.todayLimit)) : 0;
       return '<div class="mbcard"><div class="e">' + esc(m.email) + '</div><div class="row2"><span class="chip ' + st[1] + '">' + st[0] + "</span><span>Health " + healthChip(m.health) + '</span></div><div class="bar"><b style="width:' + pct + '%"></b></div><div class="row2"><span>' + m.sentToday + " of " + m.todayLimit + " today</span><span>" + m.bounceRate + "% bounced</span></div>" +
         (m.placement ? '<div class="row2"><span>Warm-up mail: ' + m.placement.inbox + " inbox · " + m.placement.spam + " spam</span></div>" : "") + "</div>";
@@ -375,7 +375,7 @@
     var ms = (state.status && state.status.mailboxes || []).filter(function (m) { return m.email; });
     pick = String(pick || "").toLowerCase();
     $("rmFrom").innerHTML = ms.map(function (m) {
-      var note = !m.passwordSet ? " (no password set)" : m.paused ? " (paused)" : "";
+      var note = !m.passwordSet ? " (no password set)" : m.paused ? " (resting)" : "";
       return '<option value="' + esc(m.email) + '"' + (m.passwordSet ? "" : " disabled") + ">" + esc(m.email) + note + "</option>";
     }).join("") || '<option value="">Add a mailbox in Settings first</option>';
     var has = ms.some(function (m) { return m.email.toLowerCase() === pick && m.passwordSet; });
@@ -1112,7 +1112,7 @@
     var cs = camps(); $("campEmpty").hidden = !!cs.length; $("campTable").parentNode.hidden = !cs.length;
     $("campTable").innerHTML = cs.length ? "<tr><th>Campaign</th><th>Waiting</th><th>In sequence</th><th>Today</th><th>Replies</th><th>Positive</th><th>Bounces</th><th>Finishes in</th></tr>" + cs.map(function (c) {
       var where = [].concat(c.countries, c.states, c.cities).join(", ") || "anywhere", what = c.types.join(", ") || "any business";
-      return "<tr><td>" + esc(c.name) + (c.enabled ? "" : ' <span class="chip">paused</span>') + '<div class="hint">' + esc(where + " · " + what) + "</div></td><td>" + c.waiting + "</td><td>" + c.active + "</td><td>" + c.sentToday + (c.daily_limit ? " of " + c.daily_limit : "") + "</td><td>" + c.replied + " <span class='hint'>(" + c.replyRate + "%)</span></td><td>" + c.positive + "</td><td>" + c.bounceRate + "%</td><td>" + (c.daysLeft ? c.daysLeft + " day" + (c.daysLeft === 1 ? "" : "s") : "–") + "</td></tr>";
+      return "<tr><td>" + esc(c.name) + (c.ended ? ' <span class="chip">ended</span>' : c.enabled ? "" : ' <span class="chip">paused</span>') + '<div class="hint">' + esc(where + " · " + what) + "</div></td><td>" + c.waiting + "</td><td>" + c.active + "</td><td>" + c.sentToday + (c.daily_limit ? " of " + c.daily_limit : "") + "</td><td>" + c.replied + " <span class='hint'>(" + c.replyRate + "%)</span></td><td>" + c.positive + "</td><td>" + c.bounceRate + "%</td><td>" + (c.daysLeft ? c.daysLeft + " day" + (c.daysLeft === 1 ? "" : "s") : "–") + "</td></tr>";
     }).join("") : "";
   }
   $("campBox").addEventListener("click", function (e) { var b = e.target.closest("[data-view-go]"); if (b) go(b.dataset.viewGo); });
@@ -1134,11 +1134,12 @@
       '<button type="button" class="btn sm" data-mv="-1" title="Earlier: fits leads first">↑</button><button type="button" class="btn sm" data-mv="1" title="Later">↓</button><button type="button" class="btn sm danger" data-rmc="1">Remove</button></div>' +
       '<div class="row">' + f.slice(0, 2).join("") + '</div><div class="row">' + f.slice(2).join("") + "</div>" +
       '<div class="row"><div class="field"><label>Send from <span class="hint">(none ticked = every mailbox)</span></label><div>' + (mbs || '<span class="hint">Add mailboxes in Settings first.</span>') + '</div></div><div class="field"><label>Daily limit for this campaign <span class="hint">(0 = only the mailboxes\' limits)</span></label><input type="number" data-n="daily_limit" min="0" max="1000" value="' + esc(c.daily_limit || 0) + '"></div></div>' +
+      '<div class="row"><div class="field"><label>Last day to send <span class="hint">(empty = no end date)</span></label><input type="date" data-n="end_date" value="' + esc(c.end_date || "") + '"></div><div class="field"><label>Days between follow-ups <span class="hint">(empty = the ones in Settings)</span></label><input type="text" data-n="followup_gaps_days" placeholder="3, 4, 7" value="' + esc([].concat(c.followup_gaps_days || []).join(", ")) + '"></div></div>' +
       '<p class="hint cp" style="margin:6px 0">Checking…</p>' + (c.id ? emailsRow(c) : '<span class="hint">Save the campaign to give it its own emails.</span>') + "</div>";
   }
   function collectCamps() {
     return [].map.call($("campList").querySelectorAll(".camp"), function (el) {
-      var c = { id: el.dataset.id ? Number(el.dataset.id) : undefined, name: el.querySelector('[data-n="name"]').value, enabled: el.querySelector('[data-n="enabled"]').checked, daily_limit: el.querySelector('[data-n="daily_limit"]').value,
+      var c = { id: el.dataset.id ? Number(el.dataset.id) : undefined, name: el.querySelector('[data-n="name"]').value, enabled: el.querySelector('[data-n="enabled"]').checked, daily_limit: el.querySelector('[data-n="daily_limit"]').value, end_date: el.querySelector('[data-n="end_date"]').value, followup_gaps_days: el.querySelector('[data-n="followup_gaps_days"]').value,
         mailboxes: [].map.call(el.querySelectorAll("[data-mb]:checked"), function (i) { return Number(i.dataset.mb); }) };
       el.querySelectorAll("[data-f]").forEach(function (i) { c[i.dataset.f] = i.value; });
       return c;
@@ -1188,6 +1189,14 @@
       $("aiCampNote").textContent = (r.note ? r.note + " " : "") + "Matches " + r.preview.total + " of your leads. Check it below, then Save campaigns.";
       var last = $("campList").lastElementChild; if (last) last.scrollIntoView({ behavior: "smooth", block: "center" });
     }).catch(fail).then(function () { b.textContent = "Build with AI"; aiCampState(); });
+  });
+  $("starterBtn").addEventListener("click", function () {
+    var b = this, live = state.status && !state.status.dryRun;
+    ask({ title: "Create the New Year campaign?", body: "It goes to the top of your list, so every waiting lead moves into it. " + (live ? "You are LIVE: emails start going out by themselves within about 10 minutes, whenever sending is allowed." : "You are in Test mode: nothing is sent until you switch to Live."), yes: "Create campaign" }).then(function (r) {
+      if (!r) return;
+      b.disabled = true;
+      return api("POST", "/api/outreach/campaigns/starter", { key: "new-year" }).then(function () { toast("New Year campaign created"); loadCampaigns(); return refresh(); }).catch(fail).then(function () { b.disabled = false; });
+    });
   });
   $("addCamp").addEventListener("click", function () { var l = collectCamps(); if (l.length >= 20) return; l.push({ name: "", enabled: true }); renderCamps(l); });
   $("saveCamps").addEventListener("click", function () {

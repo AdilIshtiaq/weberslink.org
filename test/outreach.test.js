@@ -162,16 +162,17 @@ test("live run sends a reply notification", async () => {
   assert.ok(note && /1 new reply/.test(note.subject));
 });
 
-test("a mailbox with a high bounce rate is paused", async () => {
+test("a mailbox far over the bounce limit starts no new leads; the other one keeps going", async () => {
   reset(); eng.importLeads(leads(30), CONFIG);
   const t = store.loadTracking();
-  t.slice(0, 20).forEach((x, i) => Object.assign(x, { step: "1", mailbox: "a@getweberslink.com", status: i < 2 ? "bounced" : "finished" }));
+  t.slice(0, 20).forEach((x, i) => Object.assign(x, { step: "1", mailbox: "a@getweberslink.com", status: i < 2 ? "bounced" : "finished", last_sent: new Date().toISOString() }));
   store.saveTracking(t);
   const [b1, b2] = [fakeBox(0), fakeBox(1)];
   const s = await eng.runOnce({ config: CONFIG }, deps([b1, b2]));
   assert.deepStrictEqual(s.paused, ["a@getweberslink.com"]);
-  assert.strictEqual(b1.sent.length, 0);
-  assert.strictEqual(b2.sent.length, 10);
+  const toLeads = (b) => b.sent.filter((m) => m.to !== "me@example.com").length; // not the notice to the owner
+  assert.strictEqual(toLeads(b1), 0);
+  assert.strictEqual(toLeads(b2), 10);
 });
 
 test("not ready (no postal address / placeholders) refuses to send", async () => {
@@ -288,7 +289,7 @@ test("if the inbox cannot be read mid-run, sending stops instead of emailing bli
   let scans = 0;
   box.scanInbox = async () => { if (++scans > 1) throw new Error("connection lost"); return []; };
   const s = await eng.runOnce({ config: ROUND_THE_CLOCK }, { mailboxes: [box], sleep: clock.sleep, now: clock.now, mx: async () => "yes" });
-  assert.strictEqual(box.sent.length, 1, "one email, then the failed re-check halts sending");
+  assert.strictEqual(box.sent.filter((m) => m.to !== "me@example.com").length, 1, "one email, then the failed re-check halts sending");
   assert.ok(s.errors && s.errors.some((e) => /inbox could not be read/.test(e)));
 });
 

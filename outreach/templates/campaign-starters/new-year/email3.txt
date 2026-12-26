@@ -1,0 +1,15 @@
+Subject: a New Year gift for {store}
+
+{greeting}
+
+Not sure what to ask for? A quick way to choose for {store}:
+
+- Calls go unanswered: an AI receptionist
+- The website looks dated or brings no enquiries: a new website
+- Evenings go on admin: automation
+
+Pick one and we'll take it from there. It's free until 5 January: {form_link}&offer=new-year
+
+If you'd rather talk it through, just reply to this email.
+
+{sender_first_name}

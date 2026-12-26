@@ -88,15 +88,22 @@ even in a run that lasts all day. If an inbox cannot be read mid-run, sending st
 To switch it off, untick **Run automatically** in Settings, or set `OUTREACH_AUTO_RUN=off` on the server.
 Hostinger can stop idle Node apps, so keeping the cron job below as a wake-up call is still sensible.
 
+## Working without supervision
+- **Bounces slow a mailbox down, they never stop it for good.** The rate counts the last 14 days only (at most 100 leads). Over the limit in Settings (3%) the mailbox is *slowed down*:
+  30% of its daily limit goes to new leads. At three times the limit (at least 10%) it *rests*: no new leads for 24 hours, then it continues slowly. Follow-ups go on in both cases. Bounces found during a run count at once.
+- **Addresses are checked before the first email.** The recipient's mail server is asked whether the mailbox exists; a dead one is set aside instead of bouncing. If the host blocks outgoing port 25 there is no answer and sending goes on without the check.
+- **One unreadable inbox** stops only that mailbox, after a retry. An inbox that hangs is given up after 5 minutes, and an error with one lead skips that lead only.
+- **You get an email** (to the notification address, at most once a day per subject) when a mailbox rests, when an inbox can't be read, and when every lead has been emailed.
+
 ## Sending 24/7 (one email every 15-20 minutes)
 Settings -> Sending -> **Around the clock**, then **Save changes**. It turns the sending window off, selects every
 day of the week, sets the wait between emails to 15-20 minutes (900-1200 seconds), and warms up at 25, 50, 75, then 100
 emails a day. One email every 17.5 minutes on average is about 82 a day from one mailbox. The hard cap is **100 a day per
 mailbox**. To skip the warm-up, set the warm-up field to `100`. Sending this many cold emails from one address, day and night,
-risks spam filtering and a damaged domain reputation: keep the bounce pause on (3%) and watch replies and bounces.
+risks spam filtering and a damaged domain reputation: keep the bounce limit on (3%) and watch replies and bounces.
 
 ## What it does
-Each run: reads each mailbox's inbox (replies, opt-outs, bounces) and emails you a summary, pauses any mailbox with a
+Each run: reads each mailbox's inbox (replies, opt-outs, bounces) and emails you a summary, slows down any mailbox with a
 high bounce rate, sends follow-ups that are due (in the original thread, from the original mailbox), then starts new
 leads with per-mailbox warm-up (set in Settings; the 24/7 preset uses 25/50/75/100 a day by week). Emails 2-4 are replies in the same thread.
 When someone replies the sequence stops for them (and for their colleagues). Send the free video audit within 24 hours;
@@ -214,7 +221,7 @@ Keeps bad addresses out of the queue so bounces stay low:
   Nothing changes until you click **Apply cleaning**. Shared mailboxes (`info@`, `sales@`, `support@`) are kept unless
   you tick "skip these too" (they are often read by the owner at small shops, but carry more spam-complaint risk).
 - Every set-aside lead stays in the list with its reason and a **Restore** button.
-- It cannot prove that one particular inbox exists (only paid verifiers can), so keep the bounce auto-pause on
+- It cannot prove that one particular inbox exists (only paid verifiers can), so keep the bounce limit on
   (default 3%) and start with a small first batch.
 - **Settings -> Sending -> Careful** fills in a gentle plan for a single mailbox on your main domain: 5/10/15/20
   emails a day by week, at most 20 per mailbox, pause at 3% bounces. Click Save settings afterwards.
@@ -298,6 +305,9 @@ for "any"), with its own **mailboxes**, **daily limit** and, optionally, its own
   (a paused campaign sends nothing, including follow-ups). Campaigns take turns in the queue so a big one never starves the others. A campaign's daily limit is shared across its mailboxes
   and counts across runs; the mailboxes' own limits and warm-up still apply. Follow-ups always come from the mailbox that sent the first email.
 - **Ready-made campaign emails:** `outreach/templates/campaign-starters/website-offer/email1.txt` is a first email for a "Website offer" campaign (category "Website offer" in the lead file). Create the campaign, open Emails -> "Emails for" that campaign, paste the file into Email 1 and save; emails 2-4 keep using your defaults.
+- **New Year offer:** Campaigns -> **Create the New Year campaign** adds a finished campaign (four emails, sent on days 0, 2, 4 and 7) at the top of the list. Its emails link to `/start?offer=new-year`, which
+  shows the offer and marks the request "New Year free offer". It stops by itself after its last day, and leads still waiting move to the next campaign that fits. Files: `outreach/templates/campaign-starters/new-year/`.
+- **Last day to send / days between follow-ups:** optional, per campaign. After the last day (calendar date in the sending time zone) the campaign sends nothing, follow-ups included. A campaign with a last day only takes leads that are still waiting.
 - **Own emails:** Emails tab -> "Emails for" -> pick the campaign, edit and save. Anything you don't change there uses your default emails. "Reset to default" removes the campaign's edit.
 - **Dashboard:** a Campaigns table (waiting, in sequence, sent today, replies, positives, bounces, days to finish) and **Worth your attention**, which spells out problems
   and opportunities from your data: leads matching no campaign, a campaign with no mailbox or no leads, a paused mailbox or campaign, bounces, a campaign replying at twice the rate of another, replies waiting over 24 hours.

@@ -18,11 +18,18 @@ const clicks = require("./clicks");
 const ai = require("./ai");
 const unsub = require("./unsub");
 const webhook = require("./webhook");
+const verify = require("./verify");
 const warmup = require("./warmup");
 
 const VERSION = "2.5";
 const MAX_PER_MAILBOX_PER_DAY = 100; // hard cap per mailbox (raised from 40 so one mailbox can send every 15-20 minutes around the clock)
 const RESCAN_MS = 10 * 60 * 1000;    // during a long run, re-read the inboxes at least this often so replies and opt-outs stop the sequence promptly
+const SCAN_TIMEOUT_MS = 5 * 60 * 1000; // a mail server that hangs must never freeze the whole run
+// Bounce handling: the rate is measured over recent mail only, so a mailbox always recovers by itself.
+const BOUNCE_WINDOW_DAYS = 14, BOUNCE_WINDOW_MAX = 100, BOUNCE_MIN_SAMPLE = 20;
+const CAREFUL_SHARE = 0.3;           // over the limit: this share of the daily limit may go to new leads (follow-ups are unaffected)
+const COOLDOWN_MS = 24 * 3600 * 1000; // far over the limit: no new leads for a day, then careful mode
+const VERIFY_GIVE_UP = 5;            // this many "no answer" checks in a row means port 25 is blocked here: stop asking this run
 const DONE_STATUSES = ["replied", "unsubscribed", "bounced", "do-not-contact"];
 const STOP_WORDS = /\b(unsubscribe|remove me|stop emailing|stop sending|not interested|take me off|do not (contact|email)|don'?t (contact|email)|opt.?out|no thanks|no thank you)\b/i;
 const BOUNCE_FROM = /mailer-daemon|postmaster|mail delivery/i;
@@ -148,9 +155,13 @@ function sanitizeCampaigns(list) {
       countries: words(c.countries, (x) => normCountry(x)), states: words(c.states, normState), cities: words(c.cities), types: words(c.types),
       mailboxes: [...new Set((Array.isArray(c.mailboxes) ? c.mailboxes : []).map(Number).filter((n) => Number.isInteger(n) && n >= 1 && n <= 99))],
       daily_limit: intIn(c.daily_limit, 0, 1000, 0), // 0 = no cap of its own (the mailboxes' limits still apply)
+      end_date: isoDate(c.end_date), // last day it may send ("" = no end)
+      followup_gaps_days: intList(c.followup_gaps_days || [], []).slice(0, 3), // [] = the gaps in Settings
     };
   });
 }
+
+function isoDate(v) { const x = str(v, 10); return /^\d{4}-\d{2}-\d{2}$/.test(x) && !Number.isNaN(Date.parse(x + "T12:00:00Z")) && new Date(x + "T12:00:00Z").toISOString().slice(0, 10) === x ? x : ""; }
 
 function sanitizeWarmup(w = {}) {
   return { enabled: w.enabled === true, per_day: intIn(w.per_day, 1, 20, 4), reply_percent: intIn(w.reply_percent, 0, 100, 60) };
@@ -275,7 +286,9 @@ function nextEmail(t, cfg, now = new Date()) {
   if (t.status !== "active" || step < 1 || step > 3) return "";
   if (snoozed(t, cfg, now)) return `Paused until ${t.snooze_until} (out of office)`;
   const lastDay = campaignDate(cfg, new Date(t.last_sent));
-  const gap = cfg.sending.followup_gaps_days[step - 1] || cfg.sending.followup_gaps_days[cfg.sending.followup_gaps_days.length - 1];
+  const c = campaignById(cfg, t.campaign);
+  if (c && campaignEnded(c, cfg, now)) return `Campaign ended ${c.end_date}`;
+  const gaps = gapsFor(t, cfg), gap = gaps[step - 1] || gaps[gaps.length - 1];
   const due = nextSendDay(addDays(lastDay, gap));
   return daysBetween(today(cfg, now), due) <= 0 ? `Email ${step + 1} due on the next run` : `Email ${step + 1} on ${due}`;
 }
@@ -357,7 +370,7 @@ function suppressed(addr, sup) {
 }
 
 /** Apply country / do-not-contact / "a colleague already replied" rules. Returns true if anything changed. */
-function applyRules(track, cfg) {
+function applyRules(track, cfg, now = new Date()) {
   const allowed = new Set(cfg.sending.countries.map((c) => c.toUpperCase()));
   const sup = store.loadSuppression();
   let changed = false;
@@ -368,7 +381,7 @@ function applyRules(track, cfg) {
     if (suppressed(t.email, sup) && !DONE_STATUSES.includes(t.status)) set(t, "do-not-contact", "on do_not_contact.csv");
   }
   const doneDomains = new Set(track.filter((t) => ["replied", "unsubscribed"].includes(t.status) && !FREE_MAIL.test(emailDomain(t.email))).map((t) => emailDomain(t.email)));
-  if (assignCampaigns(track, cfg)) changed = true;
+  if (assignCampaigns(track, cfg, now)) changed = true;
   for (const t of track) {
     if (["new", "active"].includes(t.status) && !t.referred_by && doneDomains.has(emailDomain(t.email))) set(t, "do-not-contact", "colleague already replied / opted out"); // a colleague named in a reply ("contact Sara") is allowed
   }
@@ -386,14 +399,18 @@ function leadMatches(t, c) {
   return !c.types.length || c.types.some((w) => hay.includes(w.toLowerCase()));
 }
 const campaignById = (cfg, id) => (cfg.campaigns || []).find((c) => String(c.id) === String(id));
+/** Past its last day? Uses the real calendar date, so an overnight window never sends an expired offer after midnight. */
+const campaignEnded = (c, cfg, now = new Date()) => Boolean(c.end_date) && tzParts(now, cfg.sending.timezone).date > c.end_date;
+/** Days between emails for this lead: its campaign's own, else the ones in Settings. */
+function gapsFor(t, cfg) { const c = campaignById(cfg, t.campaign); return c && (c.followup_gaps_days || []).length ? c.followup_gaps_days : cfg.sending.followup_gaps_days; }
 /** Leads still waiting are re-sorted into the first matching campaign every time (so editing a campaign takes effect at once);
  *  leads already in a sequence keep theirs. A lead matching nothing has no campaign and, once any campaign exists, is not emailed. */
-function assignCampaigns(track, cfg) {
-  const camps = cfg.campaigns || [];
+function assignCampaigns(track, cfg, now = new Date()) {
+  const camps = (cfg.campaigns || []).filter((c) => !campaignEnded(c, cfg, now)); // an ended campaign hands its waiting leads to the next one that fits
   let changed = false;
   for (const t of track) {
     if (t.campaign_lock === "1") { if (campaignById(cfg, t.campaign)) continue; t.campaign_lock = ""; changed = true; } // chosen by hand: stays put (unless its campaign is gone)
-    const first = camps.find((c) => leadMatches(t, c));
+    const first = camps.find((c) => leadMatches(t, c) && (t.status === "new" || !c.end_date)); // a dated offer never takes over a half-finished sequence
     const want = first ? String(first.id) : "";
     if (t.status !== "new" && t.campaign && campaignById(cfg, t.campaign)) continue; // already in a sequence: keeps its campaign
     if (t.status !== "new" && !want) continue;
@@ -428,15 +445,15 @@ function bulkLeads(action, emails, opts, cfg) {
   return { affected, skipped };
 }
 /** May this lead be emailed under the campaign rules? */
-function campaignAllows(t, cfg) {
+function campaignAllows(t, cfg, now = new Date()) {
   if (!(cfg.campaigns || []).length) return true;
   const c = campaignById(cfg, t.campaign);
-  return Boolean(c && c.enabled);
+  return Boolean(c && c.enabled && !campaignEnded(c, cfg, now));
 }
 
-function loadState(cfg) {
+function loadState(cfg, now = new Date()) {
   const track = store.loadTracking();
-  if (applyRules(track, cfg)) store.saveTracking(track);
+  if (applyRules(track, cfg, now)) store.saveTracking(track);
   return track;
 }
 
@@ -533,8 +550,13 @@ function classify(messages, track, myAddrs) {
       }
       continue;
     }
-    if (DONE_STATUSES.includes(lead.status) || lead.status === "new") continue;
     const snippet = fresh.replace(/\s+/g, " ").trim().slice(0, 300);
+    if (lead.status === "replied" && wantsStop && !msg.auto) { // they answered earlier and now ask to stop
+      lead.status = "unsubscribed"; lead.note = `asked to stop ${stamp}`;
+      changes.push({ kind: "OPT-OUT", lead, snippet });
+      continue;
+    }
+    if (DONE_STATUSES.includes(lead.status) || lead.status === "new") continue;
     const prevStatus = lead.status;
     if ((msg.auto || AUTO_REPLY.test(msg.subject) || AUTO_BODY.test(fresh)) && !STOP_WORDS.test(fresh)) {
       lead.note = `auto-reply ${stamp}`;
@@ -561,21 +583,44 @@ function dailyLimitFor(box, cfg, state, now = new Date()) {
   return Math.min(ramp[Math.min(week, ramp.length - 1)], cap);
 }
 
-function bounceCheck(track, box, cfg) {
-  const addr = box.addr.toLowerCase();
-  const mine = track.filter((t) => (t.mailbox || "").toLowerCase() === addr && (Number(t.step || 0) >= 1 || t.status === "bounced"));
-  const bounced = mine.filter((t) => t.status === "bounced").length;
-  const rate = mine.length ? (100 * bounced) / mine.length : 0;
-  return { paused: mine.length >= 20 && rate >= cfg.sending.bounce_pause_percent, rate, sent: mine.length };
+/**
+ * How a mailbox may send, from its bounces over recent mail (last 14 days, at most 100 leads):
+ *   ok       under the limit: full speed
+ *   careful  over the limit: follow-ups as normal, only a share of the daily limit for new leads
+ *   cooling  far over it (3x the limit, at least 10%): no NEW leads for 24 hours, then careful mode
+ * Old bounces age out, so a mailbox never stays stuck. mb is its entry in mailboxes.json; after a cool-down only leads emailed
+ * since it began can start another. startCooling asks the run to record a new cool-down.
+ */
+function bounceCheck(track, box, cfg, mb = {}, now = new Date()) {
+  const addr = box.addr.toLowerCase(), limit = cfg.sending.bounce_pause_percent, severe = Math.max(10, 3 * limit);
+  const at = (t) => Date.parse(t.last_sent) || 0, since = now.getTime() - BOUNCE_WINDOW_DAYS * 864e5;
+  const recent = track.filter((t) => (t.mailbox || "").toLowerCase() === addr && (Number(t.step || 0) >= 1 || t.status === "bounced") && at(t) >= since)
+    .sort((a, b) => at(b) - at(a)).slice(0, BOUNCE_WINDOW_MAX);
+  const rateOf = (l) => (l.length ? (100 * l.filter((t) => t.status === "bounced").length) / l.length : 0);
+  const from = Date.parse(mb.cooling_from) || 0, until = Date.parse(mb.cooling_until) || 0;
+  const fresh = from ? recent.filter((t) => at(t) >= from) : recent, need = from ? BOUNCE_MIN_SAMPLE / 2 : BOUNCE_MIN_SAMPLE;
+  const active = until > now.getTime(), startCooling = !active && fresh.length >= need && rateOf(fresh) >= severe;
+  const rate = rateOf(recent);
+  const mode = active || startCooling ? "cooling" : recent.length >= BOUNCE_MIN_SAMPLE && rate >= limit ? "careful" : "ok";
+  return { mode, startCooling, paused: mode === "cooling", rate, sent: recent.length, until: active ? mb.cooling_until : startCooling ? new Date(now.getTime() + COOLDOWN_MS).toISOString() : "" };
+}
+
+/** How many more NEW leads a mailbox may email today, given its bounce mode. */
+function newLeadAllowance(b, box, cfg, state, now) {
+  if (b.mode === "cooling") return 0;
+  if (b.mode === "ok") return Infinity;
+  const t0 = today(cfg, now), addr = box.addr.toLowerCase();
+  const started = store.readCsv("sent_log.csv").filter((r) => r.mode === "live" && String(r.step) === "1" && (r.mailbox || "").toLowerCase() === addr && campaignDate(cfg, new Date(r.date)) === t0).length;
+  return Math.max(0, Math.max(2, Math.ceil(dailyLimitFor(box, cfg, state, now) * CAREFUL_SHARE)) - started);
 }
 
 /** An out-of-office reply with a return date pauses the follow-ups until then. */
 const snoozed = (t, cfg, now = new Date()) => Boolean(t.snooze_until) && String(t.snooze_until) > today(cfg, now);
 
 /** New leads in the order they should start: best ICP score first (unscored last), skipping scores below the minimum you set. */
-function queueOrder(track, cfg) {
+function queueOrder(track, cfg, now = new Date()) {
   const a = cfg.ai || {}, min = Number(a.min_score) || 0;
-  let list = track.filter((x) => x.status === "new" && !x.sending && campaignAllows(x, cfg) && !(min && x.ai_score && Number(x.ai_score) < min));
+  let list = track.filter((x) => x.status === "new" && !x.sending && campaignAllows(x, cfg, now) && !(min && x.ai_score && Number(x.ai_score) < min));
   if (a.prioritise_by_score !== false) list.sort((x, y) => (Number(y.ai_score) || 0) - (Number(x.ai_score) || 0));
   if ((cfg.campaigns || []).length > 1) { // take turns between campaigns so one big list never starves the others
     const lanes = new Map();
@@ -594,15 +639,19 @@ function cfgFor(cfg, box) {
 }
 
 function dueFollowups(track, cfg, now = new Date()) {
-  const gaps = cfg.sending.followup_gaps_days;
   return track.filter((t) => {
-    if (t.status !== "active" || t.sending || snoozed(t, cfg, now) || !campaignAllows(t, cfg)) return false;
+    if (t.status !== "active" || t.sending || snoozed(t, cfg, now) || !campaignAllows(t, cfg, now)) return false;
+    const gaps = gapsFor(t, cfg);
     const step = Number(t.step || 0);
     return step >= 1 && step <= 3 && daysSince(t.last_sent, cfg, now) >= (gaps[step - 1] || gaps[gaps.length - 1]);
   });
 }
 
-const withTimeout = (promise, ms) => Promise.race([promise, new Promise((_, rej) => setTimeout(() => rej(Object.assign(new Error("DNS timeout"), { code: "ETIMEOUT" })), ms).unref())]);
+function withTimeout(promise, ms, what = "DNS timeout") {
+  let t;
+  const limit = new Promise((_, rej) => { t = setTimeout(() => rej(Object.assign(new Error(what), { code: "ETIMEOUT" })), ms); });
+  return Promise.race([promise, limit]).finally(() => clearTimeout(t));
+}
 
 async function domainReceivesMail(domain) {
   try {
@@ -646,6 +695,7 @@ async function runOnce(opts = {}, deps = {}) {
   const scanBoxes = deps.scanMailboxes || [...boxes, ...extra];
   const sleep = deps.sleep || sleepAbortable;
   const mx = deps.mx || domainReceivesMail;
+  const probe = deps.verify || (deps.mailboxes ? null : (e, box) => verify.probe(e, { fromDomain: emailDomain(box.addr) }));
   const summary = { mode: dry ? "dry" : "live", sent: 0, replies: 0, optOuts: 0, bounces: 0, problems: [], paused: [], note: "" };
 
   const problems = readiness(cfg, boxes, { live: !dry });
@@ -663,26 +713,34 @@ async function runOnce(opts = {}, deps = {}) {
 
   const state = store.readJson("mailboxes.json", { mailboxes: {} });
   state.mailboxes = state.mailboxes || {};
-  let track = loadState(cfg);
+  let track = loadState(cfg, now);
   const held = track.filter((t) => t.sending);
   if (held.length) log(`  WARNING: ${held.length} lead(s) were mid-send when an earlier run stopped unexpectedly and are on hold. Check your Sent folder, then resolve them in the dashboard.`);
   try {
     // 1. inboxes. Every change is saved lead-by-lead (never the whole list), so edits made in the dashboard
     //    while this scan is running can't be overwritten. The same scan is repeated during a long run
     //    (see rescanIfDue) so a reply or "stop" is honoured within minutes, not at the next run.
+    // One unreadable inbox only stops that mailbox (its replies could be missed); the others keep working.
     let lastScan = 0, aiOff = false;
+    const unreadable = new Set();
     const scanInboxes = async () => {
       const all = [];
       const sendKeys = new Set(boxes.map((b) => b.addr.toLowerCase()));
+      const read = (box, mb) => withTimeout(box.scanInbox({ sinceDays: 45, afterUid: mb.lastUid, uidValidity: mb.uidValidity }), SCAN_TIMEOUT_MS, "the mail server did not answer in time");
       for (const box of scanBoxes) {
         const key = box.addr.toLowerCase();
         const mb = (state.mailboxes[key] ||= {});
         let res;
-        try { res = await box.scanInbox({ sinceDays: 45, afterUid: mb.lastUid, uidValidity: mb.uidValidity }); } catch (e) {
+        try { res = await read(box, mb).catch(() => read(box, mb)); unreadable.delete(key); } catch (e) { // one quick retry: most failures are a dropped connection
           if (sendKeys.has(key)) {
-            log(`  Inbox check failed for ${box.addr} (${e.message}). No sending this run, to be safe.`);
+            unreadable.add(key);
+            const why = `could not read the inbox of ${box.addr} (${String(e.message).slice(0, 100)}). Check its password (OUTREACH_PASSWORD_${box.id}) and mail server settings.`;
+            log(`  Inbox check failed for ${box.addr} (${e.message}). It sends nothing until its inbox can be read again.`);
+            (summary.errors ||= []).push(`${box.addr}: the inbox could not be read, so it stopped sending (it retries on the next run)`);
+            if (!dry) await alertOnce(cfg, [...boxes.filter((b) => b !== box), box], "inbox:" + key, `Outreach: ${box.addr} stopped sending`, `Stopped for safety: ${why}\n\nIt is retried automatically every 10 minutes. Your other mailboxes keep working.`, clock());
+            if (unreadable.size < sendKeys.size) continue;
             summary.note = "inbox check failed";
-            summary.reason = `Stopped for safety: could not read the inbox of ${box.addr} (${String(e.message).slice(0, 100)}). Check its password (OUTREACH_PASSWORD_${box.id}) and mail server settings.`;
+            summary.reason = `Stopped for safety: ${why}`;
             return false;
           }
           log(`  (could not read the inbox of switched-off mailbox ${box.addr}: ${e.message})`);
@@ -729,10 +787,9 @@ async function runOnce(opts = {}, deps = {}) {
       if (dry || clock().getTime() - lastScan < RESCAN_MS) return true;
       scanning = scanning || scanInboxes().finally(() => { scanning = null; });
       const ok = await scanning;
-      if (!ok) (summary.errors ||= []).push("the inbox could not be read, so sending stopped (it retries on the next run)");
       return ok;
     };
-    track = loadState(cfg);
+    track = loadState(cfg, clock());
     if (!sendDay) { log("=== Run end - today is not in send_days"); summary.reason = "Nothing sent: today isn't one of your send days (Settings > Send days)."; return summary; }
     if (closed) {
       log(`=== Run end - outside the sending window; it opens in ${Math.floor(minutesToOpen(cfg, now) / 60)}h ${minutesToOpen(cfg, now) % 60}m. Inboxes were checked, nothing was sent.`);
@@ -742,15 +799,29 @@ async function runOnce(opts = {}, deps = {}) {
 
     // 2. budgets
     const doneToday = dry ? {} : sentTodayByBox(cfg, now);
-    const budget = {};
+    const budget = {}, newLeft = {};
+    // Bounce mode of a mailbox right now; records (and reports) a cool-down when one starts.
+    const checkBox = async (box, rows) => {
+      const key = box.addr.toLowerCase(), mb = (state.mailboxes[key] ||= {}), b = bounceCheck(rows, box, cfg, mb, clock());
+      if (b.startCooling && !dry) {
+        mb.cooling_from = clock().toISOString(); mb.cooling_until = b.until;
+        store.writeJson("mailboxes.json", state);
+        await alertOnce(cfg, boxes, "cooling:" + key, `Outreach: ${box.addr} is resting for 24 hours`, `${b.rate.toFixed(1)}% of its recent emails bounced (${b.sent} leads). It starts no new leads until ${b.until.slice(0, 16).replace("T", " ")} UTC, then continues slowly by itself. Follow-ups and your other mailboxes keep going. You don't need to do anything; cleaning your list (Leads > Tools > Clean list) helps.`, clock());
+      }
+      if (b.mode !== modes[key]) {
+        modes[key] = b.mode;
+        if (b.mode === "cooling") log(`  RESTING ${box.addr}: ${b.rate.toFixed(1)}% bounces over ${b.sent} recent leads. No new leads until ${b.until.slice(0, 16).replace("T", " ")} UTC; follow-ups continue. It resumes by itself.`);
+        else if (b.mode === "careful") log(`  CAREFUL ${box.addr}: ${b.rate.toFixed(1)}% bounces over ${b.sent} recent leads. New leads are slowed down until the rate falls; follow-ups continue.`);
+      }
+      return { ...b, newLeft: newLeadAllowance(b, box, cfg, state, clock()) };
+    };
+    const modes = {};
     for (const box of boxes) {
       const key = box.addr.toLowerCase();
-      const b = bounceCheck(track, box, cfg);
-      if (b.paused) {
-        log(`  PAUSED ${box.addr}: bounce rate ${b.rate.toFixed(1)}% over ${b.sent} leads. Remove dead addresses, then raise the pause limit in Settings to resume.`);
-        budget[key] = 0; summary.paused.push(box.addr);
-        continue;
-      }
+      if (unreadable.has(key)) { budget[key] = newLeft[key] = 0; continue; }
+      const b = await checkBox(box, track);
+      newLeft[key] = b.newLeft;
+      if (b.mode === "cooling") summary.paused.push(box.addr);
       const lim = dailyLimitFor(box, cfg, state, now);
       budget[key] = Math.max(0, lim - (doneToday[key] || 0));
       log(`  ${box.addr}: today's limit ${lim}, already sent ${doneToday[key] || 0}, budget ${budget[key]}`);
@@ -761,6 +832,7 @@ async function runOnce(opts = {}, deps = {}) {
     const plan = new Map(boxes.map((b) => [b.addr.toLowerCase(), []]));
     const left = { ...budget };
     const capLeft = campaignCapLeft(track, cfg, now);
+    const canStart = (b) => { const k = b.addr.toLowerCase(); return (left[k] || 0) > 0 && newLeft[k] > 0; };
     for (const t of dueFollowups(track, cfg, now)) {
       // Only an empty mailbox field may fall back to "the only mailbox": a thread that belongs to a switched-off
       // mailbox must not silently continue from another address.
@@ -775,9 +847,9 @@ async function runOnce(opts = {}, deps = {}) {
       if (fc && fc.id in capLeft) capLeft[fc.id]--;
     }
     let rr = 0;
-    for (const t of queueOrder(track, cfg)) {
+    for (const t of queueOrder(track, cfg, now)) {
       if (run.stop) break;
-      const open = boxes.filter((b) => (left[b.addr.toLowerCase()] || 0) > 0);
+      const open = boxes.filter(canStart);
       if (!open.length) break;
       const camp = campaignById(cfg, t.campaign);
       const mine = camp && camp.mailboxes.length ? open.filter((b) => camp.mailboxes.includes(Number(b.id))) : open; // a campaign may use only some mailboxes
@@ -793,12 +865,27 @@ async function runOnce(opts = {}, deps = {}) {
         }
       }
       const box = mine[rr++ % mine.length];
-      plan.get(box.addr.toLowerCase()).push({ t, step: 1 }); left[box.addr.toLowerCase()]--;
+      plan.get(box.addr.toLowerCase()).push({ t, step: 1 }); left[box.addr.toLowerCase()]--; newLeft[box.addr.toLowerCase()]--;
       if (camp && camp.id in capLeft) capLeft[camp.id]--;
     }
 
     // 4. send. Returns "sent" | "skipped" | "stop" (stop = this mailbox is done for today).
+    let noAnswer = 0;
     const deliver = async (t, step, box) => {
+      // Ask the recipient's mail server whether the address exists before the first email: a dead address is set aside here
+      // instead of bouncing. No answer (port 25 blocked, greylisting) never holds a lead back.
+      if (!dry && step === 1 && probe && !t.smtp && noAnswer < VERIFY_GIVE_UP && !FREE_MAIL.test(emailDomain(t.email))) {
+        let v = "unknown";
+        try { v = await probe(t.email, box); } catch (e) { /* unknown */ }
+        noAnswer = v === "unknown" ? noAnswer + 1 : 0;
+        if (noAnswer === VERIFY_GIVE_UP) log("  (address checks get no answer from this server, probably because outgoing port 25 is blocked; continuing without them)");
+        const row = v !== "unknown" && store.loadTracking().find((x) => x.email.toLowerCase() === t.email.toLowerCase());
+        if (row) store.updateLead(t.email, { smtp: v, ...(v === "invalid" && row.status === "new" ? { status: cleaner.SKIPPED, note: "its mail server says this mailbox does not exist" } : {}) });
+        if (v === "invalid") {
+          log(`  ${t.email}: mailbox does not exist - set aside before sending (no bounce)`);
+          return "skipped";
+        }
+      }
       // Re-read the lead right before sending: it may have been marked do-not-contact, replied, imported again
       // or edited in the dashboard since the plan was made (a run can take a while).
       const current = store.loadTracking().find((x) => x.email.toLowerCase() === t.email.toLowerCase());
@@ -806,7 +893,7 @@ async function runOnce(opts = {}, deps = {}) {
         : current.sending ? "on hold"
         : DONE_STATUSES.includes(current.status) ? `now ${current.status}`
         : suppressed(current.email, store.loadSuppression()) ? "on the do-not-contact list"
-        : !campaignAllows(current, opts.config ? cfg : { campaigns: loadConfig().campaigns }) ? "its campaign is switched off or was removed"
+        : !campaignAllows(current, opts.config ? cfg : loadConfig(), clock()) ? "its campaign is switched off, ended or was removed"
         : snoozed(current, cfg, clock()) ? `snoozed until ${current.snooze_until} (out of office)`
         : step === 1 ? (current.status !== "new" ? `status is ${current.status}` : "")
         : (current.status !== "active" || Number(current.step) !== step - 1 ? `status changed (${current.status}, step ${current.step})` : "");
@@ -846,7 +933,7 @@ async function runOnce(opts = {}, deps = {}) {
           if (rc >= 400 && rc < 500) { // greylisting / temporary: leave the lead as it was and try again on a later run
             log(`  TEMPORARY refusal for ${t.email} (${rc}) - will try again on a later run`);
           } else {
-            t.status = "bounced"; t.note = "recipient refused by server"; t.mailbox = box.addr;
+            t.status = "bounced"; t.note = "recipient refused by server"; t.mailbox = box.addr; t.last_sent = clock().toISOString(); // dated, so it ages out of the bounce rate
             log(`  REFUSED ${t.email}`);
           }
           store.saveRow(t);
@@ -854,10 +941,11 @@ async function runOnce(opts = {}, deps = {}) {
         }
         // A timeout or dropped connection may have happened after the server accepted the message: keep the
         // marker so a person checks the Sent folder. Any other failure definitely did not send: clear it.
-        const unsure = ["ETIMEDOUT", "ESOCKET"].includes(e.code);
+        // (If the connection was never made, nothing can have been sent.)
+        const unsure = ["ETIMEDOUT", "ESOCKET"].includes(e.code) && !/^(connection timeout|greeting never received|connect E)/i.test(e.message || "");
         if (unsure) log(`  UNSURE whether ${t.email} was sent (${e.code}). Held for a manual check in the dashboard - it will not be retried automatically.`);
         else { t.sending = ""; store.saveRow(t); }
-        log(`  Could not send from ${box.addr} (${e.code || e.responseCode || "error"}: ${String(e.message).slice(0, 120)}). Stopping this mailbox for today.`);
+        log(`  Could not send from ${box.addr} (${e.code || e.responseCode || "error"}: ${String(e.message).slice(0, 120)}). This mailbox tries again on the next run.`);
         (summary.errors ||= []).push(`${box.addr} stopped: ${e.code || e.responseCode || "error"} ${String(e.message).slice(0, 100)}`);
         return "stop";
       }
@@ -900,15 +988,20 @@ async function runOnce(opts = {}, deps = {}) {
           await sleep(wait * 1000);
           if (run.stop || windowClosed()) break;
         }
-        if (!(await rescanIfDue())) break;
-        const r = await deliver(item.t, item.step, box);
+        if (!(await rescanIfDue()) || unreadable.has(key)) break;
+        // Bounces found since the plan was made count at once. Follow-ups come first in the plan, so only new leads are left here.
+        if (!dry && item.step === 1 && (await checkBox(box, store.loadTracking())).newLeft <= 0) { log(`  ${box.addr}: no more new leads for now because of bounces; ${items.length - i} wait for a later run`); break; }
+        let r;
+        try { r = await deliver(item.t, item.step, box); } catch (e) { log(`  ERROR with ${item.t.email}: ${e.message}. Skipped; the run goes on.`); (summary.errors ||= []).push(`${item.t.email}: ${String(e.message).slice(0, 100)}`); r = "skipped"; }
         if (r === "stop") break;
         if (r === "sent") sentOne = true;
       }
     };
     summary.planned = [...plan.values()].reduce((n, l) => n + l.length, 0);
+    summary.slowed = boxes.some((b) => (left[b.addr.toLowerCase()] || 0) > 0 && newLeft[b.addr.toLowerCase()] <= 0) && queueOrder(track, cfg, now).length > 0;
     summary.noBudget = boxes.every((b) => (budget[b.addr.toLowerCase()] || 0) <= 0);
     const outcomes = await Promise.allSettled(boxes.map(worker));
+    if (!dry && !run.stop) await alertWhenDone(cfg, boxes, clock());
     outcomes.forEach((o, i) => { if (o.status === "rejected") log(`  ERROR in ${boxes[i].addr}: ${o.reason && o.reason.message}`); });
   } finally {
     for (const b of new Set([...boxes, ...scanBoxes])) b.close && b.close();
@@ -926,6 +1019,7 @@ function finalReason(sm, dry, noBudget, planned) {
   if (sm.sent === 0) {
     if (sm.errors && sm.errors.length) return `Nothing sent.${errs}`;
     if (noBudget) return `Nothing sent: every mailbox has used its limit for today, or is paused (see Mailboxes on the dashboard).`;
+    if (!planned && sm.slowed) return `Nothing sent just now: recent bounces were high, so new leads are held back for a while. They resume by themselves; follow-ups are not affected.`;
     if (!planned) return `Nothing to send: no leads are waiting (import leads, or everyone has been emailed or is waiting for their follow-up day).`;
     return `Nothing was sent.${errs}`;
   }
@@ -959,11 +1053,33 @@ async function notify(cfg, boxes, changes, dry) {
   const text = "New activity from your outreach:\n\n" + hits.map((c) => c.kind === "UNMATCHED-STOP"
     ? `STOP REQUEST from ${c.lead.email} (not matched to a lead; added to your do-not-contact list)\n    "${c.snippet}"\n`
     : `${c.kind}: ${c.lead.store} <${c.lead.email}>  (via ${c.lead.mailbox || "?"})${c.ai ? `  [${c.ai.label.replace(/_/g, " ")}]` : ""}\n    "${c.snippet}"\n${c.ai && c.ai.summary ? `    AI: ${c.ai.summary}\n` : ""}${c.lead.draft_reply ? "    A suggested reply is waiting in the dashboard (Replies tab).\n" : ""}`).join("\n") +
-    (replied ? "\nSend the free video audit to people who replied within 24 hours - from the mailbox they wrote to.\n" : "");
+    (replied ? "\nAnswer within 24 hours, from the mailbox they wrote to (Inbox tab in the dashboard).\n" : "");
   try {
     await boxes[0].send({ to, subject: replied ? `Outreach: ${replied} new repl${replied === 1 ? "y" : "ies"}` : "Outreach: opt-outs recorded", text, listUnsubscribe: false }, { saveCopy: false });
     log(`  Notified ${to} about ${hits.length} inbox change(s).`);
   } catch (e) { log(`  Could not send notification email: ${e.message}`); }
+}
+
+/** Emails you about something that needs attention, at most once a day per subject, so nobody has to watch the dashboard. */
+async function alertOnce(cfg, boxes, key, subject, text, now = new Date()) {
+  const to = cfg.sending.notify_email, sent = store.readJson("alerts.json", {});
+  if (!to || (sent[key] && now.getTime() - Date.parse(sent[key]) < 24 * 3600 * 1000)) return false;
+  for (const box of boxes) {
+    try {
+      await box.send({ to, subject, text: text + "\n", listUnsubscribe: false }, { saveCopy: false });
+      store.writeJson("alerts.json", { ...sent, [key]: now.toISOString() });
+      log(`  Told ${to}: ${subject}`);
+      return true;
+    } catch (e) { /* try the next mailbox */ }
+  }
+  return false;
+}
+/** One message when the whole list has been worked through; armed again once new leads are waiting. */
+async function alertWhenDone(cfg, boxes, now) {
+  const track = store.loadTracking(), open = track.some((t) => ["new", "active"].includes(t.status) && campaignAllows(t, cfg, now)), a = store.readJson("alerts.json", {});
+  if (open) { if (a.done) { delete a.done; store.writeJson("alerts.json", a); } return; }
+  if (a.done || !track.some((t) => Number(t.step) >= 1)) return;
+  await alertOnce(cfg, boxes, "done", "Outreach: every lead has been emailed", "There is nobody left to email: no leads are waiting and every sequence is complete. Import or find new leads to keep going.", now);
 }
 
 // ---------------------------------------------------------------- background runner (file lock + status)
@@ -1035,15 +1151,15 @@ function status(cfg = loadConfig(), now = new Date()) {
   const warmupState = warmup.status(now);
   const mailboxes = cfg.mailboxes.filter((m) => m.email).map((m) => {
     const key = m.email.toLowerCase(), box = { addr: m.email };
-    const b = bounceCheck(track, box, cfg);
+    const b = bounceCheck(track, box, cfg, (state.mailboxes || {})[key], now);
     const spam = warmup.spamRate(m.email);
     return { id: m.id, email: m.email, enabled: m.enabled, passwordSet: Boolean(passwordFor(m)), firstLiveSend: (state.mailboxes[key] || {}).first_live_send || "",
-      todayLimit: dailyLimitFor(box, cfg, state, now), sentToday: doneToday[key] || 0, bounceRate: Math.round(b.rate * 10) / 10, paused: b.paused,
+      todayLimit: dailyLimitFor(box, cfg, state, now), sentToday: doneToday[key] || 0, bounceRate: Math.round(b.rate * 10) / 10, paused: b.paused, mode: b.mode, coolingUntil: b.until,
       health: healthScore({ bounceRate: b.rate, paused: b.paused, spamRate: spam }), spamRate: Math.round(spam * 1000) / 10, placement: (warmupState.placement || {})[key] || null };
   });
   const daily = mailboxes.filter((m) => m.enabled && !m.paused).reduce((a, m) => a + m.todayLimit, 0);
   // Only leads that can actually be emailed count as waiting: with campaigns, a lead in no campaign or a paused one is not in the queue.
-  const remaining = track.filter((t) => t.status === "new" && campaignAllows(t, cfg)).length;
+  const remaining = track.filter((t) => t.status === "new" && campaignAllows(t, cfg, now)).length;
   return {
     version: VERSION, dryRun: cfg.sending.dry_run, autoRun: cfg.sending.auto_run !== false && process.env.OUTREACH_AUTO_RUN !== "off", sendDay: isSendDay(cfg, now), today: today(cfg, now), window: windowState(cfg, now),
     total: track.length, byStatus: count(track, (t) => t.status), byMailbox: group((t) => t.mailbox || "?"), byVariant: group((t) => t.variant || "a"),
@@ -1059,7 +1175,7 @@ function status(cfg = loadConfig(), now = new Date()) {
     ai: ai.status(), aiConfig: { icp: Boolean(cfg.ai.icp), booking: Boolean(cfg.ai.booking_link) }, warmup: { ...warmupState, enabled: cfg.warmup.enabled },
     clicks: (() => { const ls = Object.fromEntries(track.map((t) => [t.email.toLowerCase(), t])); return clicks.recent(40).map((c) => ({ ...c, store: (ls[c.email] || {}).store || "", status: (ls[c.email] || {}).status || "" })); })(),
     trackingBase: clicks.baseUrl(cfg), trackClicks: cfg.sending.track_clicks && cfg.sending.html_emails,
-    scheduled: listScheduled(), waitingBlocked: track.filter((t) => t.status === "new" && !campaignAllows(t, cfg)).length,
+    scheduled: listScheduled(), waitingBlocked: track.filter((t) => t.status === "new" && !campaignAllows(t, cfg, now)).length,
     held: track.filter((t) => t.sending).map((t) => ({ email: t.email, store: t.store, step: t.sending, mailbox: t.mailbox })),
     problems: readiness(cfg, cfg.mailboxes.filter((m) => m.enabled && m.email).map((m) => new Mailbox(m)), { live: !cfg.sending.dry_run }),
     liveProblems: readiness(cfg, cfg.mailboxes.filter((m) => m.enabled && m.email).map((m) => new Mailbox(m)), { live: true }), // what must be fixed before Live can be switched on
@@ -1111,7 +1227,7 @@ function campaignStats(track, cfg, now, mailboxes) {
     const boxes = mailboxes.filter((m) => m.enabled && !m.paused && (!c.mailboxes.length || c.mailboxes.includes(m.id)));
     const cap = boxes.reduce((a, m) => a + m.todayLimit, 0), capacity = c.daily_limit ? Math.min(c.daily_limit, cap) : cap;
     const waiting = n((t) => t.status === "new"), replied = n((t) => t.status === "replied"), positive = n((t) => ai.POSITIVE.includes(t.reply_label)), bounced = n((t) => t.status === "bounced");
-    return { id: c.id, name: c.name, enabled: c.enabled, countries: c.countries, states: c.states, cities: c.cities, types: c.types, mailboxes: c.mailboxes, daily_limit: c.daily_limit,
+    return { id: c.id, name: c.name, enabled: c.enabled, countries: c.countries, states: c.states, cities: c.cities, types: c.types, mailboxes: c.mailboxes, daily_limit: c.daily_limit, end_date: c.end_date || "", ended: campaignEnded(c, cfg, now),
       total: mine.length, waiting, active: n((t) => t.status === "active"), started: started.length, replied, positive, meetings: n((t) => ["meeting_booked", "won"].includes(t.outcome)), bounced,
       sentToday: n((t) => t.last_sent && campaignDate(cfg, new Date(t.last_sent)) === t0), replyRate: rate(replied), positiveRate: rate(positive), bounceRate: rate(bounced),
       ownEmails: hasOwnEmails(c.id), capacity, mailboxCount: boxes.length, daysLeft: waiting && capacity ? Math.ceil(waiting / capacity) : 0 };
@@ -1122,7 +1238,8 @@ function campaignStats(track, cfg, now, mailboxes) {
 function insights(track, cfg, now, mailboxes) {
   const out = [], add = (level, text, go = "") => out.push({ level, text, go }); // go: where the dashboard sends you to fix it
   const camps = campaignStats(track, cfg, now, mailboxes), waiting = track.filter((t) => t.status === "new");
-  for (const m of mailboxes) if (m.enabled && m.paused) add("bad", `${m.email} is paused: its bounce rate is ${m.bounceRate}%. Remove dead addresses (Leads, Clean list) before it can send again.`, "leads");
+  for (const m of mailboxes) if (m.enabled && m.paused) add("warn", `${m.email} is resting: ${m.bounceRate}% of its recent emails bounced. New leads resume by themselves ${m.coolingUntil ? `after ${m.coolingUntil.slice(0, 16).replace("T", " ")} UTC` : "tomorrow"}; follow-ups continue. Cleaning your list (Leads, Clean list) helps.`, "leads");
+  for (const m of mailboxes) if (m.enabled && m.mode === "careful") add("info", `${m.email} is sending to fewer new leads because ${m.bounceRate}% of its recent emails bounced. It returns to full speed by itself.`, "leads");
   for (const m of mailboxes) if (m.enabled && !m.paused && m.spamRate >= 30) add("bad", `${Math.round(m.spamRate)}% of warm-up mail to ${m.email} lands in spam. Slow down its sending and check its DNS (Settings, Checks & backup).`, "settings:checks");
   if (camps.length) {
     const none = waiting.filter((t) => !t.campaign).length;
@@ -1132,6 +1249,7 @@ function insights(track, cfg, now, mailboxes) {
     const overlap = waiting.filter((t) => cfg.campaigns.filter((c) => leadMatches(t, c)).length > 1).length;
     if (overlap) add("info", `${overlap} waiting lead${overlap === 1 ? " fits" : "s fit"} more than one campaign; each goes to the first campaign in your list.`, "campaigns");
     for (const c of camps) {
+      if (c.ended) { if (c.active) add("info", `Campaign "${c.name}" ended on ${c.end_date}. ${c.active} lead${c.active === 1 ? "" : "s"} in its sequence get no more emails.`, "campaigns"); continue; }
       if (c.enabled && !c.mailboxCount) add("bad", `Campaign "${c.name}" has no mailbox that can send right now (switched off, paused or not chosen).`, "campaigns");
       else if (c.enabled && !c.waiting && !c.active) add("info", `Campaign "${c.name}" has no leads waiting. Import leads for it or widen its filters.`, "campaigns");
       if (!c.enabled && c.waiting) add("info", `Campaign "${c.name}" is paused with ${c.waiting} lead${c.waiting === 1 ? "" : "s"} waiting.`, "campaigns");
@@ -1447,5 +1565,5 @@ async function processScheduled(cfg = loadConfig(), deps = {}, now = new Date())
   return sent;
 }
 
-module.exports = { insights, sendReply, fetchReplyMessage, replyFields, scheduleReply, cancelScheduled, cancelAllScheduled, listScheduled, processScheduled, autoRunDue, MAX_PER_MAILBOX_PER_DAY, RESCAN_MS, logTail, markInterrupted, readLastRun, windowState, inWindow, campaignDate, domainReceivesMail, nextEmail, sendTest, dnsHealth, resolveHeld, DEFAULT_CONFIG, loadConfig, saveConfig, sanitizeConfig, importLeads, classify, dueFollowups, runOnce,
+module.exports = { insights, bounceCheck, campaignEnded, sendReply, fetchReplyMessage, replyFields, scheduleReply, cancelScheduled, cancelAllScheduled, listScheduled, processScheduled, autoRunDue, MAX_PER_MAILBOX_PER_DAY, RESCAN_MS, logTail, markInterrupted, readLastRun, windowState, inWindow, campaignDate, domainReceivesMail, nextEmail, sendTest, dnsHealth, resolveHeld, DEFAULT_CONFIG, loadConfig, saveConfig, sanitizeConfig, importLeads, classify, dueFollowups, runOnce,
   startRun, requestStop, previewNext, status, markSetup, bulkLeads, leadQuery, leadFacets, STAGE_NAMES, campaignOptions, campaignPreview, assignCampaigns, leadMatches, queueOrder, cfgFor, healthScore, analytics, loadState, tzParts, isSendDay, today, run, log };

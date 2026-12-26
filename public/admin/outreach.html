@@ -306,6 +306,10 @@ iframe.preview{width:100%;height:340px;border:1px solid var(--line);border-radiu
 
     <section id="v-campaigns" hidden>
       <div class="tabs"><button class="on" data-goview="campaigns">Campaigns</button><button data-goview="templates">Emails</button></div>
+      <div class="panel" id="starterBox"><h3>New Year offer <span class="chip" id="starterChip">ends 5 January</span></h3>
+        <div class="toolbar" style="margin-bottom:6px"><button class="btn primary sm" id="starterBtn" type="button">Create the New Year campaign</button></div>
+        <p class="hint">Four ready-made emails offering every service free until 5 January, with a link to the project form. It goes to every waiting lead, and stops by itself after 5 January.</p>
+      </div>
       <div class="panel" id="aiCampBox"><h3>✨ Describe a campaign <span class="chip" id="aiCampChip"></span></h3>
         <div class="toolbar" style="margin-bottom:6px"><input type="text" id="aiCampText" placeholder="e.g. roofing companies in Texas and Florida" style="flex:1;min-width:240px" maxlength="400"><button class="btn primary sm" id="aiCampBtn" type="button">Build with AI</button></div>
         <p class="hint" id="aiCampNote">Gemini sets the places and business types from your leads. You check the live count, then save.</p>
@@ -528,7 +532,7 @@ iframe.preview{width:100%;height:340px;border:1px solid var(--line);border-radiu
               <div class="field"><label>Emails per day, by week of warm-up</label><input type="text" id="x_ramp" placeholder="10,20,30,40"><span class="hint">Each mailbox, week by week.</span></div>
               <div class="field"><label>Hard limit per mailbox per day</label><input type="number" id="x_limit" min="1" max="100"></div>
               <div class="field"><label>Days between emails 1→2, 2→3, 3→4</label><input type="text" id="x_gaps" placeholder="3,4,7"></div>
-              <div class="field"><label>Pause a mailbox above this bounce %</label><input type="number" id="x_bounce" min="1" max="50"></div>
+              <div class="field"><label>Slow a mailbox down above this bounce %</label><input type="number" id="x_bounce" min="1" max="50"></div>
             </div>
             <div class="row">
               <div class="field"><label>Wait between emails: at least (seconds)</label><input type="number" id="x_min" min="0"><span class="hint">600 = 10 minutes</span></div>

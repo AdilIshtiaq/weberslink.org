@@ -72,7 +72,9 @@
 <section class="dark pad">
   <div class="wrap">
     <div class="x-form-card" data-m style="max-width:680px;margin:0 auto;">
+      <div id="nyOffer" hidden style="margin:0 0 22px;padding:16px 18px;border:1px solid #ef1421;border-radius:12px;"><b>New Year offer: every service is free.</b><br>Send this form by 5 January and there is no charge for our work.</div>
       <form id="briefForm" novalidate>
+        <input type="hidden" name="package" id="b-package" value="">
         <div class="form-fields">
           <label class="hp" aria-hidden="true">Fax<input name="fax" tabindex="-1" autocomplete="off"></label>
           <div class="row2">
@@ -87,7 +89,7 @@
           </div>
           <div class="field"><label for="b-msg">Tell us what you want</label><textarea id="b-msg" name="message" required rows="5" placeholder="What your business does, what you want built, goals, colours or style, deadline…"></textarea></div>
           <div class="field"><label for="b-links">Reference links and files <span class="opt">(optional)</span></label><textarea id="b-links" name="links" rows="2" placeholder="Sites or apps you like, plus a Google Drive or Dropbox link to your logo, images or brand guide"></textarea></div>
-          <div class="field"><label for="b-budget">Budget <span class="opt">(optional)</span></label>
+          <div class="field" id="b-budget-field"><label for="b-budget">Budget <span class="opt">(optional)</span></label>
             <select id="b-budget" name="budget">
               <option value="">Prefer not to say</option><option>Under $1k</option><option>$1k to $5k</option><option>$5k to $15k</option><option>$15k+</option><option>Not sure yet</option>
             </select>
@@ -125,6 +127,17 @@
   <a href="https://wa.me/message/2MT2JFO63P3LA1" class="btn btn-ghost" data-wa data-track="WhatsApp click" data-loc="sticky" target="_blank" rel="noopener">WhatsApp</a>
 </div>
 </aside>
+<script>
+/* New Year offer: shown only to visitors from the campaign email (?offer=new-year), and only until the end of 5 January. */
+if (/[?&]offer=new-year(&|$)/.test(location.search)) {
+  var nyBox = document.getElementById('nyOffer');
+  if (Date.now() < Date.parse('2027-01-06T12:00:00Z')) { // 5 January is over everywhere on earth
+    document.getElementById('b-package').value = 'New Year free offer';
+    document.getElementById('b-budget-field').style.display = 'none';
+  } else nyBox.textContent = 'The New Year offer closed on 5 January. You can still send us your project and we will reply with a quote.';
+  nyBox.hidden = false;
+}
+</script>
 <script src="/config.js"></script>
 <script src="/assets/site.js?v=5" defer></script>
 <script src="/assets/chat-widget.js" defer></script>
