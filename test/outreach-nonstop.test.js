@@ -128,5 +128,16 @@ test("New Year emails pass the copy check", () => {
     const step = Number(n[5]), r = tpl.render(step, { ...tpl.SAMPLE_LEAD, custom_line: "" }, cfg, "a", fs.readFileSync(path.join(dir, n), "utf8"));
     const c = tpl.copyCheck(r.subject, r.text.split("\n\n--\n")[0], { first: step === 1 });
     assert.deepStrictEqual(c.issues, [], n);
+    assert.ok(c.stats.words <= 80, `${n} is ${c.stats.words} words`);
+    assert.doesNotMatch(r.text, /receptionist|\bapps?\b|chatbot|\bAI\b/i, `${n} talks about the customer's problem, not a list of services`);
   }
+});
+
+test("the opening line fits the lead's industry, with a safe general one", () => {
+  const m = (o) => tpl.fieldsFor({ email: "a@b.com", ...o }, base()).industry_moment;
+  assert.match(m({ category: "Roofing contractor" }), /roof starts leaking/);
+  assert.match(m({ category: "Dentist" }), /tooth/);
+  assert.match(m({ category: "General contractor" }), /planning work/);
+  assert.match(m({ store: "Smith Plumbing" }), /pipe/);
+  assert.match(m({ category: "Accountant", store: "Lawson & Co" }), /two or three companies/);
 });

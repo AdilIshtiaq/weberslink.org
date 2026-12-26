@@ -1,18 +1,13 @@
-Subject: a New Year gift for {store}
+Subject: one fix for {store}
 
 {greeting}
 
-{custom_line_para}If a new website, an app or an AI receptionist for {store} cost nothing, which would you pick?
+{custom_line_para}{industry_moment}
 
-I'm {sender_first_name} at {company}. To start the New Year, every service we offer is free until 5 January:
+Where does {store} lose people like that today?
 
-- Websites and online stores
-- Mobile apps and custom software
-- AI receptionists that answer your calls and messages
-- Automation for bookings, follow-ups and admin
+Name the one thing you would fix, and we will build the fix for free. That is how we are opening the year at {company}, and it is open until 5 January.
 
-Choose the one {store} needs most and tell us here. It takes about a minute: {form_link}&offer=new-year
-
-Send it by 5 January and you pay nothing for our work.
+It takes about a minute to tell us: {form_link}&offer=new-year
 
 {sender_first_name}

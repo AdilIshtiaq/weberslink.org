@@ -1,11 +1,11 @@
-Subject: a New Year gift for {store}
+Subject: {store} in January
 
 {greeting}
 
-This is my last note about this. Our free New Year offer closes on 5 January, and after that our normal prices are back.
+I have written a few times, so I am guessing this is not a priority at {store} right now. That is fine, and this is my last email about it.
 
-If there is something {store} has been putting off, a few lines here are enough to claim it: {form_link}&offer=new-year
+The free offer closes on 5 January. If there is something you have been meaning to fix, you can still send it here: {form_link}&offer=new-year
 
-Either way, I wish you and {store} a very good year.
+If someone else at {store} looks after this, just point me to them.
 
 {sender_first_name}

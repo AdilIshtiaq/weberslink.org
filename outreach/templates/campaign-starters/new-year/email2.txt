@@ -1,15 +1,11 @@
-Subject: a New Year gift for {store}
+Subject: {store} in January
 
 {greeting}
 
-"Free" usually makes people look for the catch, so here is exactly how it works:
+"Free" deserves a straight answer, so here are the terms.
 
-- You tell us what {store} needs, in a one-minute form
-- We reply within 24 hours with next steps
-- You pay nothing for our work if the form reaches us by 5 January
+You name the one thing that costs {store} customers. We reply within 24 hours with how we would fix it, then we build it. You pay nothing for our work, as long as your request reaches us by 5 January.
 
-Here is the form: {form_link}&offer=new-year
-
-What is the one thing you would fix first?
+Worth a minute? {form_link}&offer=new-year
 
 {sender_first_name}
