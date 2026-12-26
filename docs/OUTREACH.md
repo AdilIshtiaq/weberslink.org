@@ -8,17 +8,17 @@ It is **off until `ADMIN_PASSWORD` is set**, and every run is a **test (nothing 
 ## Finding leads, and what Gemini can do (v2.6)
 **Lead filters** (Leads tab) use plain-language groups instead of raw statuses: stage (waiting, in sequence, replied, interested, paused for out-of-office,
 finished, bounced or opted out, set aside, clicked, high fit, in no campaign, referred, needs your check; each with its count), place (country, state or city), business
-type, campaign and sort (best fit first, latest activity first). Only stages that have leads are listed. **Ask AI** next to the search box turns a sentence like "roofers in
+type, campaign and sort (best fit first, latest activity first). Only stages that have leads are listed. **Ask AI** next to the search box turns a sentence like "accountants in
 Texas we haven't emailed, best fit first" into those filters (it can only choose values that exist in your leads).
 
 **Honest counts.** "Leads waiting" and "days to finish" count only leads that can actually be emailed: with campaigns, a lead in no campaign or in a paused one is not in the queue.
 The Overview says so ("N waiting leads match no campaign"), warns when a campaign targets a country Settings does not allow, and warns when a campaign without its own
-emails would send the default ones (which are written for roofing companies).
+emails would send the general ones.
 
 **Gemini tools** (all need `GEMINI_OUTREACH_KEY`; each call counts toward `GEMINI_OUTREACH_AI_DAILY_MAX`, default 300; none can send anything):
 
 **When Google is busy.** Gemini sometimes answers "503, high demand" for a minute or two. The app retries (up to 3 times), then switches to a backup model (`GEMINI_OUTREACH_FALLBACK_MODEL`, default `gemini-flash-lite-latest`) before giving up with a plain "Gemini is very busy, try again in a minute". Quota errors are never retried.
-- **Describe a campaign** (Campaigns tab): "roofing companies in Texas and Florida" becomes a campaign with real places and business-type words from your leads; you see the live match count before saving.
+- **Describe a campaign** (Campaigns tab): "accounting firms in Texas and Florida" becomes a campaign with real places and business-type words from your leads; you see the live match count before saving.
 - **Write the emails with Gemini** (Emails tab, or **Write with AI** on a campaign): a 4-email sequence from a short brief and a tone. Every email is checked: no links, only the
   allowed placeholders, sensible length, greeting and sign-off enforced, copy score shown. Nothing is saved until you press **Save these emails** (for that campaign, or for everyone).
 - **Improve with AI** (Emails editor): shorter, friendlier, more direct, or less spammy; **Undo** brings the old text back.
@@ -30,7 +30,7 @@ address and a real **unsubscribe here** link next to "reply unsubscribe". The de
 shows each email with its timing ("Email 2 · 3 days later"), offers only the placeholders that make sense, and previews on desktop or phone width.
 
 ## Finding new leads (free)
-**Leads -> Find new leads.** Pick a business type (roofing contractor, dentist, restaurant … or type your own when Gemini is connected) and a place
+**Leads -> Find new leads.** Pick a business type (accountant, restaurant, furniture store … or type your own when Gemini is connected) and a place
 (a city or county, for example Austin, TX), and how many businesses. It then:
 1. looks the place up on **OpenStreetMap** (Nominatim) and finds matching businesses (Overpass API), free and without a key;
 2. reads each business's **own public website** (the homepage and a few contact pages, `robots.txt` respected) for a contact email, including emails hidden
@@ -294,10 +294,10 @@ the dashboard shows where each mailbox's warm-up mail landed (inbox vs spam), wh
 
 ## Campaigns (by place and business type)
 **Campaigns** tab. A campaign is a group of leads defined by **countries, states, cities and business types** (leave a box empty
-for "any"), with its own **mailboxes**, **daily limit** and, optionally, its own **email copy**. Examples: "Texas roofers", "UK dentists", "Florida HVAC".
+for "any"), with its own **mailboxes**, **daily limit** and, optionally, its own **email copy**. Examples: "Texas retailers", "UK accountants", "Florida travel agencies".
 - **Where the data comes from:** your spreadsheet's `country`, `state` and `city` columns; state and city are also read from a US street address
   ("12 Main St, Dallas, TX 75201"). "Texas", "texas" and "TX" are treated as the same. Business types match as words inside the lead's category,
-  niche, store name or website, so "roof" catches "Roofing contractor". The page suggests the most common values in your leads; click one to add it.
+  niche, store name or website, so "account" catches "Accounting firm". The page suggests the most common values in your leads; click one to add it.
 - **Which campaign a lead joins:** the first campaign in your list (top to bottom) that fits it. Leads still waiting are re-sorted every time you save, so
   editing a campaign takes effect at once; leads already in a sequence keep theirs. A live count under each campaign shows how many leads match and how many
   another campaign above already claims.
@@ -306,7 +306,7 @@ for "any"), with its own **mailboxes**, **daily limit** and, optionally, its own
   and counts across runs; the mailboxes' own limits and warm-up still apply. Follow-ups always come from the mailbox that sent the first email.
 - **Ready-made campaign emails:** `outreach/templates/campaign-starters/website-offer/email1.txt` is a first email for a "Website offer" campaign (category "Website offer" in the lead file). Create the campaign, open Emails -> "Emails for" that campaign, paste the file into Email 1 and save; emails 2-4 keep using your defaults.
 - **New Year offer:** Campaigns -> **Create the New Year campaign** adds a finished campaign (four emails, sent on days 0, 2, 4 and 7) at the top of the list. Its emails link to `/start?offer=new-year`, which
-  shows the offer and marks the request "New Year free offer". It stops by itself after its last day, and leads still waiting move to the next campaign that fits. Files: `outreach/templates/campaign-starters/new-year/`. `{industry_moment}` is an opening sentence chosen from the lead's business type (rules in `outreach/templates.js`), with a general one when the type is unknown.
+  shows the offer and marks the request "New Year free offer". It stops by itself after its last day, and leads still waiting move to the next campaign that fits. Files: `outreach/templates/campaign-starters/new-year/`. The wording fits any industry.
 - **Last day to send / days between follow-ups:** optional, per campaign. After the last day (calendar date in the sending time zone) the campaign sends nothing, follow-ups included. A campaign with a last day only takes leads that are still waiting.
 - **Own emails:** Emails tab -> "Emails for" -> pick the campaign, edit and save. Anything you don't change there uses your default emails. "Reset to default" removes the campaign's edit.
 - **Dashboard:** a Campaigns table (waiting, in sequence, sent today, replies, positives, bounces, days to finish) and **Worth your attention**, which spells out problems

@@ -133,11 +133,15 @@ test("New Year emails pass the copy check", () => {
   }
 });
 
-test("the opening line fits the lead's industry, with a safe general one", () => {
-  const m = (o) => tpl.fieldsFor({ email: "a@b.com", ...o }, base()).industry_moment;
-  assert.match(m({ category: "Roofing contractor" }), /roof starts leaking/);
-  assert.match(m({ category: "Dentist" }), /tooth/);
-  assert.match(m({ category: "General contractor" }), /planning work/);
-  assert.match(m({ store: "Smith Plumbing" }), /pipe/);
-  assert.match(m({ category: "Accountant", store: "Lawson & Co" }), /two or three companies/);
+test("no email that ships with the app is written for one industry", () => {
+  const root = path.join(__dirname, "../outreach/templates"), files = fs.readdirSync(root, { recursive: true }).filter((f) => f.endsWith(".txt"));
+  assert.ok(files.length >= 10);
+  for (const f of files) assert.doesNotMatch(fs.readFileSync(path.join(root, f), "utf8"), /roof|plumb|hvac|contractor|dent(al|ist)|clinic|medical|handym|homeowner|trade/i, f);
+  assert.doesNotMatch(JSON.stringify(eng.DEFAULT_CONFIG.ai), /roof|plumb|hvac|missed calls/i);
+});
+
+test("a saved copy of the old single-trade AI settings is replaced; the owner's own words are kept", () => {
+  reset(); store.writeJson("config.json", { ai: { icp: "Small local service businesses (roofing, plumbing, HVAC, electrical) that miss calls while the team is out on jobs", offer: "my own offer" } });
+  const a = eng.loadConfig().ai;
+  assert.strictEqual(a.icp, eng.DEFAULT_CONFIG.ai.icp); assert.strictEqual(a.offer, "my own offer");
 });

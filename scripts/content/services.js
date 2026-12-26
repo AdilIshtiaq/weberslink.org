@@ -219,7 +219,7 @@ module.exports = [
 <p>We build editable blocks with the design locked in, so anyone on your team can change text, photos, prices and blog posts in a few minutes without a developer. Choose WordPress for flexibility and plugins (see our <a href="/plugins/">free WordPress plugins</a>), or a headless CMS such as Sanity or Strapi for speed and custom apps. Roles and approvals let writers draft and managers publish, and we train your team and give you a short video guide.</p>
 
 <h2>Who we build for</h2>
-<p>We've built sites for <a href="/industries/contractors">contractors and home builders</a>, <a href="/industries/manufacturers">manufacturers and B2B suppliers</a> and <a href="/services/ecommerce">online stores</a>. See the sites on our <a href="/work/">work page</a>.</p>
+<p>Any business that needs its website to bring in work, whatever the industry: companies that sell a service, companies that sell to other businesses, and <a href="/services/ecommerce">online stores</a>. See the sites on our <a href="/work/">work page</a>.</p>
 
 <h2>How a website project works</h2>
 <ol>
@@ -255,7 +255,7 @@ module.exports = [
     lead: "A custom AI assistant trained on your business — it answers questions instantly, qualifies every lead and books calls into your calendar while you work.",
     card: { title: "AI Chatbots for Small Business", blurb: "AI assistants for your website and WhatsApp that answer, qualify and book leads 24/7." },
     crumbs: [["Services", "/services/"]],
-    related: ["/services/automation", "/blog/ai-chatbot-cost", "/blog/speed-to-lead", "/industries/contractors"],
+    related: ["/services/automation", "/blog/ai-chatbot-cost", "/blog/speed-to-lead", "/blog/small-business-website-checklist"],
     body: `
 <h2>Why small businesses are adding AI chatbots</h2>
 <p>Enquiries don't arrive between 9 and 5. They arrive at 10pm, on Sundays and while you're on a job. Research on lead response time consistently shows that the first business to reply wins most of the work — and that replying within minutes, not hours, multiplies your chances of reaching the lead (see our <a href="/blog/speed-to-lead">speed-to-lead guide</a>).</p>
@@ -277,7 +277,7 @@ module.exports = [
 <div class="callout"><i>🔒</i><div><strong>Privacy first.</strong> For EU and UK businesses we configure consent, data retention and a clear privacy notice, and choose AI providers that offer appropriate data-processing terms.</div></div>
 
 <h2>Who it's for</h2>
-<p>AI assistants work best for businesses that get repeat questions and book appointments: contractors and home services, clinics, consultants, agencies, real estate, and e-commerce stores answering product and delivery questions.</p>
+<p>AI assistants work best for businesses that get repeat questions and book appointments, or take orders. The industry matters less than the pattern: if customers keep asking the same things, an assistant can answer them.</p>
 
 <h2>Pricing</h2>
 <p>An AI assistant is included in our <strong>Lead System</strong> ($490/month + $1,490 setup), together with your website, booking and follow-up — and we tune it every month. If you already have a website, we can add an assistant on its own — book a call for a fixed quote. Ongoing AI usage costs are usually modest for small businesses; we explain them up front. Read <a href="/blog/ai-chatbot-cost">how much an AI chatbot costs</a> for typical ranges.</p>
@@ -340,23 +340,23 @@ module.exports = [
     ],
   },
 
-  // Primary: "SEO for service businesses" · Secondary: "local SEO for contractors", "small business SEO services"
+  // Primary: "small business SEO services" · Secondary: "SEO for small businesses", "local SEO services"
   {
     path: "/services/seo",
     type: "service",
-    serviceName: "SEO for service businesses",
+    serviceName: "SEO for small businesses",
     offerFrom: "990",
-    title: "SEO for Service Businesses & Contractors | WebersLink",
-    description: "SEO for service businesses and contractors in the US and Europe: technical SEO, local SEO, Google Business Profile, content and links that bring in enquiries.",
+    title: "SEO Services for Small Businesses | WebersLink",
+    description: "SEO for small and growing businesses in the US, UK and Europe: technical SEO, local SEO, Google Business Profile, content and links that bring in enquiries.",
     kicker: "SEO & marketing",
-    h1: "SEO for service businesses that want <em>calls, not just clicks.</em>",
+    h1: "SEO for businesses that want <em>calls, not just clicks.</em>",
     lead: "Technical SEO, local SEO and helpful content that put you in front of people already searching for what you do — and a website that turns them into enquiries.",
-    card: { title: "SEO for Service Businesses", blurb: "Technical, local and content SEO focused on enquiries — not vanity traffic." },
+    card: { title: "SEO for Small Businesses", blurb: "Technical, local and content SEO focused on enquiries — not vanity traffic." },
     crumbs: [["Services", "/services/"]],
-    related: ["/services/web-design", "/industries/contractors", "/blog/website-not-generating-leads", "/blog/contractor-website-checklist"],
+    related: ["/services/web-design", "/blog/small-business-website-checklist", "/blog/website-not-generating-leads"],
     body: `
 <h2>Ranking only matters if it brings enquiries</h2>
-<p>We don't chase traffic for its own sake. Our <strong>SEO for service businesses</strong> targets the searches your customers make when they're ready to hire — "kitchen remodeler near me", "emergency plumber [city]", "accounting firm for small business" — and makes sure the page they land on converts.</p>
+<p>We don't chase traffic for its own sake. Our <strong>SEO for small businesses</strong> targets the searches your customers make when they're ready to buy — "[your service] near me", "[your product] price", "best [your service] in [city]" — and makes sure the page they land on converts.</p>
 
 <h2>What our SEO covers</h2>
 <ul>
@@ -442,10 +442,10 @@ module.exports = [
     related: ["/services/ai-chatbots", "/services/automation", "/blog/speed-to-lead", "/blog/ai-chatbot-cost"],
     body: `
 <h2>Every missed call is a customer calling someone else</h2>
-<p>Calls come in while you're with a customer, on a job, or asleep. Most callers won't leave a voicemail. They simply ring the next business on Google. An <strong>AI voice agent</strong> answers every call within a ring or two, in a calm, natural voice, and does what a good receptionist does: answers the question, takes the details and books the appointment.</p>
+<p>Calls come in while you're with a customer, in a meeting, or asleep. Most callers won't leave a voicemail. They simply ring the next business on Google. An <strong>AI voice agent</strong> answers every call within a ring or two, in a calm, natural voice, and does what a good receptionist does: answers the question, takes the details and books the appointment.</p>
 
 <figure class="svc-fig svc-fig-split">
-  <img src="/images/ai-assistant-chat.webp" alt="The WebersLink AI assistant chat window answering a question about a roof leak and offering two appointment times" width="760" height="1200" loading="lazy">
+  <img src="/images/ai-assistant-chat.webp" alt="The WebersLink AI assistant chat window answering a question and offering two appointment times" width="760" height="1200" loading="lazy">
   <figcaption><strong>The real WebersLink AI assistant</strong>, the same technology we build for clients, shown with an example conversation. The voice agent works the same way on the phone.</figcaption>
 </figure>
 
@@ -475,7 +475,7 @@ module.exports = [
 <div class="callout"><i>🔒</i><div><strong>Safe by design.</strong> The agent only uses information you approve and says "let me get someone for you" rather than guessing. Callers are told they're speaking to an AI assistant. For EU and UK businesses we set up consent, data retention and a clear privacy notice.</div></div>
 
 <h2>Who it's for</h2>
-<p>Any business where the phone matters: clinics and dentists, home services and contractors, salons, law and accounting firms, property managers, agencies and e-commerce support teams. If you miss calls after hours, at lunch or when it's busy, an AI agent pays for itself quickly.</p>
+<p>Any business where the phone matters, in any industry. If you miss calls after hours, at lunch or when it's busy, an AI agent pays for itself quickly.</p>
 
 <h2>Pricing</h2>
 <p>An AI chat agent for your website and WhatsApp is included in our <strong>Lead System</strong> ($490/month + $1,490 setup). AI voice agents for phone calls are quoted after a free call, with one fixed price, because call volume and integrations differ from business to business.</p>
@@ -507,9 +507,8 @@ module.exports = [
 <p>The role comes from enterprise software. Instead of handing over a product and leaving, an engineer works embedded with the customer, learns the real workflow and builds around it. It has become one of the <a href="https://fortune.com/2026/09/03/forward-deployed-engineers-fast-growing-six-figure-silicon-valley-job-integrate-ai-with-customers-tech-careers-palantir/" target="_blank" rel="noopener">fastest-growing roles in AI hiring</a>, because companies want AI and software to work inside their real processes, not just in a demo.</p>
 <p>Most small and growing businesses can't hire one: recruiting takes months and a salary starts before anything ships. <strong>WebersLink provides the same model as a service</strong>: a dedicated team that works inside your business like employees would, without the recruiting, payroll or management.</p>
 
-<figure class="svc-fig svc-fig-grid">
+<figure class="svc-fig svc-fig-grid svc-fig-grid-3">
   <img src="/images/project-outreach-dashboard.webp" alt="Outreach Engine dashboard with leads, replies and mailbox warm-up" width="1200" height="592" loading="lazy">
-  <img src="/images/project-booking-dashboard.webp" alt="Booking platform staff dashboard showing a clinic's day" width="1200" height="620" loading="lazy">
   <img src="/images/project-outreach-leads.webp" alt="Outreach Engine leads table with status, next step and mailbox" width="1200" height="750" loading="lazy">
   <img src="/images/project-booking-customer.webp" alt="Booking platform customer flow: choose a person or anyone available" width="1200" height="503" loading="lazy">
   <figcaption><strong>Built and run by our team.</strong> Our Outreach Engine and Online Booking Platform: real products we designed, built and keep improving. <a href="/work/">See our work</a>.</figcaption>
@@ -518,7 +517,7 @@ module.exports = [
 <h2>What you get</h2>
 <ul>
   <li><strong>A dedicated engineer</strong> who learns your services, customers and tools, and stays on your account.</li>
-  <li><strong>The whole skill set under one roof</strong>: <a href="/services/software-development">software</a>, <a href="/services/web-design">web</a>, <a href="/services/app-development">apps</a>, <a href="/services/ai-automation">AI automation</a> and <a href="/services/automation">automation</a>.</li>
+  <li><strong>The whole skill set in one team</strong>: <a href="/services/software-development">software</a>, <a href="/services/web-design">web</a>, <a href="/services/app-development">apps</a>, <a href="/services/ai-automation">AI automation</a> and <a href="/services/automation">automation</a>.</li>
   <li><strong>A shared progress board</strong> where you add requests and watch them move from "next" to "done".</li>
   <li><strong>Weekly updates</strong> in plain English: what shipped, what's next, and anything we need from you.</li>
   <li><strong>Monitoring and fixes</strong>. We look after what we build, so problems are caught before customers notice.</li>

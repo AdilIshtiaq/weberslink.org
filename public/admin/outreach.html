@@ -311,13 +311,13 @@ iframe.preview{width:100%;height:340px;border:1px solid var(--line);border-radiu
         <p class="hint">Four ready-made emails offering every service free until 5 January, with a link to the project form. It goes to every waiting lead, and stops by itself after 5 January.</p>
       </div>
       <div class="panel" id="aiCampBox"><h3>✨ Describe a campaign <span class="chip" id="aiCampChip"></span></h3>
-        <div class="toolbar" style="margin-bottom:6px"><input type="text" id="aiCampText" placeholder="e.g. roofing companies in Texas and Florida" style="flex:1;min-width:240px" maxlength="400"><button class="btn primary sm" id="aiCampBtn" type="button">Build with AI</button></div>
+        <div class="toolbar" style="margin-bottom:6px"><input type="text" id="aiCampText" placeholder="e.g. accounting firms in Texas and Florida" style="flex:1;min-width:240px" maxlength="400"><button class="btn primary sm" id="aiCampBtn" type="button">Build with AI</button></div>
         <p class="hint" id="aiCampNote">Gemini sets the places and business types from your leads. You check the live count, then save.</p>
       </div>
       <p class="hint" id="campIntro" style="margin:0 0 14px"></p>
       <div id="campList"></div>
       <div class="toolbar" style="margin:12px 0 0"><button class="btn sm" id="addCamp" type="button">Add campaign</button><button class="btn primary sm" id="saveCamps" type="button">Save campaigns</button><span class="hint" id="campMsg"></span></div>
-      <p class="hint" style="margin-top:14px">A lead goes to the first campaign (top to bottom) that fits it. Leave a box empty to mean "any". Places come from your spreadsheet's <b>country</b>, <b>state</b> and <b>city</b> columns (state and city are also read from a US street address). Business types match as words inside the lead's category, niche, store name or website, so "roof" catches "Roofing contractor". Until you create a campaign every lead is emailed; after that, only leads in a campaign that is switched on.</p>
+      <p class="hint" style="margin-top:14px">A lead goes to the first campaign (top to bottom) that fits it. Leave a box empty to mean "any". Places come from your spreadsheet's <b>country</b>, <b>state</b> and <b>city</b> columns (state and city are also read from a US street address). Business types match as words inside the lead's category, niche, store name or website, so "account" catches "Accounting firm". Until you create a campaign every lead is emailed; after that, only leads in a campaign that is switched on.</p>
     </section>
 
     <section id="v-replies" hidden>
@@ -427,7 +427,7 @@ iframe.preview{width:100%;height:340px;border:1px solid var(--line);border-radiu
       </div>
       <div class="panel" id="finderBox" hidden><h3>Find new leads <small>free: OpenStreetMap plus each business's own public website</small></h3>
         <div class="row">
-          <div class="field"><label>Business type</label><input type="text" id="fType" list="fTypes" placeholder="e.g. roofing contractor" maxlength="80"><datalist id="fTypes"></datalist></div>
+          <div class="field"><label>Business type</label><input type="text" id="fType" list="fTypes" placeholder="e.g. furniture store" maxlength="80"><datalist id="fTypes"></datalist></div>
           <div class="field"><label>Where</label><input type="text" id="fPlace" placeholder="e.g. Austin, TX" maxlength="80"></div>
           <div class="field"><label>How many businesses</label><select id="fLimit"><option value="25">25</option><option value="50" selected>50</option><option value="100">100</option></select></div>
         </div>
@@ -446,7 +446,7 @@ iframe.preview{width:100%;height:340px;border:1px solid var(--line);border-radiu
       <div class="tabs"><button data-goview="campaigns">Campaigns</button><button class="on" data-goview="templates">Emails</button></div>
       <div class="toolbar" id="tplCampBar"><label class="hint" for="tplCampaign">Emails for</label><select id="tplCampaign"><option value="">Everyone (default)</option></select><span class="hint">A campaign can have its own wording; anything you don't change there uses the default emails.</span></div>
       <details class="fold" id="writerBox"><summary>✨ Write the emails with Gemini</summary><div class="in">
-        <div class="field"><label>Who are you writing to, and what do you offer?</label><textarea id="wBrief" rows="3" maxlength="600" placeholder="e.g. Roofing companies in Texas. We build AI call answering that picks up every call and books the estimate."></textarea></div>
+        <div class="field"><label>Who are you writing to, and what do you offer?</label><textarea id="wBrief" rows="3" maxlength="600" placeholder="e.g. Growing businesses in Texas. We build the software and websites they need and look after them."></textarea></div>
         <div class="row"><div class="field"><label>Tone</label><select id="wTone"><option value="friendly">Friendly</option><option value="direct">Direct</option><option value="professional">Professional</option></select></div></div>
         <div class="toolbar"><button class="btn primary sm" id="wGo" type="button">Write 4 emails</button><span class="hint" id="wMsg"></span></div>
         <div id="wOut"></div>

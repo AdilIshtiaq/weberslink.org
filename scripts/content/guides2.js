@@ -17,10 +17,10 @@ module.exports = [
     lead: "AI voice agents can answer your phone 24/7, answer questions and book appointments. Here is what goes into the price, the typical ranges you'll see, and a simple way to check whether one pays for itself.",
     card: { title: "How Much Does an AI Voice Agent Cost?", blurb: "Usage, setup and running costs of an AI receptionist, and how to tell if it pays off." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/ai-voice-agents", "/blog/ai-receptionist-vs-answering-service", "/blog/speed-to-lead", "/blog/ai-chatbot-cost", "/blog/contractor-website-checklist"],
+    related: ["/services/ai-voice-agents", "/blog/ai-receptionist-vs-answering-service", "/blog/speed-to-lead", "/blog/ai-chatbot-cost", "/blog/small-business-website-checklist"],
     body: `
 <h2>The short answer</h2>
-<p>An AI voice agent has two kinds of cost: a <strong>one-time setup</strong> to design, train and connect it, and a <strong>running cost</strong> that mostly depends on how many minutes it spends on the phone. For a small business, setup usually ranges from a few hundred dollars for a simple do-it-yourself agent to several thousand for a custom agent connected to your calendar, CRM and phone system. Running costs are often billed per minute of conversation, so a business that takes a few hundred short calls a month pays far less than a busy clinic or contact centre.</p>
+<p>An AI voice agent has two kinds of cost: a <strong>one-time setup</strong> to design, train and connect it, and a <strong>running cost</strong> that mostly depends on how many minutes it spends on the phone. For a small business, setup usually ranges from a few hundred dollars for a simple do-it-yourself agent to several thousand for a custom agent connected to your calendar, CRM and phone system. Running costs are often billed per minute of conversation, so a business that takes a few hundred short calls a month pays far less than a busy contact centre.</p>
 <p>The rest of this guide breaks those numbers down so you can estimate your own cost before you speak to anyone.</p>
 
 <h2>What you are paying for</h2>
@@ -48,7 +48,7 @@ module.exports = [
 <h2>Setup costs: what changes the price</h2>
 <p>Setup is where quotes differ most. These are the things that move the price up or down:</p>
 <ul>
-  <li><strong>How much the agent needs to know.</strong> A single-service business with ten FAQs is quick to train. A clinic with dozens of treatments, practitioners and rules takes longer.</li>
+  <li><strong>How much the agent needs to know.</strong> A single-service business with ten FAQs is quick to train. A business with dozens of services, several staff and many rules takes longer.</li>
   <li><strong>What it needs to do.</strong> Answering questions is simpler than checking real availability, booking, rescheduling and taking deposits.</li>
   <li><strong>Integrations.</strong> Connecting to Google Calendar or Outlook is routine. A custom practice-management system or an older phone system takes more work.</li>
   <li><strong>Call routing.</strong> Transferring urgent calls to a mobile number, sending texts and logging every call to your CRM all add value and setup time.</li>
@@ -118,7 +118,7 @@ module.exports = [
     lead: "Both answer the calls you can't. One is software, one is people. Here is how they compare on cost, quality and what they can actually do, so you can pick the right one for your business.",
     card: { title: "AI Receptionist vs Answering Service", blurb: "Cost, quality and capabilities compared, and when to use both." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/ai-voice-agents", "/blog/ai-voice-agent-cost", "/blog/speed-to-lead", "/blog/contractor-website-checklist", "/services/ai-chatbots"],
+    related: ["/services/ai-voice-agents", "/blog/ai-voice-agent-cost", "/blog/speed-to-lead", "/blog/small-business-website-checklist", "/services/ai-chatbots"],
     body: `
 <h2>Why this decision matters</h2>
 <p>Most callers who reach voicemail don't leave a message. They try the next business. Whether you choose a human answering service or an AI receptionist, the goal is the same: make sure every caller reaches someone who can help, at any hour. The right choice depends on the kind of calls you get.</p>
@@ -147,7 +147,7 @@ module.exports = [
 
 <h2>When an answering service is the better choice</h2>
 <ul>
-  <li>Most of your calls are sensitive, such as legal, medical emergencies or complaints.</li>
+  <li>Most of your calls are sensitive, such as emergencies, legal matters or complaints.</li>
   <li>Callers often need judgement that's hard to write down as rules.</li>
   <li>Your call volume is low and steady, so per-call costs stay small.</li>
 </ul>

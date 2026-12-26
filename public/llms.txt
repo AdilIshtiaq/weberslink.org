@@ -9,22 +9,18 @@
 - [Web Development](https://weberslink.org/services/web-design): Web development for small and service businesses in the US and Europe: fast, mobile-first websites, online stores and web apps built to turn visitors into booked calls. From $1,490.
 - [AI Chatbots for Small Business](https://weberslink.org/services/ai-chatbots): Custom AI chatbots for small business websites and WhatsApp. Answers questions 24/7, qualifies leads and books appointments into your calendar. US & EU businesses.
 - [Automation](https://weberslink.org/services/automation): Business and workflow automation: connect your website, email, CRM, calendar and spreadsheets so follow-ups, data entry and reports happen on their own. Built and looked after by one in-house team.
-- [SEO for Service Businesses](https://weberslink.org/services/seo): SEO for service businesses and contractors in the US and Europe: technical SEO, local SEO, Google Business Profile, content and links that bring in enquiries.
+- [SEO for Small Businesses](https://weberslink.org/services/seo): SEO for small and growing businesses in the US, UK and Europe: technical SEO, local SEO, Google Business Profile, content and links that bring in enquiries.
 - [WooCommerce & E-commerce](https://weberslink.org/services/ecommerce): WooCommerce store design and development for small brands: product variations, payments, WhatsApp ordering, fast checkout and SEO. See our live store work.
 - [AI Voice & Chat Agents](https://weberslink.org/services/ai-voice-agents): An AI receptionist that answers your phone calls, website chat and WhatsApp 24/7, answers questions about your services and books appointments into your calendar. For businesses in the US, UK and Europe.
 - [Forward Deployed Engineers](https://weberslink.org/services/forward-deployed-engineers): Forward deployed engineers (FDE) from WebersLink work inside your business to build and run software, web, apps, AI and automation. One dedicated team, month-to-month, for businesses in the US, UK and Europe.
 - [WooCommerce Sales Recovery Pilot](https://weberslink.org/woocommerce): Free 14-day pilot for WooCommerce stores: an AI shopping assistant that answers shoppers 24/7, automatic abandoned-cart follow-up, and mobile speed fixes. Set up in 48 hours.
-
-## Industries
-- [Contractors & Home Builders](https://weberslink.org/industries/contractors): Website design for contractors, home service companies and home builders: roofers, remodelers, plumbers, HVAC, handyman and design-build firms. Quote forms, service-area pages, project galleries, reviews and AI that books jobs 24/7.
-- [Manufacturers & B2B Suppliers](https://weberslink.org/industries/manufacturers): Website design for manufacturers and B2B suppliers: product catalogues, certifications, spec sheets and inquiry flows that generate qualified RFQs from buyers.
 
 ## Guides
 - [How Much Does a Small Business Website Cost in 2026?](https://weberslink.org/blog/small-business-website-cost): Small business website costs in 2026: DIY builders vs freelancers vs agencies, what drives the price, ongoing costs and how to budget for a site that brings in clients.
 - [How Much Does an AI Chatbot Cost?](https://weberslink.org/blog/ai-chatbot-cost): AI chatbot costs for small businesses in 2026: subscription tools vs custom builds, usage fees, setup costs and how to calculate whether a chatbot pays for itself.
 - [Speed to Lead: Why 5 Minutes Matters](https://weberslink.org/blog/speed-to-lead): What speed to lead is, why the first business to respond usually wins the job, and 6 practical ways small businesses can reply to every lead within minutes.
 - [WordPress vs Custom Website](https://weberslink.org/blog/wordpress-vs-custom-website): WordPress vs a custom-coded website for small businesses: cost, speed, security, SEO, editing and maintenance compared — plus which to choose for your situation.
-- [Contractor Website Checklist: 15 Must-Haves](https://weberslink.org/blog/contractor-website-checklist): A practical contractor website checklist: 15 things every roofing, remodeling, plumbing and HVAC website needs to rank locally and turn visitors into booked estimates.
+- [Small Business Website Checklist: 15 Must-Haves](https://weberslink.org/blog/small-business-website-checklist): A practical website checklist for any business: 15 things your site needs to be found, earn trust and turn visitors into enquiries, plus quick wins for this week.
 - [Why Is My Website Not Getting Leads?](https://weberslink.org/blog/website-not-generating-leads): Website getting visitors but no enquiries? 9 common reasons small business websites don't generate leads — and practical fixes you can make this week.
 - [How Much Does an AI Voice Agent Cost?](https://weberslink.org/blog/ai-voice-agent-cost): What an AI voice agent or AI receptionist really costs: per-minute usage, setup, phone numbers, integrations and ongoing tuning, plus how to work out if it pays for itself.
 - [AI Receptionist vs Answering Service](https://weberslink.org/blog/ai-receptionist-vs-answering-service): An honest comparison of AI receptionists and human answering services: cost, availability, call quality, bookings, and when a mix of both works best.
@@ -34,19 +30,19 @@
 - [How to Choose a CMS](https://weberslink.org/blog/how-to-choose-a-cms): A step-by-step checklist for choosing the right content management system: who edits, what you publish, features, SEO, security, cost and how to avoid getting locked in.
 - [Developer vs Agency vs Dedicated Team](https://weberslink.org/blog/developer-vs-agency-vs-dedicated-team): Compare hiring an in-house developer, using freelancers, working with an agency and using a dedicated tech team: cost, speed, skills, risk and which fits your business.
 - [Cold Email Deliverability](https://weberslink.org/blog/cold-email-deliverability): A practical guide to cold email deliverability: domain setup (SPF, DKIM, DMARC), warm-up, sending limits, list cleaning, bounces, replies and writing emails that reach the inbox.
-- [Choosing an Online Booking System](https://weberslink.org/blog/online-booking-system-guide): What to look for in online booking software for salons, clinics and service businesses: availability rules, staff, reminders, deposits, no-shows, integrations and pricing.
+- [Choosing an Online Booking System](https://weberslink.org/blog/online-booking-system-guide): What to look for in online booking software for any business that takes appointments: availability rules, staff, reminders, deposits, no-shows, integrations and pricing.
 
 ## About
 - [About WebersLink](https://weberslink.org/about): Who we are, where we work (United Kingdom, United States, Lahore Pakistan) and how we work.
 
 ## Our work
 - [All projects](https://weberslink.org/work/): Client websites and online stores, plus automation, AI agent and software projects by the WebersLink team.
-- [Senjoey Collective](https://weberslink.org/work/senjoey-collective): A website for a North Billerica, Massachusetts handyman company, built to turn visitors into quote requests: the services, a call-or-text number and a free-quote form are all on the first screen.
-- [Baladez Construction](https://weberslink.org/work/baladez-construction): A photo-led website for a boutique design-build firm in Fort Bend and Houston, Texas: custom homes and remodels, a project gallery, a 3D home tour and a Schedule Consultation button.
+- [Senjoey Collective](https://weberslink.org/work/senjoey-collective): A website for a Massachusetts company, built to turn visitors into quote requests: the services, a call-or-text number and a free-quote form are all on the first screen.
+- [Baladez Construction](https://weberslink.org/work/baladez-construction): A photo-led website for a Texas company: clear services, a project gallery, an embedded 3D tour and a Schedule Consultation button.
 - [Sharjah Optical](https://weberslink.org/work/sharjah-optical): A WooCommerce eyewear store with product variations and one-tap WhatsApp ordering, organised into eyeglasses, sunglasses, blue-light glasses, contact lenses and offers.
-- [Hurmat Industries](https://weberslink.org/work/hurmat-industries): A website for a Pakistani medical equipment manufacturer with a legacy since 1935: services, certifications, a product catalogue and inquiry calls to action built to read as credible to hospital buyers.
+- [Hurmat Industries](https://weberslink.org/work/hurmat-industries): A catalogue-led website for a company with a legacy since 1935: services, certifications, a product catalogue and inquiry calls to action built to earn a buyer's trust.
 - [Outreach Engine](https://weberslink.org/work/outreach-engine): A cold-email platform that runs itself: multi-mailbox sending with warm-up, reply and bounce detection, link-click tracking, AI personalisation and a full dashboard.
-- [Online Booking Platform](https://weberslink.org/work/booking-platform): A booking system for salons, clinics and trades: customer booking pages, a staff dashboard, reminders, client records, reports, team logins and Stripe deposits.
+- [Online Booking Platform](https://weberslink.org/work/booking-platform): A booking system for any business that takes appointments: customer booking pages, a staff dashboard, reminders, client records, reports, team logins and Stripe deposits.
 - [WebersLink AI Assistant](https://weberslink.org/work/ai-assistant): A streaming AI chat agent trained on our services and prices. It answers questions, qualifies visitors and saves leads straight to our inbox, with guardrails and daily limits.
 
 ## Free resources

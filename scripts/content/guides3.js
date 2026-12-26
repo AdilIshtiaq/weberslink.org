@@ -284,7 +284,7 @@ module.exports = [
     updated: "2026-12-21",
     readMins: 8,
     title: "How to Choose an Online Booking System for Your Business | WebersLink",
-    description: "What to look for in online booking software for salons, clinics and service businesses: availability rules, staff, reminders, deposits, no-shows, integrations and pricing.",
+    description: "What to look for in online booking software for any business that takes appointments: availability rules, staff, reminders, deposits, no-shows, integrations and pricing.",
     kicker: "Guide · Software",
     h1: "How to choose an online booking system for your business",
     lead: "Online booking can end phone tag, fill gaps in your diary and cut no-shows. But booking tools vary a lot. Here are the features that matter, the questions to ask, and the mistakes to avoid.",

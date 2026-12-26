@@ -2,12 +2,10 @@ Subject: one fix for {store}
 
 {greeting}
 
-{custom_line_para}{industry_moment}
+{custom_line_para}If you could fix one thing at {store} this January, what would it be?
 
-Where does {store} lose people like that today?
+Tell us, and we will build the fix for free. It can be anything on the digital side, from how customers find you to the work your team still does by hand.
 
-Name the one thing you would fix, and we will build the fix for free. That is how we are opening the year at {company}, and it is open until 5 January.
-
-It takes about a minute to tell us: {form_link}&offer=new-year
+That is how we are opening the year at {company}, and it is open until 5 January. It takes about a minute: {form_link}&offer=new-year
 
 {sender_first_name}

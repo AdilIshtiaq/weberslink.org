@@ -16,7 +16,6 @@ const TODAY = new Date().toISOString().slice(0, 10);
 
 const pages = [
   ...require("./content/services"),
-  ...require("./content/industries"),
   ...require("./content/guides"),
   ...require("./content/guides2"),
   ...require("./content/guides3"),
@@ -62,7 +61,6 @@ const SKIP = '<a class="skip" href="#main">Skip to content</a>';
 
 // ---------- Shared navigation ----------
 const SERVICES = pages.filter((p) => p.type === "service");
-const INDUSTRIES = pages.filter((p) => p.type === "industry");
 const GUIDES = pages.filter((p) => p.type === "guide");
 
 // The six core services, shown in the header menu (each links to its own page) and on the homepage.
@@ -177,7 +175,7 @@ function schema(p) {
     },
   ];
   const org = { "@type": "Organization", name: "WebersLink", url: SITE + "/", logo: SITE + "/apple-touch-icon.png", sameAs: SAME_AS };
-  if (p.type === "service" || p.type === "industry") {
+  if (p.type === "service") {
     graph.push({
       "@type": "Service",
       name: p.serviceName || strip(p.card.title),
@@ -352,7 +350,7 @@ ${
     <div class="kicker">Keep reading</div>
     <h2 class="h2" style="margin-bottom:32px">Related <em>${p.type === "guide" ? "guides & services" : "services & guides"}.</em></h2>
     <div class="rel-grid">
-${related.map((r) => `      <a class="rel" href="${r.path}"><span class="rel-k">${r.type === "guide" ? "Guide" : r.type === "industry" ? "Industry" : "Service"}</span><h3>${esc(r.card.title)}</h3><p>${esc(r.card.blurb)}</p><span class="rel-go">Read more →</span></a>`).join("\n")}
+${related.map((r) => `      <a class="rel" href="${r.path}"><span class="rel-k">${r.type === "guide" ? "Guide" : "Service"}</span><h3>${esc(r.card.title)}</h3><p>${esc(r.card.blurb)}</p><span class="rel-go">Read more →</span></a>`).join("\n")}
     </div>
   </div>
 </section>`
@@ -443,7 +441,7 @@ const CONTACT_FAQS = [
   ["What happens on the free 20-minute call?", "We ask how your leads, bookings or operations are handled today, look at where time or enquiries are being lost, and tell you honestly whether we can help. If we can, you leave with a clear plan and a fixed price for the first piece of work."],
   ["Is there any obligation or cost to talk?", "No. The call and the website audit are free. Projects get a fixed quote before anything starts, and monthly plans are month-to-month, so you can stop whenever you need to."],
   ["Where is the team based and which time zones do you cover?", "Our engineering team is in Lahore, Pakistan, and we work with clients in the United Kingdom, the United States and Europe. We schedule calls and handovers in your working hours."],
-  ["What kind of businesses do you work with?", "Growing small and mid-sized businesses, especially service businesses, contractors, clinics, shops and manufacturers that want a website, software, an AI receptionist or automation built and looked after by one in-house team."],
+  ["What kind of businesses do you work with?", "Growing small and mid-sized businesses, in any industry, that want a website, software, an app, AI or automation built and looked after by one in-house team."],
 ];
 function contactPage() {
   const main = `<section class="page-hero offer-hero">
@@ -484,7 +482,7 @@ ${CONTACT_FAQS.map(([q, a], i) => `      <details${i === 0 ? " open" : ""}><summ
 // ---------- Hub pages (/services/, /blog/) ----------
 function hub({ path: hp, title, description, h1, lead, kicker, items, intro = "", faqs }) {
   const body = `${intro}<div class="hub-grid">
-${items.map((r) => `<a class="rel" href="${r.path}"><span class="rel-k">${r.type === "guide" ? r.readMins + " min read" : r.type === "industry" ? "Industry" : "Service"}</span><h2>${esc(r.card.title)}</h2><p>${esc(r.card.blurb)}</p><span class="rel-go">${r.type === "guide" ? "Read guide" : "Learn more"} →</span></a>`).join("\n")}
+${items.map((r) => `<a class="rel" href="${r.path}"><span class="rel-k">${r.type === "guide" ? r.readMins + " min read" : "Service"}</span><h2>${esc(r.card.title)}</h2><p>${esc(r.card.blurb)}</p><span class="rel-go">${r.type === "guide" ? "Read guide" : "Learn more"} →</span></a>`).join("\n")}
 </div>`;
   return render({
     path: hp, type: "hub", title, description, h1, lead, kicker, faqs,
@@ -1143,7 +1141,7 @@ write("/about", render(require("./content/about")).replace('<div class="wrap pro
 write("/work/", render({
   path: "/work/", type: "hub", kicker: "Our work",
   title: "Our Work: Automation, AI Agents, Software, Websites & CMS | WebersLink",
-  description: "Real projects by the WebersLink team: websites and online stores for a handyman company, a custom home builder, an eyewear shop and a medical equipment manufacturer, plus our own outreach engine, booking platform and AI chat assistant.",
+  description: "Real projects by the WebersLink team: client websites and online stores, plus our own outreach engine, booking platform and AI chat assistant.",
   h1: "Real projects. <em>Live today.</em>",
   lead: "Websites and online stores we built for clients, and the software and AI agents we designed, built and run ourselves. Filter by service, then open a project for the full story.",
   card: { title: "Our work" },
@@ -1203,7 +1201,6 @@ else if (fs.existsSync(adsTxt)) fs.unlinkSync(adsTxt);
 const urls = [
   ["/", "1.0"], ["/contact", "0.6"], ["/services/", "0.9"], ["/blog/", "0.8"],
   ...SERVICES.map((p) => [p.path, "0.9"]),
-  ...INDUSTRIES.map((p) => [p.path, "0.8"]),
   ...GUIDES.map((p) => [p.path, "0.7"]),
   ["/about", "0.6"], ["/work/", "0.8"], ...PROJECTS.filter((pj) => pj.detail).map((pj) => [`/work/${pj.slug}`, "0.7"]),
   ["/plugins/", "0.7"], ["/plugins/weberslink-forms-pro", "0.7"], ["/plugins/weberslink-smtp", "0.7"], ["/plugins/weberslink-redirects", "0.7"], ["/plugins/weberslink-security", "0.7"], ["/plugins/weberslink-seo", "0.7"], ["/plugins/weberslink-cookies", "0.7"], ["/plugins/weberslink-images", "0.7"], ["/plugins/weberslink-popups", "0.7"],
@@ -1224,9 +1221,6 @@ fs.writeFileSync(path.join(PUBLIC, "llms.txt"), `# WebersLink
 
 ## Services
 ${SERVICES.map((p) => llmLink(p.path, p.card.title, p.description)).join("\n")}
-
-## Industries
-${INDUSTRIES.map((p) => llmLink(p.path, p.card.title, p.description)).join("\n")}
 
 ## Guides
 ${GUIDES.map((p) => llmLink(p.path, p.card.title, p.description)).join("\n")}

@@ -337,7 +337,7 @@ async function parseLeadFilter(query, facets = {}, stageNames = []) {
 
 // ---------------------------------------------------------------- business type -> map tags (lead finder)
 const MAPTYPE_SYSTEM = `You map a kind of local business to OpenStreetMap tags so it can be found on the map.
-Use ONLY these keys: craft, shop, amenity, office, healthcare, leisure, tourism. Values are lowercase OpenStreetMap values with underscores (for example craft=roofer, shop=bakery, amenity=dentist, office=lawyer). Give 1 to 4 tags, the most common first. If the business is not a local business that appears on a map, return an empty list.
+Use ONLY these keys: craft, shop, amenity, office, healthcare, leisure, tourism. Values are lowercase OpenStreetMap values with underscores (for example craft=carpenter, shop=bakery, amenity=dentist, office=lawyer). Give 1 to 4 tags, the most common first. If the business is not a local business that appears on a map, return an empty list.
 Return {"tags": [{"key": string, "value": string}]}.`;
 async function mapBusinessType(text) {
   const o = await callJson(`Business type: <data>${clean(text, 80)}</data>`, MAPTYPE_SYSTEM);

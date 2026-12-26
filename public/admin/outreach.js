@@ -629,7 +629,7 @@
     ["leadStage", "leadPlace", "leadType", "leadCampaign", "leadSort"].forEach(function (id) { $(id).value = ""; }); $("leadQ").value = ""; state.minScore = 0; state.leadPage = 0; loadLeads();
   });
   $("aiFilter").addEventListener("click", function () {
-    var qs = $("leadQ").value.trim(); if (!qs) return toast("Type who you want first, for example: roofers in Texas we haven't emailed", true);
+    var qs = $("leadQ").value.trim(); if (!qs) return toast("Type who you want first, for example: accountants in Texas we haven't emailed", true);
     var b = this; b.disabled = true; b.textContent = "Thinking…";
     api("POST", "/api/outreach/ai/filter", { query: qs }).then(function (r) {
       var f = r.filter;
@@ -1051,7 +1051,7 @@
   }
   $("fGo").addEventListener("click", function () {
     var type = $("fType").value.trim(), place = $("fPlace").value.trim();
-    if (!type || !place) return fail(new Error("Enter a business type and a place, for example roofing contractor in Austin, TX."));
+    if (!type || !place) return fail(new Error("Enter a business type and a place, for example restaurants in Austin, TX."));
     $("fBody").innerHTML = ""; $("fGo").disabled = true;
     api("POST", "/api/outreach/finder/search", { type: type, place: place, limit: Number($("fLimit").value) }).then(function () { pollFinder(); }).catch(function (e) { fail(e); $("fGo").disabled = false; });
   });
@@ -1117,7 +1117,7 @@
   }
   $("campBox").addEventListener("click", function (e) { var b = e.target.closest("[data-view-go]"); if (b) go(b.dataset.viewGo); });
   var campOpts = null, campMbs = [];
-  var FILTERS = [["countries", "Countries", "US, UK"], ["states", "States / regions", "TX, Florida"], ["cities", "Cities", "Austin, Dallas"], ["types", "Business types", "roofing, hvac, dentist"]];
+  var FILTERS = [["countries", "Countries", "US, UK"], ["states", "States / regions", "TX, Florida"], ["cities", "Cities", "Austin, Dallas"], ["types", "Business types", "retail, accounting, travel"]];
   function emailsRow(c) {
     var st = camps().filter(function (x) { return x.id === c.id; })[0], own = st && st.ownEmails;
     return '<div class="toolbar" style="margin:0"><span class="chip ' + (own ? "okc" : "warnc") + '">' + (own ? "Has its own emails" : "Sends the default emails") + '</span><button type="button" class="btn sm" data-emails="' + esc(c.id) + '">' + (own ? "Edit emails" : "Edit emails") + '</button><button type="button" class="btn sm" data-aiwrite="' + esc(c.id) + '">✨ Write with AI</button><button type="button" class="btn sm" data-viewleads="' + esc(c.id) + '">View its leads</button></div>';
@@ -1129,7 +1129,7 @@
       return '<div class="field"><label>' + k[1] + '</label><input type="text" data-f="' + k[0] + '" value="' + esc(Array.isArray(c[k[0]]) ? c[k[0]].join(", ") : c[k[0]] || "") + '" placeholder="' + k[2] + '"><div style="margin-top:6px;display:flex;gap:4px;flex-wrap:wrap">' + sug + "</div></div>";
     });
     var mbs = campMbs.map(function (m) { return '<label class="check" style="margin-right:14px"><input type="checkbox" data-mb="' + m.id + '"' + ((c.mailboxes || []).indexOf(m.id) >= 0 ? " checked" : "") + "> " + esc(m.email) + "</label>"; }).join("");
-    return '<div class="mb camp" data-id="' + esc(c.id || "") + '"><div class="mb-head"><input type="text" data-n="name" value="' + esc(c.name || "") + '" placeholder="Campaign name, e.g. Texas roofers" maxlength="60" style="max-width:340px;font-weight:600">' +
+    return '<div class="mb camp" data-id="' + esc(c.id || "") + '"><div class="mb-head"><input type="text" data-n="name" value="' + esc(c.name || "") + '" placeholder="Campaign name, e.g. Texas retailers" maxlength="60" style="max-width:340px;font-weight:600">' +
       '<span style="flex:1"></span><label class="check"><input type="checkbox" data-n="enabled"' + (c.enabled === false ? "" : " checked") + '> On</label>' +
       '<button type="button" class="btn sm" data-mv="-1" title="Earlier: fits leads first">↑</button><button type="button" class="btn sm" data-mv="1" title="Later">↓</button><button type="button" class="btn sm danger" data-rmc="1">Remove</button></div>' +
       '<div class="row">' + f.slice(0, 2).join("") + '</div><div class="row">' + f.slice(2).join("") + "</div>" +
@@ -1181,7 +1181,7 @@
   });
   function aiCampState() { var on = aiOn(); $("aiCampBtn").disabled = !on; $("aiCampChip").textContent = on ? "Gemini connected" : "Gemini not connected"; $("aiCampChip").className = "chip " + (on ? "okc" : "warnc"); }
   $("aiCampBtn").addEventListener("click", function () {
-    var text = $("aiCampText").value.trim(); if (text.length < 5) return fail(new Error("Describe who you want to email, for example: roofing companies in Texas."));
+    var text = $("aiCampText").value.trim(); if (text.length < 5) return fail(new Error("Describe who you want to email, for example: online stores in Texas."));
     var b = this; b.disabled = true; b.textContent = "Building…";
     api("POST", "/api/outreach/ai/campaign", { description: text }).then(function (r) {
       var list = collectCamps(); if (list.length >= 20) throw new Error("You already have 20 campaigns.");

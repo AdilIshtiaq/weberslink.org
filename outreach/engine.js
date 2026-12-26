@@ -50,6 +50,11 @@ const COUNTRY_ALIAS = { "UNITED STATES": "US", USA: "US", "UNITED KINGDOM": "UK"
 // Anything saved in the dashboard wins over these. Live sending stays OFF by default. The notification address is private,
 // so it is not written here: set OUTREACH_NOTIFY_EMAIL in Hostinger and it becomes the default (see loadConfig).
 const OLD_DEFAULT_OFFER = "a free 3-minute video audit of their store's website";
+// Earlier defaults aimed at one trade. A saved copy of them was never the owner's own choice, so it is replaced on load.
+const OLD_AI_DEFAULTS = {
+  icp: "Small local service businesses (roofing, plumbing, HVAC, electrical) that miss calls while the team is out on jobs",
+  offer: "an AI receptionist that answers their missed calls, books the estimate and texts them the details",
+};
 const DEFAULT_CONFIG = {
   signature: { name: "Hassan Ali", title: "Founder", company: "WebersLink", website: "weberslink.org",
     postal_address: "2315 Chestnut Street, Montgomery, Alabama 36107, United States", accent_color: "#ef1421", logo: true },
@@ -65,7 +70,7 @@ const DEFAULT_CONFIG = {
     { id: 3, email: "sienna_carter@weberslink.org", from_name: "Sienna Carter", enabled: true, smtp_host: "smtp.hostinger.com", smtp_port: 465, imap_host: "imap.hostinger.com", imap_port: 993 },
   ],
   // Gemini features (need GEMINI_OUTREACH_KEY on the server). They only ever make sending MORE careful; nothing is sent by the AI.
-  ai: { classify_replies: true, draft_replies: true, icp: "Small local service businesses (roofing, plumbing, HVAC, electrical) that miss calls while the team is out on jobs", min_score: 0, prioritise_by_score: true, booking_link: "", offer: "an AI receptionist that answers their missed calls, books the estimate and texts them the details", webhook_url: "" },
+  ai: { classify_replies: true, draft_replies: true, icp: "Small and mid-sized businesses in any industry that want a better website, better software or less manual work", min_score: 0, prioritise_by_score: true, booking_link: "", offer: "websites, software, apps and automation, built and looked after by one in-house team", webhook_url: "" },
   // Mailboxes warm each other up: a few short messages a day between your own inboxes, opened, rescued from spam and answered.
   warmup: { enabled: false, per_day: 4, reply_percent: 60 },
   // Campaigns: groups of leads by place and business type, each with its own mailboxes, daily cap and (optionally) email copy.
@@ -84,6 +89,7 @@ function loadConfig() {
     warmup: { ...DEFAULT_CONFIG.warmup, ...(saved.warmup || {}) },
     campaigns: Array.isArray(saved.campaigns) ? saved.campaigns : [],
   };
+  for (const k of Object.keys(OLD_AI_DEFAULTS)) if (cfg.ai[k] === OLD_AI_DEFAULTS[k]) cfg.ai[k] = DEFAULT_CONFIG.ai[k];
   if (!cfg.sending.notify_email) cfg.sending.notify_email = String(process.env.OUTREACH_NOTIFY_EMAIL || "").trim();
   return cfg;
 }
@@ -1255,7 +1261,7 @@ function insights(track, cfg, now, mailboxes) {
       if (!c.enabled && c.waiting) add("info", `Campaign "${c.name}" is paused with ${c.waiting} lead${c.waiting === 1 ? "" : "s"} waiting.`, "campaigns");
       const blockedCountries = c.countries.filter((x) => !cfg.sending.countries.map((y) => y.toUpperCase()).includes(String(x).toUpperCase()));
       if (c.enabled && blockedCountries.length) add("warn", `Campaign "${c.name}" targets ${blockedCountries.join(", ")}, which Settings does not allow, so those leads are skipped. Add the country under Settings, Sending, Customize the details.`, "settings:sending");
-      if (c.enabled && c.waiting && !c.ownEmails && c.types.length && !c.types.some((x) => /roof/i.test(x))) add("warn", `Campaign "${c.name}" would send your default emails, which are written for roofing companies. Give it its own emails (Gemini can draft them).`, "templates");
+      if (c.enabled && c.waiting && !c.ownEmails && c.types.length) add("info", `Campaign "${c.name}" sends your general emails. Emails written for that kind of business usually get more replies (Gemini can draft them).`, "templates");
       if (c.started >= 20 && c.bounceRate >= cfg.sending.bounce_pause_percent) add("bad", `Campaign "${c.name}" bounces ${c.bounceRate}%. Its list needs cleaning before you send more.`, "leads");
     }
     const ranked = camps.filter((c) => c.started >= 20).sort((a, b) => b.replyRate - a.replyRate);

@@ -2,10 +2,14 @@ Subject: {store} in January
 
 {greeting}
 
-People comparing handymen want three answers: what do you do, do you cover my town, and how do I get a price?
+If nothing comes to mind, one of these usually helps:
 
-For a handyman company near Boston, we put all three on the first screen of their site. It is live at senjoeycollectivellc.com, so you can judge the work yourself.
+- What do customers ask you again and again?
+- What does your team retype or chase every week?
+- What have you been putting off since last January?
 
-What do {store}'s customers need to know first? Tell us by 5 January and we will build it free: {form_link}&offer=new-year
+One honest answer is enough for us to start, and it is free until 5 January: {form_link}&offer=new-year
+
+You can judge our work first. Live client projects are at weberslink.org/work.
 
 {sender_first_name}

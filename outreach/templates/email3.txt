@@ -1,9 +1,9 @@
-Subject: {store} calls
+Subject: one question for {store}
 
 {greeting}
 
-One more quick thought. Would hearing how {store}'s phone line could sound with an AI receptionist be useful, or is the timing just off right now?
+You can judge us before you reply. Our live client projects are at weberslink.org/work, open for anyone to click through.
 
-Either answer is fine. A quick "not now" helps me too.
+Is there something at {store} you would like to work better this year, or is the timing just off right now? Either answer helps me.
 
 {sender_first_name}

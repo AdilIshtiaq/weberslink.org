@@ -93,27 +93,6 @@ function shopperQuestions(lead) {
   return "products, shipping or returns";
 }
 
-// One sentence about how this kind of business loses a customer: {industry_moment}. Worded as "often", never as a statistic.
-const MOMENT_RULES = [
-  [/\broof/, "When a roof starts leaking, homeowners often call more than one roofer and go with whoever answers first."],
-  [/plumb/, "When a pipe bursts, people often call down the list until a plumber answers."],
-  [/hvac|heating|air condition|furnace/, "When the heating or cooling fails, people often call down the list until someone answers."],
-  [/electric/, "When the power trips, people often call down the list until an electrician answers."],
-  [/dent(al|ist)|orthodont/, "When a tooth starts hurting, people often book with the first practice that can see them."],
-  [/\blaw\b|lawyer|attorney|solicitor|legal/, "People who need a lawyer often go with the first firm that calls them back."],
-  [/real estate|realtor|estate agent|property/, "Buyers often ask about several homes at once and stay with the agent who replies first."],
-  [/restaurant|caf[e\u00e9]\b|pizz|diner|bakery|catering/, "People deciding where to eat often check a few places on their phone and pick the one that makes it easiest."],
-  [/salon|barber|\bspa\b|beauty|nail/, "People often book wherever they can do it in a few taps, at the moment they think of it."],
-  [/construct|builder|remodel|contractor|handyman|landscap|paint|clean|floor|fenc|window|garage/, "People planning work on their property often ask two or three companies and go with the one that replies first."],
-  [/apparel|cloth|eyewear|jewel|cosmetic|fashion|footwear|e-?commerce|online store|retail|accessor/, "Shoppers with a question before they buy often leave when nobody answers it."],
-];
-function industryMoment(lead) {
-  for (const text of [`${lead.category || ""} ${lead.niche || ""}`, `${lead.store || ""} ${lead.domain || ""}`]) {
-    for (const [re, line] of MOMENT_RULES) if (re.test(text.toLowerCase())) return line;
-  }
-  return "People often contact two or three companies and go with the one that replies first.";
-}
-
 function fieldsFor(lead, cfg) {
   const sig = cfg.signature;
   const domain = prettyDomain(lead.domain);
@@ -138,7 +117,6 @@ function fieldsFor(lead, cfg) {
     custom_line: customLine,
     custom_line_para: customLine ? customLine + "\n\n" : "",
     questions: shopperQuestions(lead),
-    industry_moment: industryMoment(lead),
     store: lead.store || domain,
     psi,
     lcp,

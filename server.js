@@ -266,7 +266,10 @@ const LEGACY_REDIRECTS = {
   "/offers/ai-team-rollout": "/services/forward-deployed-engineers",
   "/offers/local-growth-engine": "/services/seo",
   "/industries": "/services/web-design",
-  "/industries/home-builders": "/industries/contractors",
+  "/industries/home-builders": "/services/web-design",
+  "/industries/contractors": "/services/web-design",
+  "/industries/manufacturers": "/services/web-design",
+  "/blog/contractor-website-checklist": "/blog/small-business-website-checklist",
   "/industries/professional-services": "/services/web-design",
 };
 function seoRedirect(req, res) {
