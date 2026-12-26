@@ -50,7 +50,7 @@
     var sendBtn = form.querySelector('button');
     var busy = false;
 
-    var GREETING = "Hi! I'm WebersLink's AI assistant. I can explain how the Lead System works, what it costs, or help you book a free call. What kind of business do you run?";
+    var GREETING = "Hi! I'm WebersLink's AI assistant. Ask me what we build, what it costs or how to book a free call. What do you need?";
     var CHIPS = ['How much does it cost?', 'How does the Lead System work?', "Why not just use AI tools myself?", 'Book a free call'];
 
     function el(tag, attrs) {

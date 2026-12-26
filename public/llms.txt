@@ -1,8 +1,10 @@
 # WebersLink
 
-> WebersLink is an in-house tech team for growing businesses. We design, build and look after software, websites, mobile apps, AI automation and workflow automation, and provide forward deployed engineers who work inside our clients' businesses. We work with clients in the United Kingdom and the United States, with our engineering team in Lahore, Pakistan. Monthly plans are month-to-month; projects get a fixed quote after a free 20-minute call.
+> WebersLink is an in-house tech team for growing businesses. We design, build and look after websites, mobile apps, custom software, SaaS products, AI agents, automation and graphic design, and provide forward deployed engineers who work inside our clients' businesses. We work with clients in the United Kingdom and the United States, with our engineering team in Lahore, Pakistan. Monthly plans are month-to-month; projects get a fixed quote after a free 20-minute call.
 
 ## Services
+- [SaaS Products](https://weberslink.org/services/saas-development): We design, build and look after SaaS products: sign-up, payments, teams, dashboards and admin tools. Start small, launch early and grow with real users.
+- [Graphic Design](https://weberslink.org/services/graphic-design): Graphic design for growing businesses: logo and brand, social media posts, ads, brochures, packaging and slides. One look everywhere, with all files yours to keep.
 - [Software Development](https://weberslink.org/services/software-development): Custom software, internal tools, customer portals and SaaS products with AI built in. Designed, built and looked after by one in-house team, for businesses in the US, UK and Europe.
 - [App Development](https://weberslink.org/services/app-development): iOS and Android app development for customers and staff: one codebase where it makes sense, AI features built in, and a team that stays after launch. For businesses in the US, UK and Europe.
 - [AI Automation](https://weberslink.org/services/ai-automation): AI automation for business: AI chat and voice agents, knowledge assistants and AI workflows that answer customers, book jobs and update your systems, with a person stepping in when it matters.

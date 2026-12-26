@@ -65,12 +65,16 @@ const GUIDES = pages.filter((p) => p.type === "guide");
 
 // The six core services, shown in the header menu (each links to its own page) and on the homepage.
 const MAIN_SERVICES = [
-  { id: "software", href: "/services/software-development", name: "Software Development", line: "Custom software, internal tools and SaaS" },
-  { id: "web", href: "/services/web-design", name: "Web Development", line: "Fast websites, stores and web apps" },
-  { id: "app", href: "/services/app-development", name: "App Development", line: "iOS and Android apps with AI built in" },
-  { id: "ai", href: "/services/ai-automation", name: "AI Automation", line: "AI agents that answer, book and follow up" },
-  { id: "automation", href: "/services/automation", name: "Automation", line: "Workflows that run without you" },
-  { id: "fde", href: "/services/forward-deployed-engineers", name: "Forward Deployed Engineers", line: "Engineers embedded in your business" },
+  { id: "web", href: "/services/web-design", name: "Websites", line: "New sites, and better versions of old ones" },
+  { id: "app", href: "/services/app-development", name: "Mobile apps", line: "For iPhone and Android" },
+  { id: "software", href: "/services/software-development", name: "Custom software", line: "Dashboards, portals and team tools" },
+  { id: "saas", href: "/services/saas-development", name: "SaaS products", line: "Software you sell to your customers" },
+  { id: "ai", href: "/services/ai-automation", name: "AI agents", line: "They answer, book and follow up" },
+  { id: "automation", href: "/services/automation", name: "Automation", line: "Boring jobs, done on their own" },
+  { id: "design", href: "/services/graphic-design", name: "Graphic design", line: "Logo, social posts, ads and print" },
+  { id: "store", href: "/services/ecommerce", name: "Online stores", line: "Sell, take payments and ship" },
+  { id: "seo", href: "/services/seo", name: "SEO and marketing", line: "Be found by the right people" },
+  { id: "fde", href: "/services/forward-deployed-engineers", name: "Embedded engineers", line: "Someone inside your team, every day" },
 ];
 
 // ---------- Projects (real work only; see scripts/content/projects.js) ----------
@@ -93,7 +97,7 @@ const projectCard = (pj, loc) => `<a class="pj" href="${projectHref(pj)}" data-s
 const SERVICE_PROJECTS = {
   "/services/automation": "automation", "/services/ai-voice-agents": "ai", "/services/ai-chatbots": "ai", "/services/ai-automation": "ai",
   "/services/forward-deployed-engineers": "fde", "/services/web-design": "web",
-  "/services/ecommerce": "web", "/services/software-development": "software", "/services/app-development": "app",
+  "/services/ecommerce": "web", "/services/software-development": "software", "/services/saas-development": "saas", "/services/app-development": "app",
 };
 const projectsSection = (id, loc) => {
   const list = PROJECTS.filter((pj) => pj.services.includes(id));
@@ -101,9 +105,8 @@ const projectsSection = (id, loc) => {
   return `
 <section class="light pad-sm pj-sec">
   <div class="wrap">
-    <div class="kicker">Real projects</div>
-    <h2 class="h2" style="margin-bottom:12px">${esc(SVC_BY_ID[id].name)} <em>we've built.</em></h2>
-    <p class="sub" style="margin-bottom:32px">Real work with real screenshots. Click a project for the full story.</p>
+    <h2 class="h2">${esc(SVC_BY_ID[id].name)} we’ve built</h2>
+    <p class="sub">Open a project to see what we made and why.</p>
     <div class="pj-grid">
 ${list.map((pj) => projectCard(pj, loc)).join("\n")}
     </div>
@@ -115,9 +118,9 @@ ${list.map((pj) => projectCard(pj, loc)).join("\n")}
 function nav(cls = "nav scrolled", logoHref = "/") {
   return `<header class="${cls}" id="nav">
   <div class="wrap">
-    <a href="${logoHref}" class="logo"><img class="logo-img" src="/assets/logo.png" alt="WebersLink" width="196" height="32"></a>
+    <a href="${logoHref}" class="logo"><img class="logo-img" src="/assets/logo-ink.png" alt="WebersLink" width="196" height="32"></a>
     <nav class="nav-links" id="navLinks" aria-label="Main">
-      <div class="nav-dd"><a href="/#services" class="dd-t">Services <i aria-hidden="true"></i></a><div class="dd-menu dd-svc">${MAIN_SERVICES.map((m, i) => `<a href="${m.href}"><b>0${i + 1}</b><span>${esc(m.name)}<small>${esc(m.line)}</small></span></a>`).join("")}<a href="/services/" class="dd-all">All services →</a></div></div>
+      <div class="nav-dd"><a href="/#services" class="dd-t">Services<i aria-hidden="true"></i></a><div class="dd-menu dd-svc">${MAIN_SERVICES.map((m) => `<a href="${m.href}">${esc(m.name)}<small>${esc(m.line)}</small></a>`).join("")}<a href="/services/" class="dd-all">All services</a></div></div>
       <a href="/work/">Work</a>
       <a href="/blog/">Guides</a>
       <a href="/about">About</a>
@@ -141,15 +144,14 @@ function footer() {
   <div class="wrap">
     <div class="foot-cols">
       <div class="fcol fcol-brand">
-        <a href="/" class="logo"><img class="logo-img" src="/assets/logo.png" alt="WebersLink" width="196" height="32"></a>
-        <p>Your in-house tech team: software, web, apps, AI automation and forward deployed engineers. For businesses in the US, UK &amp; Europe.</p>
+        <a href="/" class="logo"><img class="logo-img" src="/assets/logo-ink.png" alt="WebersLink" width="196" height="32"></a>
+        <p>Websites, apps, software, AI agents and design, made by one team. For businesses in the US, UK and Europe.</p>
         <a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="footer">Book a free call</a>
         <div class="social">${SOCIAL.map((s) => `<a href="${s.url}" target="_blank" rel="noopener me" aria-label="WebersLink on ${s.name}" title="${s.name}" data-track="Social" data-loc="${s.name}"><svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">${s.icon}</svg></a>`).join("")}</div>
       </div>
-      <div class="fcol"><h2>Services</h2>${MAIN_SERVICES.map((m) => `<a href="${m.href}">${esc(m.name)}</a>`).join("")}</div>
+      <div class="fcol fcol-svc"><h2>Services</h2><div>${MAIN_SERVICES.map((m) => `<a href="${m.href}">${esc(m.name)}</a>`).join("")}</div></div>
       <div class="fcol"><h2>Company</h2><a href="/about">About</a><a href="/work/">Our work</a><a href="/blog/">Guides</a><a href="/plugins/">Free plugins</a><a href="/contact">Contact</a></div>
     </div>
-    <div class="foot-big" aria-hidden="true">WebersLink</div>
     <div class="copy"><span>© <span id="yr">${new Date().getFullYear()}</span> WebersLink · United Kingdom · United States · Lahore, Pakistan</span><span><a href="/privacy">Privacy</a> · <a href="mailto:hassan@weberslink.org">hassan@weberslink.org</a></span></div>
   </div>
 </footer>`;
@@ -264,7 +266,7 @@ function render(p) {
 <meta name="description" content="${esc(serpDesc(p.description))}">
 <link rel="canonical" href="${url}">
 ${headExtra(url)}
-<meta name="theme-color" content="#090807">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="${p.type === "guide" ? "article" : "website"}">
@@ -277,18 +279,14 @@ ${headExtra(url)}
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="WebersLink: forward-deployed engineers who build and run AI, automation and web systems">
+<meta property="og:image:alt" content="WebersLink: websites, apps, software, AI agents and design from one team">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.title)}">
 <meta name="twitter:description" content="${esc(p.description)}">
 <meta name="twitter:image" content="${SITE}/og-weberslink.jpg">
-<meta name="twitter:image:alt" content="WebersLink: forward-deployed engineers who build and run AI, automation and web systems">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=9">
-<link rel="stylesheet" href="/assets/v2.css?v=14">
+<meta name="twitter:image:alt" content="WebersLink: websites, apps, software, AI agents and design from one team">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/wl.css?v=1">${p.path.startsWith("/plugins") ? '\n<link rel="stylesheet" href="/assets/pages.css?v=1">' : ""}
 ${adsMeta()}${adsScript(p)}<script type="application/ld+json">
 ${schema(p)}
 </script>
@@ -298,10 +296,8 @@ ${SKIP}
 ${nav()}
 <main id="main">
 <section class="page-hero">
-  <div class="hero-grid" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb">${crumbs.map(([n, h]) => `<a href="${h}">${esc(n)}</a>`).join("<span>/</span>")}<span>/</span><span aria-current="page">${esc(strip(p.card.title))}</span></nav>
-    <div class="kicker">${esc(p.kicker)}</div>
     <h1>${p.h1}</h1>
     <p class="lead">${p.lead}</p>
     ${meta}
@@ -309,6 +305,7 @@ ${nav()}
       <a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="${p.path}">Book a free call →</a>
       <a href="/#audit" class="btn btn-ghost" data-track="Audit CTA" data-loc="${p.path}">Get a free website audit</a>
     </div>`}
+    ${p.cover ? `<img class="cover" src="/images/scene/${p.cover}.webp" alt="" width="1600" height="700" fetchpriority="high">` : ""}
   </div>
 </section>
 
@@ -334,7 +331,7 @@ ${
     ? `
 <section class="light pad-sm">
   <div class="wrap faq-grid">
-    <div><div class="kicker">FAQ</div><h2 class="h2">Common <em>questions.</em></h2></div>
+    <h2 class="h2">Questions people ask us</h2>
     <div class="faq">
 ${p.faqs.map(([q, a], i) => `      <details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${a}</p></details>`).join("\n")}
     </div>
@@ -347,10 +344,9 @@ ${
     ? `
 <section class="white pad-sm">
   <div class="wrap">
-    <div class="kicker">Keep reading</div>
-    <h2 class="h2" style="margin-bottom:32px">Related <em>${p.type === "guide" ? "guides & services" : "services & guides"}.</em></h2>
+    <h2 class="h2">You may also need</h2>
     <div class="rel-grid">
-${related.map((r) => `      <a class="rel" href="${r.path}"><span class="rel-k">${r.type === "guide" ? "Guide" : "Service"}</span><h3>${esc(r.card.title)}</h3><p>${esc(r.card.blurb)}</p><span class="rel-go">Read more →</span></a>`).join("\n")}
+${related.map((r) => `      <a class="rel" href="${r.path}"><span class="rel-k">${r.type === "guide" ? "Guide" : ""}</span><h3>${esc(r.card.title)}</h3><p>${esc(r.card.blurb)}</p><span class="rel-go">Read more →</span></a>`).join("\n")}
     </div>
   </div>
 </section>`
@@ -358,9 +354,8 @@ ${related.map((r) => `      <a class="rel" href="${r.path}"><span class="rel-k">
 }
 <section class="dark pad-sm cta-band">
   <div class="wrap">
-    <div class="kicker">Next step</div>
-    <h2 class="h2">Ready to see what we'd <em>build for you?</em></h2>
-    <p class="sub">Book a free 20-minute walkthrough. We'll look at where your business loses time or leads, and what we'd build — no obligation.</p>
+    <h2 class="h2">Tell us what you need</h2>
+    <p class="sub">The call is free and takes 20 minutes. We’ll tell you what we would build and what it would cost.</p>
     <div class="hero-cta" style="margin-top:28px">
       <a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="band">Book a free call →</a>
       <a href="/work/" class="btn btn-ghost">See our work</a>
@@ -371,8 +366,8 @@ ${related.map((r) => `      <a class="rel" href="${r.path}"><span class="rel-k">
 ${footer()}
 ${stickyCta()}
 <script src="/config.js"></script>
-<script src="/assets/site.js?v=5" defer></script>
-<script src="/assets/chat-widget.js" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
+<script src="/assets/chat-widget.js?v=2" defer></script>
 </body>
 </html>
 `;
@@ -390,7 +385,7 @@ function pageShell(p, main) {
 <meta name="description" content="${esc(serpDesc(p.description))}">
 <link rel="canonical" href="${url}">
 ${headExtra(url, p.noindex)}
-<meta name="theme-color" content="#090807">
+<meta name="theme-color" content="#ffffff">
 <link rel="icon" href="/favicon.ico" sizes="any"><link rel="icon" href="/favicon-48.png" type="image/png" sizes="48x48"><link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
@@ -403,18 +398,14 @@ ${headExtra(url, p.noindex)}
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="WebersLink: forward-deployed engineers who build and run AI, automation and web systems">
+<meta property="og:image:alt" content="WebersLink: websites, apps, software, AI agents and design from one team">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${esc(p.title)}">
 <meta name="twitter:description" content="${esc(p.description)}">
 <meta name="twitter:image" content="${SITE}/og-weberslink.jpg">
-<meta name="twitter:image:alt" content="WebersLink: forward-deployed engineers who build and run AI, automation and web systems">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
-<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Inter:wght@400;500;600;700&display=swap"></noscript>
-<link rel="stylesheet" href="/assets/site.css?v=9">
-<link rel="stylesheet" href="/assets/v2.css?v=14">
+<meta name="twitter:image:alt" content="WebersLink: websites, apps, software, AI agents and design from one team">
+<link rel="preload" href="/assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/wl.css?v=1">${p.path.startsWith("/plugins") ? '\n<link rel="stylesheet" href="/assets/pages.css?v=1">' : ""}
 ${adsMeta()}
 <script type="application/ld+json">
 ${schema(p)}
@@ -429,8 +420,8 @@ ${main}
 ${footer()}
 ${stickyCta()}
 <script src="/config.js"></script>
-<script src="/assets/site.js?v=5" defer></script>
-<script src="/assets/chat-widget.js" defer></script>
+<script src="/assets/site.js?v=6" defer></script>
+<script src="/assets/chat-widget.js?v=2" defer></script>
 </body>
 </html>
 `;
@@ -445,28 +436,26 @@ const CONTACT_FAQS = [
 ];
 function contactPage() {
   const main = `<section class="page-hero offer-hero">
-  <div class="hero-grid" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Contact</span></nav>
-    <div class="kicker">Contact</div>
-    <h1>Fastest route: <em>a walkthrough.</em></h1>
-    <p class="lead">Twenty minutes, free. Bring how your leads get handled today and leave with a clear plan and a fixed setup price.</p>
+    <h1>Talk to us</h1>
+    <p class="lead">Pick the way you like best. A real person replies within 24 hours.</p>
   </div>
 </section>
 <section class="dark pad">
   <div class="wrap">
     <div class="contact-cards">
-      <a class="contact-card primary" href="/#book" data-track="Book CTA" data-loc="contact"><span class="offer-n">01 · Walkthrough</span><h2>Book a free call</h2><p>20 minutes about your services, your area and how leads are handled today. We usually reply within 24 hours.</p><span class="rel-go">Pick a time →</span></a>
-      <a class="contact-card" href="mailto:hassan@weberslink.org" data-track="Email CTA" data-loc="contact"><span class="offer-n">02 · Email</span><h2>Email us directly</h2><p>Describe what's breaking in one paragraph. hassan@weberslink.org</p><span class="rel-go">Write to us →</span></a>
-      <a class="contact-card" href="https://wa.me/message/2MT2JFO63P3LA1" data-wa data-track="WhatsApp click" data-loc="contact" target="_blank" rel="noopener"><span class="offer-n">03 · WhatsApp</span><h2>Message on WhatsApp</h2><p>Quick question? Send it there. We reply within 24 hours.</p><span class="rel-go">Open WhatsApp →</span></a>
-      <a class="contact-card" href="/#audit" data-track="Audit CTA" data-loc="contact"><span class="offer-n">04 · Free audit</span><h2>Get a free website audit</h2><p>We'll record a short video showing what's costing you enquiries, within 48 hours.</p><span class="rel-go">Request the audit →</span></a>
+      <a class="contact-card primary" href="/#book" data-track="Book CTA" data-loc="contact"><h2>Book a free call</h2><p>20 minutes. Tell us what you need and we’ll tell you what it would take.</p><span class="rel-go">Pick a time →</span></a>
+      <a class="contact-card" href="mailto:hassan@weberslink.org" data-track="Email CTA" data-loc="contact"><h2>Send an email</h2><p>A few lines about your project are enough. hassan@weberslink.org</p><span class="rel-go">Write to us →</span></a>
+      <a class="contact-card" href="https://wa.me/message/2MT2JFO63P3LA1" data-wa data-track="WhatsApp click" data-loc="contact" target="_blank" rel="noopener"><h2>Message on WhatsApp</h2><p>Quick question? Send it there. We reply within 24 hours.</p><span class="rel-go">Open WhatsApp →</span></a>
+      <a class="contact-card" href="/#audit" data-track="Audit CTA" data-loc="contact"><h2>Get a free website audit</h2><p>We'll record a short video showing what's costing you enquiries, within 48 hours.</p><span class="rel-go">Request the audit →</span></a>
     </div>
     <p class="contact-note">United Kingdom · United States · Lahore, Pakistan · Calls scheduled in your time zone. <a href="/about">About us</a></p>
   </div>
 </section>
 <section class="light pad-sm">
   <div class="wrap faq-grid">
-    <div><div class="kicker">FAQ</div><h2 class="h2">Before you <em>get in touch.</em></h2></div>
+    <h2 class="h2">Before you get in touch</h2>
     <div class="faq">
 ${CONTACT_FAQS.map(([q, a], i) => `      <details${i === 0 ? " open" : ""}><summary>${esc(q)}</summary><p>${esc(a)}</p></details>`).join("\n")}
     </div>
@@ -482,7 +471,7 @@ ${CONTACT_FAQS.map(([q, a], i) => `      <details${i === 0 ? " open" : ""}><summ
 // ---------- Hub pages (/services/, /blog/) ----------
 function hub({ path: hp, title, description, h1, lead, kicker, items, intro = "", faqs }) {
   const body = `${intro}<div class="hub-grid">
-${items.map((r) => `<a class="rel" href="${r.path}"><span class="rel-k">${r.type === "guide" ? r.readMins + " min read" : "Service"}</span><h2>${esc(r.card.title)}</h2><p>${esc(r.card.blurb)}</p><span class="rel-go">${r.type === "guide" ? "Read guide" : "Learn more"} →</span></a>`).join("\n")}
+${items.map((r) => `<a class="rel" href="${r.path}"><span class="rel-k">${r.type === "guide" ? r.readMins + " min read" : ""}</span><h2>${esc(r.card.title)}</h2><p>${esc(r.card.blurb)}</p><span class="rel-go">${r.type === "guide" ? "Read guide" : "Learn more"} →</span></a>`).join("\n")}
 </div>`;
   return render({
     path: hp, type: "hub", title, description, h1, lead, kicker, faqs,
@@ -502,10 +491,10 @@ function write(urlPath, html) {
 pages.forEach((p) => write(p.path, render(p)));
 write("/services/", hub({
   path: "/services/", kicker: "Services",
-  title: "Software, Web, App, AI Automation & FDE Services | WebersLink",
-  description: "Software development, web development, app development, AI automation, workflow automation and forward deployed engineers for businesses in the US, UK and Europe. One in-house team that builds and runs it.",
-  h1: "Six services. <em>One team that stays.</em>",
-  lead: "Software, web, apps, AI automation, automation and forward deployed engineers, built and looked after by the same people.",
+  title: "Services: Websites, Apps, Software, AI & Design | WebersLink",
+  description: "Websites, mobile apps, custom software, SaaS products, AI agents, automation, graphic design and SEO for businesses in the US, UK and Europe. One in-house team builds it and looks after it.",
+  h1: "Everything digital, from one team",
+  lead: "Pick one thing or a few. The same people build it, connect it and look after it.",
   items: MAIN_SERVICES.map((m) => SERVICES.find((p) => p.path === m.href)).filter(Boolean),
   intro: `<p>WebersLink is one in-house tech team that designs, builds and looks after the software your business runs on. Instead of juggling a web agency, a freelance developer and an automation specialist, you work with the same people from the first call to long after launch.</p>
 <p>Most clients start with one thing, such as a website that brings in enquiries, an AI receptionist that answers every call, or an automation that stops leads going cold, and add more as it pays off. Plans are month-to-month, and projects get a fixed quote after a free 20-minute call.</p>
@@ -528,8 +517,8 @@ write("/blog/", hub({
   path: "/blog/", kicker: "Guides",
   title: "Website & AI Guides for Small Businesses | WebersLink",
   description: "Practical guides on website costs, AI chatbots, SEO and turning website visitors into booked clients — written for small business owners.",
-  h1: "Guides for business owners who want <em>more clients.</em>",
-  lead: "Straight answers to the questions we hear on every strategy call — costs, timelines, AI, SEO and what actually converts.",
+  h1: "Simple guides for business owners",
+  lead: "Clear answers to the questions we hear most: what things cost, how long they take, and what works.",
   items: GUIDES,
 }));
 
@@ -703,7 +692,7 @@ const EXTRA = [
     slug: "weberslink-redirects", dir: "weberslink-redirects", file: "weberslink-redirects.php", name: "Weberslink Redirects & 404 Monitor", short: "Redirects & 404 Monitor", menu: "Redirects",
     title: "Free WordPress Redirect & 404 Monitor Plugin | WebersLink",
     description: "Download Weberslink Redirects & 404 Monitor: a free WordPress plugin for 301 redirects (exact, folder or regex), a 404 monitor with smart suggestions, automatic redirects when a URL changes, a URL tester and CSV import/export.",
-    h1: "Weberslink Redirects &amp; 404 Monitor — <em>never lose a visitor to a dead link.</em>",
+    h1: "Weberslink Redirects &amp; 404 Monitor: never lose a visitor to a dead link",
     lead: "Fix broken links in one click, keep SEO value when pages move, and see exactly where every address goes.",
     cardText: "Keep every old link working: 301/302/410 redirects (exact, folder or regex), a 404 monitor that suggests the right page, and automatic redirects when a post URL changes.",
     feats: ["Exact, folder & regex redirects", "404 monitor with smart suggestions", "Auto-redirect when a URL changes", "Test any URL, spot loops & chains", "CSV import and export", "Hit counts, bulk edit, 410 Gone"],
@@ -735,7 +724,7 @@ const EXTRA = [
     slug: "weberslink-security", dir: "weberslink-security", file: "weberslink-security.php", name: "Weberslink Security Shield", short: "Security Shield", menu: "Security Shield",
     title: "Free WordPress Security & 2FA Plugin | WebersLink",
     description: "Download Weberslink Security Shield: a free WordPress security plugin with login attempt limiting, two-factor authentication (authenticator app and recovery codes), one-click hardening, an activity log and a security check-up.",
-    h1: "Weberslink Security Shield — <em>lock the front door properly.</em>",
+    h1: "Weberslink Security Shield: lock the front door properly",
     lead: "Stop password guessing, add two-factor login, harden WordPress in one click and see a plain-English security score.",
     cardText: "Stop brute-force attacks and stolen passwords: login limiting, two-factor login with an authenticator app, one-click hardening, an activity log and a 0–100 security check-up.",
     feats: ["Login limiting with escalating lockouts", "Two-factor login + recovery codes", "Allow & block lists (CIDR, IPv6)", "One-click hardening switches", "Strong password policy", "Security check-up & activity log"],
@@ -771,7 +760,7 @@ const EXTRA = [
     slug: "weberslink-seo", dir: "weberslink-seo", file: "weberslink-seo.php", name: "Weberslink SEO Toolkit", short: "SEO Toolkit", menu: "SEO",
     title: "Weberslink SEO Toolkit: Free WordPress SEO Plugin | WebersLink",
     description: "Download Weberslink SEO Toolkit: a free WordPress SEO plugin with title and meta description templates, live SEO and readability analysis with a Google preview, Open Graph and Twitter cards, JSON-LD schema, robots and sitemap controls and an SEO audit.",
-    h1: "Weberslink SEO Toolkit — <em>rank with confidence, not guesswork.</em>",
+    h1: "Weberslink SEO Toolkit: rank with confidence, not guesswork",
     lead: "Write better titles and descriptions, see exactly how your page looks in Google, and get a clear checklist for every post.",
     cardText: "Titles and meta descriptions with templates, a live SEO and readability check with a Google preview, social cards, schema, robots and sitemap controls, and a site-wide audit.",
     feats: ["Live SEO & readability analysis", "Google result preview", "Title & description templates", "Open Graph & Twitter cards", "JSON-LD schema graph", "Robots, sitemap & SEO audit"],
@@ -804,7 +793,7 @@ const EXTRA = [
     slug: "weberslink-cookies", dir: "weberslink-cookies", file: "weberslink-cookies.php", name: "Weberslink Cookie Consent", short: "Cookie Consent", menu: "Cookie Consent",
     title: "Free WordPress Cookie Banner & GDPR Plugin | WebersLink",
     description: "Download Weberslink Cookie Consent: a free WordPress cookie banner that blocks analytics and marketing scripts until visitors agree, with Google Consent Mode v2, equal Accept and Reject buttons, a consent log and CSV export.",
-    h1: "Weberslink Cookie Consent — <em>tracking only after a yes.</em>",
+    h1: "Weberslink Cookie Consent: tracking only after a yes",
     lead: "A clear, accessible cookie banner that really holds back your analytics and marketing tags, and keeps proof of every choice.",
     cardText: "A cookie banner that holds back analytics and marketing until visitors agree: equal Accept and Reject buttons, Google Consent Mode v2, embeds that wait, and an exportable consent log.",
     feats: ["Equal Accept & Reject buttons", "Scripts, iframes & pixels held back", "Google Consent Mode v2", "Consent log with CSV export", "Reopen button & cookie table", "Accessible, keyboard friendly"],
@@ -839,7 +828,7 @@ const EXTRA = [
     slug: "weberslink-images", dir: "weberslink-images", file: "weberslink-images.php", name: "Weberslink Image Optimizer", short: "Image Optimizer", menu: "Image Optimizer",
     title: "Free WordPress Image Compression & WebP Plugin | WebersLink",
     description: "Download Weberslink Image Optimizer: a free WordPress plugin that compresses and resizes images on upload, fixes phone rotation, removes location data, creates WebP versions and optimises your whole media library, with no external service.",
-    h1: "Weberslink Image Optimizer — <em>lighter pages, same pictures.</em>",
+    h1: "Weberslink Image Optimizer: lighter pages, same pictures",
     lead: "Shrink every image on your site without visible loss, serve modern WebP automatically, and keep your originals safe.",
     cardText: "Compress and resize images on upload, straighten phone photos, strip location data, serve WebP automatically, optimise your whole library and restore any original. Runs on your own server.",
     feats: ["Compress & resize on upload", "WebP versions served automatically", "Bulk-optimise the whole library", "Fixes phone rotation, strips GPS", "Restore any original", "No account, no external service"],
@@ -870,7 +859,7 @@ const EXTRA = [
     slug: "weberslink-popups", dir: "weberslink-popups", file: "weberslink-popups.php", name: "Weberslink Popups & Lead Capture", short: "Popups & Lead Capture", menu: "Popups",
     title: "Free WordPress Popup & Email Capture Plugin | WebersLink",
     description: "Download Weberslink Popups & Lead Capture: a free WordPress plugin for popups, slide-ins and announcement bars with exit-intent, scroll and click triggers, targeting, frequency limits, spam-protected email capture, CSV export and a webhook.",
-    h1: "Weberslink Popups &amp; Lead Capture — <em>turn visitors into subscribers.</em>",
+    h1: "Weberslink Popups &amp; Lead Capture: turn visitors into subscribers",
     lead: "Show the right message at the right moment, collect emails safely, and see which popups actually work.",
     cardText: "Popups, slide-ins and announcement bars with exit-intent, scroll and click triggers, page and device targeting, frequency limits, spam-protected email capture, CSV export and a webhook.",
     feats: ["Popup, slide-in & announcement bar", "Delay, scroll, exit & click triggers", "Page, device & schedule targeting", "Spam-protected email capture", "Leads list, CSV export & webhook", "Views, sign-ups & conversion rate"],
@@ -929,7 +918,7 @@ write("/plugins/", render({
   path: "/plugins/", type: "hub", kicker: "Plugins",
   title: "Free WordPress Plugins | WebersLink",
   description: "Free WordPress plugins from WebersLink: Forms Pro, SMTP & Email Log, Redirects & 404 Monitor, Security Shield, SEO Toolkit, Cookie Consent, Image Optimizer and Popups & Lead Capture.",
-  h1: "Free WordPress plugins <em>you can download.</em>",
+  h1: "Free WordPress plugins you can download",
   lead: "Tools we build and use for our own client sites, packaged so you can install them in a minute.",
   card: { title: "Plugins" },
   software: SOFTWARE,
@@ -945,7 +934,7 @@ write("/plugins/weberslink-forms-pro", render({
   path: "/plugins/weberslink-forms-pro", type: "plugin", kicker: "WordPress plugin",
   title: "Weberslink Forms Pro: Free WordPress Form Builder Plugin | WebersLink",
   description: "Download Weberslink Forms Pro: a free drag-and-drop WordPress form builder with multi-step and conversational forms, conditional logic, Stripe & PayPal payments, PDFs and 30+ templates.",
-  h1: "Weberslink Forms Pro — the <em>form builder</em> that fits any theme.",
+  h1: "Weberslink Forms Pro: a form builder that fits any theme",
   lead: "Build contact, quote, booking, payment, quiz and survey forms visually. Free to download and use.",
   crumbs: [["Plugins", "/plugins/"]],
   card: { title: "Weberslink Forms Pro" },
@@ -988,7 +977,7 @@ write("/plugins/weberslink-smtp", render({
   path: "/plugins/weberslink-smtp", type: "plugin", kicker: "WordPress plugin",
   title: "Weberslink SMTP & Email Log: Free WordPress SMTP Plugin | WebersLink",
   description: "Download Weberslink SMTP & Email Log: a free WordPress plugin to send email through any SMTP provider, log every email with preview and resend, retry failures and check SPF, DKIM and DMARC.",
-  h1: "Weberslink SMTP &amp; Email Log — <em>email that just works.</em>",
+  h1: "Weberslink SMTP &amp; Email Log: email that just works",
   lead: "Stop losing contact-form and WooCommerce emails. Send through a real mail server, see every message, and fix failures fast.",
   crumbs: [["Plugins", "/plugins/"]],
   card: { title: "Weberslink SMTP & Email Log" },
@@ -1064,7 +1053,6 @@ write("/privacy", pageShell({
   description: "How WebersLink collects, uses and protects personal data from enquiries and website audits, and your rights under GDPR and US privacy laws.",
   card: { title: "Privacy Policy" }, crumbs: [],
 }, `<section class="page-hero">
-  <div class="hero-grid" aria-hidden="true"></div>
   <div class="wrap">
     <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>/</span><span aria-current="page">Privacy Policy</span></nav>
     <div class="kicker">Legal</div>
@@ -1082,7 +1070,6 @@ write("/404", pageShell({
   description: "This page doesn't exist. Head back to the WebersLink home page.",
   card: { title: "Page not found" }, crumbs: [],
 }, `<section class="page-hero error-hero">
-  <div class="hero-grid" aria-hidden="true"></div>
   <div class="wrap">
     <div class="kicker">Error 404</div>
     <h1>This page <em>doesn't exist.</em></h1>
@@ -1116,11 +1103,11 @@ function enhanceHome(html) {
     const biz = { ...(prev["@graph"] ? prev["@graph"].find((n) => n["@type"] === "ProfessionalService") : prev) };
     delete biz["@context"];
     biz["@id"] = SITE + "/#business";
-    biz.description = "Software development, web development, app development, AI automation, workflow automation and forward deployed engineers, built and run in-house for businesses in the US, UK and Europe.";
-    biz.knowsAbout = ["Software development", "Web development", "Mobile app development", "AI automation and AI agents", "Workflow automation", "Forward deployed engineering", "WordPress", "E-commerce"];
+    biz.description = "Websites, mobile apps, custom software, SaaS products, AI agents, automation and graphic design, built and looked after by one in-house team for businesses in the US, UK and Europe.";
+    biz.knowsAbout = ["Software development", "Web development", "Mobile app development", "AI automation and AI agents", "Workflow automation", "SaaS development", "Graphic design", "Search engine optimisation", "Forward deployed engineering", "WordPress", "E-commerce"];
     biz.areaServed = ["United States", "United Kingdom", "Europe"];
     biz.availableLanguage = "English";
-    const faqSec = (html.match(/<section class="white pad" id="faq">[\s\S]*?<\/section>/) || [""])[0];
+    const faqSec = (html.match(/<section class="sec ask-soft" id="faq">[\s\S]*?<\/section>/) || [""])[0];
     const faqs = [...faqSec.matchAll(/<details[^>]*><summary>([\s\S]*?)<\/summary><p>([\s\S]*?)<\/p><\/details>/g)].map((x) => [decode(strip(x[1])), decode(strip(x[2]))]);
     const graph = [
       { "@type": "Organization", "@id": SITE + "/#org", name: "WebersLink", url: SITE + "/", description: biz.description, logo: SITE + "/apple-touch-icon.png", sameAs: SAME_AS, email: "hassan@weberslink.org", address: biz.address, areaServed: biz.areaServed },
@@ -1142,8 +1129,8 @@ write("/work/", render({
   path: "/work/", type: "hub", kicker: "Our work",
   title: "Our Work: Automation, AI Agents, Software, Websites & CMS | WebersLink",
   description: "Real projects by the WebersLink team: client websites and online stores, plus our own outreach engine, booking platform and AI chat assistant.",
-  h1: "Real projects. <em>Live today.</em>",
-  lead: "Websites and online stores we built for clients, and the software and AI agents we designed, built and run ourselves. Filter by service, then open a project for the full story.",
+  h1: "Made by us",
+  lead: "Websites and online stores for our clients, and the software and AI we build and run ourselves.",
   card: { title: "Our work" },
   heroCta: `<div class="hero-cta"><a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="work-hero">Book a free call →</a><a href="/#services" class="btn btn-ghost">See our services</a></div>`,
   body: `<div class="pj-filter" role="group" aria-label="Filter projects by service">
@@ -1217,7 +1204,7 @@ const oneLine = (t) => strip(String(t)).replace(/\s+/g, " ").trim();
 const llmLink = (p, name, desc) => `- [${oneLine(name)}](${SITE}${p}): ${oneLine(desc)}`;
 fs.writeFileSync(path.join(PUBLIC, "llms.txt"), `# WebersLink
 
-> WebersLink is an in-house tech team for growing businesses. We design, build and look after software, websites, mobile apps, AI automation and workflow automation, and provide forward deployed engineers who work inside our clients' businesses. We work with clients in the United Kingdom and the United States, with our engineering team in Lahore, Pakistan. Monthly plans are month-to-month; projects get a fixed quote after a free 20-minute call.
+> WebersLink is an in-house tech team for growing businesses. We design, build and look after websites, mobile apps, custom software, SaaS products, AI agents, automation and graphic design, and provide forward deployed engineers who work inside our clients' businesses. We work with clients in the United Kingdom and the United States, with our engineering team in Lahore, Pakistan. Monthly plans are month-to-month; projects get a fixed quote after a free 20-minute call.
 
 ## Services
 ${SERVICES.map((p) => llmLink(p.path, p.card.title, p.description)).join("\n")}

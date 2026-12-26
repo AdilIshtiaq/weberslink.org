@@ -52,7 +52,7 @@ What the Lead System includes:
 - Monthly tuning, fixes and a plain-English lead report
 
 ## Services
-WebersLink offers six services: software development (custom software, internal tools, customer portals, SaaS products), web development (websites, online stores, web apps), app development (iOS and Android apps), AI automation (AI chat and voice agents, knowledge assistants, AI workflows), automation (workflows connecting email, CRM, calendar and spreadsheets) and forward deployed engineers (engineers embedded in the client's business who build and run all of the above, month-to-month). Apart from the website and Lead System prices below, everything is quoted after a free 20-minute call: never invent prices, timelines or results for it.
+WebersLink offers every digital service a business needs: websites and online stores, app development (iOS and Android apps), custom software (internal tools, dashboards, customer portals), SaaS products (from idea to launch), graphic design (logo and brand, social posts, ads, print, packaging, slides), SEO and marketing, AI automation (AI chat and voice agents, knowledge assistants, AI workflows), automation (workflows connecting email, CRM, calendar and spreadsheets) and forward deployed engineers (engineers embedded in the client's business who build and run all of the above, month-to-month). Apart from the website and Lead System prices below, everything is quoted after a free 20-minute call: never invent prices, timelines or results for it.
 
 ## Plans and prices (USD; invoices in USD, EUR or GBP)
 - Website: from $1,490 one-time. Up to 5 custom pages, quote forms, on-page SEO and Google Business setup, GDPR-ready privacy setup, 30 days of support. The client owns it outright.

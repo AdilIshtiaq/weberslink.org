@@ -1,16 +1,118 @@
 // Service pages. Primary keyword noted above each page.
 module.exports = [
+  // Primary: "SaaS development company" · Secondary: "build a SaaS product", "SaaS MVP development"
+  {
+    path: "/services/saas-development",
+    cover: "software",
+    type: "service",
+    serviceName: "SaaS development",
+    title: "SaaS Development: From Idea to Paying Customers | WebersLink",
+    description: "We design, build and look after SaaS products: sign-up, payments, teams, dashboards and admin tools. Start small, launch early and grow with real users.",
+    kicker: "SaaS development",
+    h1: "Turn your idea into software people pay for",
+    lead: "We build the whole product: sign-up, payments, the app itself and the tools you need to run it.",
+    card: { title: "SaaS Products", blurb: "Software you sell to your own customers, from first idea to launch." },
+    crumbs: [["Services", "/services/"]],
+    related: ["/services/software-development", "/services/app-development", "/services/graphic-design", "/services/ai-automation"],
+    body: `
+<h2>What is a SaaS product?</h2>
+<p>SaaS means software that people use online and pay for every month, like Notion or Slack. You own the product. Your customers pay you to use it.</p>
+
+<h2>What we build for you</h2>
+<ul>
+  <li><strong>Sign-up and login</strong>, so people can start on their own.</li>
+  <li><strong>Payments and plans</strong>, with free trials, monthly billing and invoices.</li>
+  <li><strong>The product itself</strong>, on the web and on phones if you need it.</li>
+  <li><strong>Teams and permissions</strong>, so a company can add its staff.</li>
+  <li><strong>An admin area</strong>, where you see customers, payments and problems.</li>
+  <li><strong>AI features</strong>, where they save your users real time.</li>
+</ul>
+
+<h2>Start small</h2>
+<p>You don't need every feature on day one. We help you choose the one job your product must do well, build that first, and put it in front of real users. What they do next tells us what to build after that.</p>
+
+<h2>How it works</h2>
+<ol>
+  <li><strong>A free call.</strong> You explain the idea. We ask who will pay for it and why.</li>
+  <li><strong>A plan.</strong> You get a list of what goes in the first version, and a fixed price.</li>
+  <li><strong>Design.</strong> You click through the screens before we write any code.</li>
+  <li><strong>Build.</strong> You test the product while it grows.</li>
+  <li><strong>Launch and look after.</strong> We keep it running, fix problems and add what your users ask for.</li>
+</ol>
+
+<div class="callout"><div><strong>We do this ourselves.</strong> Our <a href="/work/booking-platform">online booking platform</a> is a SaaS product we designed and built, with plans, payments and team logins.</div></div>
+
+<h2>What it costs</h2>
+<p>Every product is different, so we give you a fixed price for the first version after a free call. After launch you can keep us on a monthly plan and stop whenever you like. The code is yours.</p>
+`,
+    faqs: [
+      ["Do I need a finished plan before we talk?", "No. A rough idea is enough. We help you work out what the first version should do."],
+      ["Who owns the product?", "You do. The code, the design, the domain and the customer data are yours."],
+      ["Can you take over a product someone else started?", "Yes. We look at the code first and tell you honestly if it is better to fix it or start again."],
+      ["Can my product have a mobile app too?", "Yes. We can plan it from the start, or add it later when your users ask for it."],
+    ],
+  },
+
+  // Primary: "graphic design services" · Secondary: "logo and brand design", "social media design"
+  {
+    path: "/services/graphic-design",
+    cover: "design",
+    type: "service",
+    serviceName: "Graphic design",
+    title: "Graphic Design: Logo, Brand, Social and Print | WebersLink",
+    description: "Graphic design for growing businesses: logo and brand, social media posts, ads, brochures, packaging and slides. One look everywhere, with all files yours to keep.",
+    kicker: "Graphic design",
+    h1: "Graphics that make people stop and look",
+    lead: "Logo, social posts, ads and print, all with the same look, so people know it's you.",
+    card: { title: "Graphic Design", blurb: "Logo and brand, social posts, ads, brochures, packaging and slides." },
+    crumbs: [["Services", "/services/"]],
+    related: ["/services/web-design", "/services/seo", "/services/app-development", "/services/ecommerce"],
+    body: `
+<h2>What we design</h2>
+<ul>
+  <li><strong>Logo and brand</strong>: your logo, colours, fonts and simple rules for using them.</li>
+  <li><strong>Social media</strong>: posts, stories and covers, plus templates your team can edit.</li>
+  <li><strong>Ads</strong>: pictures and banners in every size you need.</li>
+  <li><strong>Print</strong>: business cards, brochures, menus, flyers and signs.</li>
+  <li><strong>Packaging</strong>: labels, boxes and bags.</li>
+  <li><strong>Slides and documents</strong>: pitch decks, proposals and reports.</li>
+  <li><strong>Screens</strong>: how your website, app or software should look.</li>
+</ul>
+
+<h2>Why one team helps</h2>
+<p>When one person makes the logo, another makes the website and a third makes the ads, nothing matches. We do all of it together, so your business looks the same everywhere.</p>
+
+<h2>How it works</h2>
+<ol>
+  <li><strong>Tell us about your business.</strong> Show us things you like and things you don't.</li>
+  <li><strong>See the first ideas.</strong> You choose a direction.</li>
+  <li><strong>Give us your comments.</strong> We change it until it feels right.</li>
+  <li><strong>Get your files.</strong> Ready for print and for screens, and yours to keep.</li>
+</ol>
+
+<h2>What it costs</h2>
+<p>You get a fixed price after a free call. If you need new designs every month, we can set up a monthly plan. You can stop at any time.</p>
+`,
+    faqs: [
+      ["Can you improve the logo I already have?", "Yes. Sometimes a small clean-up is all it needs. We'll tell you honestly if you don't need a new one."],
+      ["Which files will I get?", "Files for print and for screens, including the original design files, so any designer can work with them later."],
+      ["Can you make posts for us every month?", "Yes. We can make a set each month, or give you templates your own team can edit."],
+      ["Do you design the website as well?", "Yes. We can design and build your website, so it matches everything else."],
+    ],
+  },
+
   // ---- The six core services (see MAIN_SERVICES in build.js) ----
   // Primary: "custom software development" · Secondary: "custom software for small business", "internal tools development", "SaaS development company"
   {
     path: "/services/software-development",
+    cover: "software",
     type: "service",
     serviceName: "Custom software development",
     title: "Custom Software Development for Growing Businesses | WebersLink",
     description: "Custom software, internal tools, customer portals and SaaS products with AI built in. Designed, built and looked after by one in-house team, for businesses in the US, UK and Europe.",
     kicker: "Software development",
-    h1: "Custom software that fits <em>how you actually work.</em>",
-    lead: "Internal tools, customer portals, dashboards, integrations and SaaS products, built by the same team that keeps them running after launch.",
+    h1: "Software made for the way you work",
+    lead: "Dashboards, customer portals and tools for your team. We build it, and we keep it running.",
     card: { title: "Software Development", blurb: "Custom software, internal tools and SaaS products with AI built in." },
     crumbs: [["Services", "/services/"]],
     related: ["/services/ai-automation", "/services/app-development", "/services/forward-deployed-engineers", "/work/"],
@@ -59,13 +161,14 @@ module.exports = [
   // Primary: "mobile app development" · Secondary: "iOS and Android app development", "cross-platform app development", "AI app development"
   {
     path: "/services/app-development",
+    cover: "app",
     type: "service",
     serviceName: "Mobile app development",
     title: "Mobile App Development for iOS and Android | WebersLink",
     description: "iOS and Android app development for customers and staff: one codebase where it makes sense, AI features built in, and a team that stays after launch. For businesses in the US, UK and Europe.",
     kicker: "App development",
-    h1: "Mobile apps your customers <em>keep on their phone.</em>",
-    lead: "iOS and Android apps for customers and staff: one codebase where it makes sense, AI features built in, and a team that looks after the app after launch.",
+    h1: "An app people keep on their phone",
+    lead: "For your customers or your own staff. It works on iPhone and Android, and we put it in the stores for you.",
     card: { title: "App Development", blurb: "iOS and Android apps for customers and staff, with AI features built in." },
     crumbs: [["Services", "/services/"]],
     related: ["/services/software-development", "/services/ai-automation", "/services/web-design", "/services/forward-deployed-engineers"],
@@ -112,13 +215,14 @@ module.exports = [
   // Primary: "AI automation for business" · Secondary: "AI agents for business", "AI receptionist", "AI chatbot and voice agent development"
   {
     path: "/services/ai-automation",
+    cover: "ai",
     type: "service",
     serviceName: "AI automation and AI agents",
     title: "AI Automation: AI Agents That Answer, Book and Follow Up | WebersLink",
     description: "AI automation for business: AI chat and voice agents, knowledge assistants and AI workflows that answer customers, book jobs and update your systems, with a person stepping in when it matters.",
     kicker: "AI automation",
-    h1: "AI that does the work, <em>and hands over to you.</em>",
-    lead: "AI agents that answer customers, book appointments, read documents and update your systems, with a person stepping in whenever it matters.",
+    h1: "AI agents that do the work and call you when it matters",
+    lead: "They answer customers, book appointments, read documents and update your tools. You step in when a person is needed.",
     card: { title: "AI Automation", blurb: "AI agents that answer, book and follow up, with a person stepping in when it matters." },
     crumbs: [["Services", "/services/"]],
     related: ["/services/ai-voice-agents", "/services/ai-chatbots", "/services/forward-deployed-engineers", "/services/automation"],
@@ -166,14 +270,15 @@ module.exports = [
   // Primary: "web design for small business" · Secondary: "small business website design", "website design for service businesses", "conversion-focused web design"
   {
     path: "/services/web-design",
+    cover: "web",
     type: "service",
     serviceName: "Small business website design",
     offerFrom: "1490",
     title: "Web Development for Small Businesses That Books Clients | WebersLink",
     description: "Web development for small and service businesses in the US and Europe: fast, mobile-first websites, online stores and web apps built to turn visitors into booked calls. From $1,490.",
     kicker: "Web development",
-    h1: "Web development for small businesses that <em>actually books clients.</em>",
-    lead: "Fast, mobile-first websites for service businesses in the US and Europe — designed around one goal: turning visitors into enquiries and booked calls.",
+    h1: "A website that brings you customers",
+    lead: "It loads fast, looks right on every phone, and makes it easy to get in touch or buy from you.",
     card: { title: "Web Development", blurb: "Fast websites, online stores and web apps built to turn visitors into enquiries." },
     crumbs: [["Services", "/services/"]],
     related: ["/services/ecommerce", "/services/seo", "/services/software-development", "/blog/small-business-website-cost"],
@@ -246,13 +351,14 @@ module.exports = [
   // Primary: "AI chatbot for small business" · Secondary: "AI chatbot for website", "chatbot that books appointments", "AI receptionist for small business"
   {
     path: "/services/ai-chatbots",
+    cover: "ai",
     type: "service",
     serviceName: "AI chatbot for small business websites",
     title: "AI Chatbot for Small Business Websites | WebersLink",
     description: "Custom AI chatbots for small business websites and WhatsApp. Answers questions 24/7, qualifies leads and books appointments into your calendar. US & EU businesses.",
     kicker: "AI chatbots & assistants",
-    h1: "An AI chatbot for your website that <em>books appointments 24/7.</em>",
-    lead: "A custom AI assistant trained on your business — it answers questions instantly, qualifies every lead and books calls into your calendar while you work.",
+    h1: "A chat assistant that answers and books, day and night",
+    lead: "It knows your business. It answers questions on your website and WhatsApp, and puts bookings in your calendar.",
     card: { title: "AI Chatbots for Small Business", blurb: "AI assistants for your website and WhatsApp that answer, qualify and book leads 24/7." },
     crumbs: [["Services", "/services/"]],
     related: ["/services/automation", "/blog/ai-chatbot-cost", "/blog/speed-to-lead", "/blog/small-business-website-checklist"],
@@ -293,13 +399,14 @@ module.exports = [
   // Primary: "business process automation" · Secondary: "workflow automation for small business", "lead follow-up automation", "CRM automation"
   {
     path: "/services/automation",
+    cover: "automation",
     type: "service",
     serviceName: "Business workflow automation",
     title: "Business Automation: Workflows That Run Themselves | WebersLink",
     description: "Business and workflow automation: connect your website, email, CRM, calendar and spreadsheets so follow-ups, data entry and reports happen on their own. Built and looked after by one in-house team.",
     kicker: "Automation",
-    h1: "Automation that <em>runs your repetitive work.</em>",
-    lead: "We connect your website, email, CRM, calendar, spreadsheets and accounting so data moves, follow-ups go out and reports arrive without anyone doing it by hand.",
+    h1: "The boring jobs, done on their own",
+    lead: "We connect your email, calendar, spreadsheets and other tools, so the work moves along without anyone copying and pasting.",
     card: { title: "Automation", blurb: "Workflows that move data, send follow-ups and build reports without anyone doing it by hand." },
     crumbs: [["Services", "/services/"]],
     related: ["/services/ai-automation", "/blog/business-automation-examples", "/blog/zapier-vs-custom-automation", "/blog/speed-to-lead"],
@@ -343,14 +450,15 @@ module.exports = [
   // Primary: "small business SEO services" · Secondary: "SEO for small businesses", "local SEO services"
   {
     path: "/services/seo",
+    cover: "web",
     type: "service",
     serviceName: "SEO for small businesses",
     offerFrom: "990",
     title: "SEO Services for Small Businesses | WebersLink",
     description: "SEO for small and growing businesses in the US, UK and Europe: technical SEO, local SEO, Google Business Profile, content and links that bring in enquiries.",
     kicker: "SEO & marketing",
-    h1: "SEO for businesses that want <em>calls, not just clicks.</em>",
-    lead: "Technical SEO, local SEO and helpful content that put you in front of people already searching for what you do — and a website that turns them into enquiries.",
+    h1: "Be found by people who are looking for you",
+    lead: "We help you show up on Google, and make sure visitors know what to do when they land on your website.",
     card: { title: "SEO for Small Businesses", blurb: "Technical, local and content SEO focused on enquiries — not vanity traffic." },
     crumbs: [["Services", "/services/"]],
     related: ["/services/web-design", "/blog/small-business-website-checklist", "/blog/website-not-generating-leads"],
@@ -387,13 +495,14 @@ module.exports = [
   // Primary: "WooCommerce development" · Secondary: "WooCommerce store design", "ecommerce website for small business"
   {
     path: "/services/ecommerce",
+    cover: "web",
     type: "service",
     serviceName: "WooCommerce development",
     title: "WooCommerce Development & Store Design | WebersLink",
     description: "WooCommerce store design and development for small brands: product variations, payments, WhatsApp ordering, fast checkout and SEO. See our live store work.",
     kicker: "E-commerce",
-    h1: "WooCommerce development for stores that <em>need to sell, not just look good.</em>",
-    lead: "Fast, easy-to-manage WooCommerce stores with clean product pages, smooth checkout and the integrations small brands actually need.",
+    h1: "An online store that is easy to buy from",
+    lead: "Clear product pages, a quick checkout, and simple tools for your team to run it. Built with WooCommerce.",
     card: { title: "WooCommerce & E-commerce", blurb: "WooCommerce stores with fast checkout, product variations and WhatsApp ordering." },
     crumbs: [["Services", "/services/"]],
     related: ["/services/web-design", "/services/ai-chatbots", "/blog/wordpress-vs-custom-website", "/services/seo"],
@@ -430,13 +539,14 @@ module.exports = [
   // Primary: "AI voice agent for small business" · Secondary: "AI receptionist", "AI phone answering service", "AI call answering"
   {
     path: "/services/ai-voice-agents",
+    cover: "ai",
     type: "service",
     serviceName: "AI voice and chat agents for business",
     title: "AI Voice Agents & AI Receptionist for Business | WebersLink",
     description: "An AI receptionist that answers your phone calls, website chat and WhatsApp 24/7, answers questions about your services and books appointments into your calendar. For businesses in the US, UK and Europe.",
     kicker: "AI voice & chat agents",
-    h1: "An AI receptionist that <em>answers every call, day or night.</em>",
-    lead: "Our AI agents pick up your phone, website chat and WhatsApp in a natural voice, answer questions about your services and book the appointment. When a person is needed, they hand over to you.",
+    h1: "An AI receptionist that picks up every call",
+    lead: "It speaks in a natural voice, answers questions and books people in. When someone needs a person, it passes the call to you.",
     card: { title: "AI Voice & Chat Agents", blurb: "An AI receptionist for your phone, website chat and WhatsApp that answers and books 24/7." },
     crumbs: [["Services", "/services/"]],
     related: ["/services/ai-chatbots", "/services/automation", "/blog/speed-to-lead", "/blog/ai-chatbot-cost"],
@@ -492,13 +602,14 @@ module.exports = [
   // Primary: "forward deployed engineer" · Secondary: "forward deployed engineering services", "embedded engineers", "dedicated engineering team"
   {
     path: "/services/forward-deployed-engineers",
+    cover: "all",
     type: "service",
     serviceName: "Forward deployed engineers",
     title: "Forward Deployed Engineers: Engineers Embedded in Your Business | WebersLink",
     description: "Forward deployed engineers (FDE) from WebersLink work inside your business to build and run software, web, apps, AI and automation. One dedicated team, month-to-month, for businesses in the US, UK and Europe.",
     kicker: "Forward deployed engineers",
-    h1: "Engineers who work <em>inside your business.</em>",
-    lead: "A forward deployed engineer (FDE) learns your processes, builds what you need around them and keeps it running: software, web, apps, AI and automation from one embedded team, month-to-month.",
+    h1: "Our engineers, inside your team",
+    lead: "They learn how you work, build what you need and keep it running. In tech this is called a forward deployed engineer. You pay month to month.",
     card: { title: "Forward Deployed Engineers", blurb: "Engineers embedded in your business to build and run your software, web, AI and automation. Month-to-month." },
     crumbs: [["Services", "/services/"]],
     related: ["/services/ai-automation", "/services/automation", "/services/software-development", "/blog/developer-vs-agency-vs-dedicated-team"],
