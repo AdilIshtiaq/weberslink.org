@@ -32,6 +32,7 @@ const MIME_TYPES = {
   ".gif": "image/gif",
   ".ico": "image/x-icon",
   ".webp": "image/webp",
+  ".woff2": "font/woff2",
   ".webmanifest": "application/manifest+json",
   ".zip": "application/zip",
 };
@@ -66,7 +67,7 @@ function saveBrief(lead) {
       outreachStore.updateLead(lead.email, {
         status: "replied",
         reply_label: "interested",
-        reply_summary: `Filled the project form: ${lead.service || "service not chosen"}${lead.budget ? ", budget " + lead.budget : ""}.`,
+        reply_summary: `Filled the project form: ${lead.service || "service not chosen"}${lead.package ? ", " + lead.package : ""}${lead.budget ? ", budget " + lead.budget : ""}.`,
         reply_text: lead.message,
         reply_subject: "Project brief (form)",
       });
@@ -190,8 +191,18 @@ function handleLead(req, res) {
 // ---------- Static files ----------
 function cacheHeader(ext, urlPath) {
   if (ext === ".html" || urlPath.startsWith("/admin/")) return "no-cache"; // dashboard script must never be stale after an update
-  if (urlPath.startsWith("/vendor/") || urlPath.startsWith("/images/")) return "public, max-age=2592000";
+  if (urlPath.startsWith("/vendor/") || urlPath.startsWith("/images/") || urlPath.startsWith("/assets/fonts/")) return "public, max-age=2592000";
   return "public, max-age=86400";
+}
+
+// Compressed copies are kept in memory, so each file is compressed once and not on every visit.
+const packedFiles = new Map();
+function packed(file, data, enc) {
+  const key = enc + file, hit = packedFiles.get(key);
+  if (hit && hit.src.equals(data)) return hit.out;
+  const out = enc === "br" ? zlib.brotliCompressSync(data, { params: { [zlib.constants.BROTLI_PARAM_QUALITY]: 9 } }) : zlib.gzipSync(data, { level: 9 });
+  packedFiles.set(key, { src: data, out });
+  return out;
 }
 
 function serveStatic(req, res) {
@@ -233,11 +244,12 @@ function serveStatic(req, res) {
         headers["X-Robots-Tag"] = "noindex, nofollow";
         headers["Cache-Control"] = "no-store";
       }
-      if (COMPRESSIBLE.has(ext) && /\bgzip\b/.test(req.headers["accept-encoding"] || "")) {
-        headers["Content-Encoding"] = "gzip";
+      const accept = req.headers["accept-encoding"] || "", enc = /\bbr\b/.test(accept) ? "br" : /\bgzip\b/.test(accept) ? "gzip" : "";
+      if (COMPRESSIBLE.has(ext) && enc) {
+        headers["Content-Encoding"] = enc;
         headers["Vary"] = "Accept-Encoding";
         res.writeHead(200, headers);
-        return res.end(zlib.gzipSync(data));
+        return res.end(packed(filePath, data, enc));
       }
       res.writeHead(200, headers);
       res.end(data);
@@ -266,7 +278,10 @@ const LEGACY_REDIRECTS = {
   "/offers/ai-team-rollout": "/services/forward-deployed-engineers",
   "/offers/local-growth-engine": "/services/seo",
   "/industries": "/services/web-design",
-  "/industries/home-builders": "/industries/contractors",
+  "/industries/home-builders": "/services/web-design",
+  "/industries/contractors": "/services/web-design",
+  "/industries/manufacturers": "/services/web-design",
+  "/blog/contractor-website-checklist": "/blog/small-business-website-checklist",
   "/industries/professional-services": "/services/web-design",
 };
 function seoRedirect(req, res) {

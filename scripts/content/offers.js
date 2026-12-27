@@ -9,7 +9,7 @@ module.exports = [
     title: "Free AI Shopping Assistant Pilot for WooCommerce | WebersLink",
     description: "Free 14-day pilot for WooCommerce stores: an AI shopping assistant that answers shoppers 24/7, automatic abandoned-cart follow-up, and mobile speed fixes. Set up in 48 hours.",
     kicker: "For WooCommerce stores",
-    h1: "Turn more browsers into buyers. <em>Free for 14 days.</em>",
+    h1: "Turn more browsers into buyers. Free for 14 days.",
     lead: "An AI shopping assistant trained on your products, automatic abandoned-cart follow-up and mobile speed fixes — set up for you in 48 hours. Keep it only if it's clearly bringing in sales.",
     card: { title: "WooCommerce Sales Recovery Pilot", blurb: "AI shopping assistant + cart recovery for WooCommerce — free 14-day pilot." },
     crumbs: [["Services", "/services/"]],

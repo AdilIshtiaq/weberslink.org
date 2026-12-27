@@ -5,7 +5,7 @@ module.exports = {
   title: "About WebersLink: An In-house Tech Team | UK, USA & Lahore",
   description: "WebersLink is an in-house tech team building software, websites, apps, AI automation and workflow automation for businesses in the United Kingdom, the United States and beyond, with engineering in Lahore, Pakistan.",
   kicker: "About us",
-  h1: "One team that builds <em>and stays.</em>",
+  h1: "One team that builds and stays",
   lead: "WebersLink is an in-house tech team for growing businesses. We design, build and look after the software, websites, apps, AI agents and automation our clients run on, working with businesses in the United Kingdom and the United States from our engineering base in Lahore, Pakistan.",
   card: { title: "About WebersLink" },
   heroCta: `<div class="hero-cta"><a href="/#book" class="btn btn-light" data-track="Book CTA" data-loc="about-hero">Book a free call →</a><a href="/work/" class="btn btn-ghost">See our work</a></div>`,
@@ -16,21 +16,23 @@ module.exports = {
 <p><strong>Owner:</strong> Adil Ishtiaq</p>
 
 <h2>What we do</h2>
-<p>We focus on six things, and we explain each of them in plain words:</p>
+<p>Every digital service a business needs, explained in plain words:</p>
 <ul>
   <li><a href="/services/software-development"><strong>Software development</strong></a>: custom software, internal tools, customer portals and SaaS products, with AI built in.</li>
   <li><a href="/services/web-design"><strong>Web development</strong></a>: fast websites, online stores and web apps built to turn visitors into enquiries.</li>
   <li><a href="/services/app-development"><strong>App development</strong></a>: iOS and Android apps for customers and staff.</li>
   <li><a href="/services/ai-automation"><strong>AI automation</strong></a>: AI chat and voice agents and knowledge assistants that answer, book and follow up, with a person stepping in when it matters.</li>
   <li><a href="/services/automation"><strong>Automation</strong></a>: software that does repetitive work for you, such as reading emails and forms, updating your CRM, sending follow-ups and building reports.</li>
+  <li><strong><a href="/services/saas-development">SaaS products</a></strong>: software you sell to your own customers, from first idea to launch.</li>
+  <li><strong><a href="/services/graphic-design">Graphic design</a></strong>: logo and brand, social posts, ads, print and slides.</li>
   <li><a href="/services/forward-deployed-engineers"><strong>Forward deployed engineers</strong></a>: engineers embedded in your business to build and run all of the above, month to month, without recruiting.</li>
 </ul>
 
 <h2>Where we work</h2>
 <div class="about-locs">
-  <div class="about-loc"><span class="about-flag" aria-hidden="true">🇬🇧</span><h3>United Kingdom</h3><p>We work with businesses across the UK, with calls scheduled in UK hours and GDPR-ready builds as standard.</p></div>
-  <div class="about-loc"><span class="about-flag" aria-hidden="true">🇺🇸</span><h3>United States</h3><p>We work with businesses across the US, with calls arranged for Eastern, Central, Mountain and Pacific time.</p></div>
-  <div class="about-loc"><span class="about-flag" aria-hidden="true">🇵🇰</span><h3>Lahore, Pakistan</h3><p>Our engineering team's home base. Being several hours ahead means work often moves forward while our UK and US clients sleep.</p></div>
+  <div class="about-loc"><h3>United Kingdom</h3><p>We work with businesses across the UK, with calls scheduled in UK hours and GDPR-ready builds as standard.</p></div>
+  <div class="about-loc"><h3>United States</h3><p>We work with businesses across the US, with calls arranged for Eastern, Central, Mountain and Pacific time.</p></div>
+  <div class="about-loc"><h3>Lahore, Pakistan</h3><p>Our engineering team's home base. Being several hours ahead means work often moves forward while our UK and US clients sleep.</p></div>
 </div>
 <p>All of our work is done remotely. Progress lives on a shared board you can check at any time, we reply to messages within 24 hours, and we hold calls at times that suit you.</p>
 
@@ -42,7 +44,7 @@ module.exports = {
   <li><a href="/work/ai-assistant"><strong>WebersLink AI Assistant</strong></a>: the AI chat agent on this website, trained on our services and prices.</li>
   <li><a href="/plugins/"><strong>Free WordPress plugins</strong></a>: forms, SEO, security, email delivery, popups, cookie consent, image optimisation and redirects, free to download.</li>
 </ul>
-<p>Alongside our own products, we have shipped more than 50 websites for builders, home-service companies, retailers, manufacturers and agencies.</p>
+<p>Alongside our own products, we have shipped more than 50 websites for companies in many different industries.</p>
 
 <h2>How we work</h2>
 <ul>

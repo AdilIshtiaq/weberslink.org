@@ -22,6 +22,7 @@ const ai = require("./ai");
 const finder = require("./finder");
 const unsub = require("./unsub");
 const warmup = require("./warmup");
+const starters = require("./starters");
 const verify = require("./verify");
 const { Mailbox } = require("./mail");
 
@@ -194,6 +195,10 @@ async function route(req, res, url, method) {
       eng.loadState(cfg); // waiting leads move into their new campaigns straight away
       return send(res, 200, { ok: true, campaigns: cfg.campaigns });
     } catch (e) { return send(res, 400, { ok: false, error: e.message }); }
+  }
+  if (p === "/campaigns/starter" && method === "POST") {
+    if (eng.run.running) return send(res, 409, { ok: false, error: "A run is in progress. Press Stop, then try again." });
+    try { return send(res, 200, { ok: true, ...starters.create(String((await readJson(req)).key || "")) }); } catch (e) { return send(res, 400, { ok: false, error: e.message }); }
   }
   if (p === "/campaigns/preview" && method === "POST") {
     const body = await readJson(req);

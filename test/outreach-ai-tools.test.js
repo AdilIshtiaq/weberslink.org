@@ -67,9 +67,9 @@ test("waiting counts only leads that can actually be emailed, and campaigns warn
   assert.strictEqual(st.waitingBlocked, 2);
   const text = st.insights.map((i) => i.text).join("\n");
   assert.match(text, /"Bakers" targets CA, which Settings does not allow/);
-  assert.match(text, /"Dentists" would send your default emails, which are written for roofing/);
+  assert.match(text, /"Dentists" sends your general emails/);
   fs.mkdirSync(tpl.campaignDir(2), { recursive: true }); fs.writeFileSync(path.join(tpl.campaignDir(2), "email1.txt"), "Subject: x y z\n\nHi there, a note with enough words to be fine here.\n");
-  assert.doesNotMatch(eng.status(cfg, new Date()).insights.map((i) => i.text).join("\n"), /"Dentists" would send your default/);
+  assert.doesNotMatch(eng.status(cfg, new Date()).insights.map((i) => i.text).join("\n"), /"Dentists" sends your general/);
   assert.strictEqual(eng.status(cfg, new Date()).campaigns.find((c) => c.id === 2).ownEmails, true);
   const pv = eng.campaignPreview({ countries: "CA" }, cfg, 1);
   assert.strictEqual(typeof pv.blocked, "number");

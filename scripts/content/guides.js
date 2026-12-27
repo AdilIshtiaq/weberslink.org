@@ -137,12 +137,12 @@ module.exports = [
     faqs: [
       ["Are free AI chatbots good enough?", "Free tiers are fine for testing, but they usually limit conversations, branding and integrations. Most businesses that rely on a chatbot for leads end up on a paid plan."],
       ["What costs do chatbot vendors not put on the pricing page?", "Per-conversation or per-message overage fees, charges for extra channels such as WhatsApp, fees for CRM and calendar integrations, and the time you spend keeping its answers up to date. Ask for a worst-case month, not just the headline plan."],
-      ["Is a chatbot or an AI voice agent better for my business?", "A chatbot suits businesses whose enquiries arrive through the website or WhatsApp. A voice agent suits businesses that miss phone calls, such as trades and clinics. Many use both."],
+      ["Is a chatbot or an AI voice agent better for my business?", "A chatbot suits businesses whose enquiries arrive through the website or WhatsApp. A voice agent suits businesses that miss phone calls. Many use both."],
       ["Can an AI chatbot replace a receptionist?", "It can handle routine questions and bookings around the clock, freeing your team for complex conversations. Most businesses use it alongside people, not instead of them."],
     ],
   },
 
-  // Primary: "speed to lead" · Secondary: "lead response time", "how fast should you respond to leads", "contractor lead response time"
+  // Primary: "speed to lead" · Secondary: "lead response time", "how fast should you respond to leads"
   {
     path: "/blog/speed-to-lead",
     type: "guide",
@@ -156,12 +156,12 @@ module.exports = [
     lead: "The first business to respond usually wins the job. Here's what the research says about lead response time — and how to reply to every enquiry within minutes, even when you're busy.",
     card: { title: "Speed to Lead: Why 5 Minutes Matters", blurb: "Why the first business to respond wins — and how to reply in minutes." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/ai-chatbots", "/services/automation", "/industries/contractors", "/blog/ai-chatbot-cost", "/blog/ai-receptionist-vs-answering-service"],
+    related: ["/services/ai-chatbots", "/services/automation", "/blog/small-business-website-checklist", "/blog/ai-chatbot-cost", "/blog/ai-receptionist-vs-answering-service"],
     body: `
 <p><strong>Speed to lead</strong> is the time between a prospect enquiring — a form, a call, a chat — and your business responding. It's one of the most overlooked drivers of revenue for small businesses.</p>
 
 <h2>What the research says</h2>
-<p>A widely cited lead response study (originally by InsideSales.com with MIT) found that contacting a lead within 5 minutes made a business dramatically more likely to reach them than waiting 30 minutes. More recent home-services research points the same way: the first contractor to respond wins a large share of jobs, yet most businesses take far longer than an hour to reply. See, for example, <a href="https://www.getnextphone.com/blog/speed-to-lead" target="_blank" rel="noopener">this summary of speed-to-lead statistics</a>.</p>
+<p>A widely cited lead response study (originally by InsideSales.com with MIT) found that contacting a lead within 5 minutes made a business dramatically more likely to reach them than waiting 30 minutes. Later research points the same way: the first business to respond wins a large share of the work, yet most businesses take far longer than an hour to reply. See, for example, <a href="https://www.getnextphone.com/blog/speed-to-lead" target="_blank" rel="noopener">this summary of speed-to-lead statistics</a>.</p>
 <p>The exact numbers vary by study and industry, but the pattern is consistent: <strong>the faster you respond, the more leads you convert</strong> — and most competitors are slow.</p>
 
 <h2>Why small businesses respond slowly</h2>
@@ -189,7 +189,7 @@ module.exports = [
   <li>Read the auto-reply as a customer would: does it answer anything, or offer a next step?</li>
   <li>Fix the slowest channel first, usually with an instant reply and a booking link.</li>
 </ol>
-<p>Missed phone calls are the biggest leak for many trades and clinics. See how an <a href="/blog/ai-receptionist-vs-answering-service">AI receptionist compares with an answering service</a>.</p>
+<p>For many businesses, missed phone calls are the biggest leak. See how an <a href="/blog/ai-receptionist-vs-answering-service">AI receptionist compares with an answering service</a>.</p>
 
 <div class="callout"><i>⏱️</i><div><strong>Quick test:</strong> fill in your own website's contact form right now. How long until you get a reply — and what does it say?</div></div>
 
@@ -199,7 +199,7 @@ module.exports = [
     faqs: [
       ["What is a good lead response time?", "Aim for under 5 minutes during business hours and an instant automated reply outside them. Many top performers respond in under a minute using automation or AI."],
       ["How do I measure my speed to lead?", "Note the time each enquiry arrives and the time of the first real reply, then average it weekly by channel. A shared inbox or CRM with timestamps makes this easy."],
-      ["Does speed to lead matter for B2B as well as home services?", "Yes. The research was originally done on B2B web leads, and the same principle applies to any business where prospects contact several providers."],
+      ["Does speed to lead matter for B2B as well as local businesses?", "Yes. The research was originally done on B2B web leads, and the same principle applies to any business where prospects contact several providers."],
     ],
   },
 
@@ -272,72 +272,72 @@ module.exports = [
     ],
   },
 
-  // Primary: "contractor website checklist" · Secondary: "what to include on a contractor website", "contractor website must haves"
+  // Primary: "small business website checklist" · Secondary: "what to include on a business website", "business website must haves"
   {
-    path: "/blog/contractor-website-checklist",
+    path: "/blog/small-business-website-checklist",
     type: "guide",
     date: DATE,
-    updated: "2026-12-19",
-    readMins: 7,
-    title: "Contractor Website Checklist: 15 Must-Haves | WebersLink",
-    description: "A practical contractor website checklist: 15 things every roofing, remodeling, plumbing and HVAC website needs to rank locally and turn visitors into booked estimates.",
-    kicker: "Guide · Contractors",
-    h1: "Contractor website checklist: 15 must-haves that win more jobs",
-    lead: "Use this checklist to audit your roofing, remodeling, plumbing, HVAC or handyman website — and find the gaps that are sending homeowners to your competitors.",
-    card: { title: "Contractor Website Checklist: 15 Must-Haves", blurb: "Audit your contractor website against what homeowners look for." },
+    updated: "2026-12-26",
+    readMins: 6,
+    title: "Small Business Website Checklist: 15 Must-Haves | WebersLink",
+    description: "A practical website checklist for any business: 15 things your site needs to be found, earn trust and turn visitors into enquiries, plus quick wins for this week.",
+    kicker: "Guide · Websites",
+    h1: "Small business website checklist: 15 must-haves that win more customers",
+    lead: "Use this checklist to audit your own website, whatever your industry, and find the gaps that are sending customers to someone else.",
+    card: { title: "Small Business Website Checklist: 15 Must-Haves", blurb: "Audit your website against what customers look for." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/industries/contractors", "/blog/speed-to-lead", "/blog/ai-receptionist-vs-answering-service", "/services/seo", "/services/ai-chatbots"],
+    related: ["/services/web-design", "/blog/website-not-generating-leads", "/blog/speed-to-lead", "/blog/small-business-website-cost", "/services/seo"],
     body: `
-<p>Homeowners usually open several contractor websites and call the one that looks most trustworthy and easiest to contact. Run through this checklist and tick off what your site already does.</p>
+<p>Customers usually open several websites and contact the business that looks most trustworthy and easiest to reach. Run through this checklist and tick off what your site already does.</p>
 
-<h2>Above the fold (the first screen)</h2>
+<h2>The first screen</h2>
 <ol>
-  <li><strong>A clear headline</strong> saying what you do and where: "Roof replacement &amp; repair in Austin, TX".</li>
-  <li><strong>A visible phone number</strong> that's tap-to-call on mobile.</li>
-  <li><strong>One main call to action</strong> — "Get a free estimate" — repeated down the page.</li>
-  <li><strong>Instant trust signals</strong>: star rating, years in business, licensed &amp; insured badge.</li>
+  <li><strong>A clear headline</strong> saying what you do and who it's for. A stranger should understand it in five seconds.</li>
+  <li><strong>A visible way to reach you</strong>: a phone number that's tap-to-call on mobile, a chat or a contact button.</li>
+  <li><strong>One main call to action</strong>, such as "Get a quote", "Book a call" or "Shop now", repeated down the page.</li>
+  <li><strong>Instant trust signals</strong>: a star rating, years in business, or names of clients who agreed to be shown.</li>
 </ol>
 
 <h2>Trust and proof</h2>
 <ol start="5">
-  <li><strong>Real project photos</strong> and before/after galleries — not stock images.</li>
-  <li><strong>Reviews</strong> from Google, with names and locations where possible.</li>
-  <li><strong>Licences, insurance, warranties and certifications</strong> (e.g. manufacturer certifications for roofers).</li>
-  <li><strong>An about page with real people</strong> — homeowners want to know who's coming to their house.</li>
+  <li><strong>Real photos</strong> of your work, products or team, not stock images.</li>
+  <li><strong>Reviews</strong> with names where possible, linked to the place they were left.</li>
+  <li><strong>Credentials that matter in your field</strong>: licences, certifications, memberships, guarantees.</li>
+  <li><strong>An about page with real people</strong>, so customers know who they'll be dealing with.</li>
 </ol>
 
-<h2>Local SEO</h2>
+<h2>Being found</h2>
 <ol start="9">
-  <li><strong>A separate page for each service</strong> — repairs, replacements, gutters, inspections.</li>
-  <li><strong>Service-area pages</strong> for the main towns you cover, each with genuinely local content.</li>
-  <li><strong>A fully optimised Google Business Profile</strong> linked to your site, with matching name, address and phone.</li>
-  <li><strong>Fast loading on mobile</strong> — test with Google PageSpeed Insights.</li>
+  <li><strong>A separate page for each main service or product group</strong>, written in the words customers search with.</li>
+  <li><strong>Location pages</strong> if you serve particular areas, each with genuinely local content.</li>
+  <li><strong>A complete Google Business Profile</strong> if customers visit you or you visit them, with matching name, address and phone.</li>
+  <li><strong>Fast loading on mobile</strong>. Test yours with Google PageSpeed Insights.</li>
 </ol>
 
-<h2>Lead capture</h2>
+<h2>Turning visitors into enquiries</h2>
 <ol start="13">
-  <li><strong>A short quote form</strong> (name, phone, address, job type, photos) that takes under a minute.</li>
-  <li><strong>Instant response</strong> — an automated reply or AI assistant that answers in seconds (see <a href="/blog/speed-to-lead">speed to lead</a>).</li>
-  <li><strong>Financing information</strong> for larger jobs, if you offer it.</li>
+  <li><strong>A short form</strong> that asks only for what you need to reply, and takes under a minute.</li>
+  <li><strong>A fast response</strong>: an automatic reply or an assistant that answers in seconds (see <a href="/blog/speed-to-lead">speed to lead</a>).</li>
+  <li><strong>Clear prices, or how pricing works</strong>, so people know whether to get in touch.</li>
 </ol>
 
 <h2>Quick wins you can do this week</h2>
 <ul>
-  <li>Make the phone number tap-to-call and visible without scrolling.</li>
-  <li>Add five real project photos with a one-line caption saying the job type and town.</li>
-  <li>Ask your last five happy customers for a Google review and link to it from your homepage.</li>
-  <li>Shorten the quote form to the essentials and test it on your own phone.</li>
-  <li>Make sure your business name, address and phone number match your Google Business Profile exactly.</li>
+  <li>Ask someone outside your business to read your homepage and tell you what you do.</li>
+  <li>Make your contact button visible without scrolling, on a phone.</li>
+  <li>Replace one stock image with a real photo.</li>
+  <li>Ask your last five happy customers for a review, and link to it from your homepage.</li>
+  <li>Shorten your form to the essentials and test it on your own phone.</li>
 </ul>
-<p>Most calls come when the contractor is on a job. If you are missing them, see how an <a href="/blog/ai-receptionist-vs-answering-service">AI receptionist compares with an answering service</a>.</p>
+<p>If enquiries arrive when nobody can answer, see how an <a href="/blog/ai-receptionist-vs-answering-service">AI receptionist compares with an answering service</a>.</p>
 
-<div class="callout"><i>✅</i><div><strong>Scored under 10?</strong> Your website is probably losing jobs. Get a <a href="/#audit">free website audit</a> and we'll show you exactly what to fix first.</div></div>
+<div class="callout"><i>✅</i><div><strong>Scored under 10?</strong> Your website is probably losing customers. Get a <a href="/#audit">free website audit</a> and we'll show you what to fix first.</div></div>
 `,
     faqs: [
-      ["What pages should a contractor website have?", "At minimum: home, one page per main service, service-area pages, project gallery, reviews, about, and a contact/estimate page."],
-      ["How many photos should a contractor website have?", "Enough to show the range of your work: aim for several real photos per main service, ideally before-and-after pairs, each with a short caption naming the job type and town. A few genuine photos beat dozens of stock images."],
-      ["How do I get my contractor website to show up in local searches?", "Give each main service its own page, add service-area pages with genuinely local content, keep your Google Business Profile complete and consistent with your site, collect reviews, and make sure the site loads quickly on mobile."],
-      ["Do contractors need a website if they have Google Business Profile?", "Yes. Your profile gets you found, but your website is where homeowners compare you and decide. It also strengthens your Map Pack rankings."],
+      ["What pages should a small business website have?", "At minimum: home, one page per main service or product group, about, reviews or examples of your work, and contact. Add location pages if you serve particular areas."],
+      ["How many photos should a business website have?", "Enough to show what you really do. A few genuine photos of your work, products or team beat dozens of stock images."],
+      ["How do I get my website to show up in local searches?", "Give each main service its own page, add location pages with genuinely local content, keep your Google Business Profile complete and consistent with your site, collect reviews, and make sure the site loads quickly on mobile."],
+      ["Do I need a website if I have a Google Business Profile?", "Yes. Your profile helps people find you, but your website is where they compare you with others and decide. You also own it, which you don't with a profile."],
     ],
   },
 
@@ -355,7 +355,7 @@ module.exports = [
     lead: "Visitors are arriving but the enquiries aren't. These are the nine problems we find most often when we audit small business websites — and how to fix each one.",
     card: { title: "Why Is My Website Not Getting Leads?", blurb: "9 common reasons websites don't convert — and how to fix them." },
     crumbs: [["Guides", "/blog/"]],
-    related: ["/services/web-design", "/blog/speed-to-lead", "/blog/small-business-website-cost", "/blog/contractor-website-checklist"],
+    related: ["/services/web-design", "/blog/speed-to-lead", "/blog/small-business-website-cost", "/blog/small-business-website-checklist"],
     body: `
 <h2>1. Visitors can't tell what you do in 5 seconds</h2>
 <p>If your headline is "Welcome to our website" or a vague slogan, people leave. Say who you help, what you do and where: "Bookkeeping for restaurants in London".</p>
@@ -376,7 +376,7 @@ module.exports = [
 <p>You don't need a full price list, but "projects typically start from $X" filters out bad-fit leads and gives good ones the confidence to contact you.</p>
 
 <h2>7. You're attracting the wrong traffic</h2>
-<p>Ranking for broad informational terms brings visitors who aren't ready to buy. Make sure your key pages target searches with buying intent — e.g. "kitchen remodeler near me" rather than "kitchen ideas".</p>
+<p>Ranking for broad informational terms brings visitors who aren't ready to buy. Make sure your key pages target searches with buying intent — e.g. "accounting software for small business" rather than "what is accounting".</p>
 
 <h2>8. Enquiries arrive but nobody replies fast</h2>
 <p>Sometimes the leads are there — they just go cold. Responding within minutes rather than hours makes a big difference (see <a href="/blog/speed-to-lead">speed to lead</a>). An <a href="/services/ai-chatbots">AI assistant</a> or <a href="/services/automation">automated follow-up</a> fixes this.</p>

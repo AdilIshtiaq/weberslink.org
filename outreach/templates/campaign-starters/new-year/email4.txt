@@ -1,0 +1,11 @@
+Subject: {store} in January
+
+{greeting}
+
+I have written a few times, so I am guessing this is not a priority at {store} right now. That is fine, and this is my last email about it.
+
+Every service is free until 5 January. If there is something you have been meaning to build or fix, you can still send it here: {form_link}&offer=new-year
+
+If someone else at {store} looks after this, just point me to them.
+
+{sender_first_name}

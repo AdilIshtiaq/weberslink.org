@@ -1,11 +1,11 @@
-Subject: {store} calls
+Subject: one question for {store}
 
 {greeting}
 
-Just floating this back up in case it got buried.
+Most owners already know the answer to my last question. It is the task that gets done late, twice, or only when someone remembers.
 
-The easiest next step: tell me a bit about {store} and what you'd want it to say on a call, and I'll put together a short demo for you. It takes about a minute: {form_link}
+If {store} has one of those, describe it in a few lines and we will tell you what it would take to fix: {form_link}
 
-No pressure, and no call needed first. If you like what you hear, we can grab 15 minutes after.
+No call needed first.
 
 {sender_first_name}

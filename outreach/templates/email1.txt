@@ -1,11 +1,11 @@
-Subject: quick question about {store}
+Subject: one question for {store}
 
 {greeting}
 
-{custom_line_para}Quick question: if a customer called {store} after hours tonight, or sent a message, would anyone reply?
+{custom_line_para}What is the one thing at {store} that takes far more time than it should?
 
-I'm {sender_first_name} at {company}. We set up an AI receptionist that answers calls and messages, books the appointment and sends you the details.
+I'm {sender_first_name} at {company}. We are an in-house tech team for growing businesses: you bring the problem, and we design, build and look after the fix.
 
-Happy to make a short demo for {store}. Tell me a bit about the business here and I'll send it over: {form_link}
+Tell us about yours and we will reply within 24 hours with how we would solve it: {form_link}
 
 {sender_first_name}

@@ -6,17 +6,17 @@ module.exports = [
   {
     slug: "senjoey-collective",
     name: "Senjoey Collective",
-    type: "Client website · Handyman services",
+    type: "Client website",
     services: ["web"],
-    blurb: "A website for a North Billerica, Massachusetts handyman company, built to turn visitors into quote requests: the services, a call-or-text number and a free-quote form are all on the first screen.",
+    blurb: "A website for a Massachusetts company, built to turn visitors into quote requests: the services, a call-or-text number and a free-quote form are all on the first screen.",
     img: "/images/senjoey-collective.webp",
-    imgAlt: "Senjoey Collective handyman website with a Get a Quote form on the first screen",
+    imgAlt: "Senjoey Collective website with a Get a Quote form on the first screen",
     stack: ["WordPress", "Free-quote form", "Service-area towns", "Customer reviews"],
     stackLabel: "On the site",
     live: "https://senjoeycollectivellc.com/",
     detail: {
       title: "Senjoey Collective: Handyman Website Case Study | WebersLink",
-      h1: "Senjoey Collective: <em>a handyman website that asks for the quote.</em>",
+      h1: "Senjoey Collective: a handyman website that asks for the quote",
       lead: "A website for a handyman company in North Billerica, Massachusetts, serving Greater Boston. Its job is simple: show what the company does, show it can be trusted, and make asking for a price the easiest thing on the page.",
       gallery: [
         ["/images/senjoey-collective-live.webp", "The live site's first screen: the company's call-or-text number, its services and a free-quote form (screenshot of the live site)", 1200, 750],
@@ -39,17 +39,17 @@ module.exports = [
   {
     slug: "baladez-construction",
     name: "Baladez Construction",
-    type: "Client website · Custom home builder",
+    type: "Client website",
     services: ["web"],
-    blurb: "A photo-led website for a boutique design-build firm in Fort Bend and Houston, Texas: custom homes and remodels, a project gallery, a 3D home tour and a Schedule Consultation button.",
+    blurb: "A photo-led website for a Texas company: clear services, a project gallery, an embedded 3D tour and a Schedule Consultation button.",
     img: "/images/baladez-construction.webp",
-    imgAlt: "Baladez Construction custom homes website",
+    imgAlt: "Baladez Construction website",
     stack: ["WordPress", "Project gallery", "Matterport 3D tour", "Consultation booking"],
     stackLabel: "On the site",
     live: "https://bcidesignbuild.com/",
     detail: {
       title: "Baladez Construction: Custom Home Builder Website Case Study | WebersLink",
-      h1: "Baladez Construction: <em>a website as carefully built as the homes.</em>",
+      h1: "Baladez Construction: a website as carefully built as the homes",
       lead: "A website for a boutique design-build firm that builds custom homes and luxury remodels in Fort Bend and Houston, Texas. It is built to look like the homes do, and to give a serious buyer one clear next step.",
       gallery: [
         ["/images/baladez-construction-site.webp", "Baladez Construction website on a desktop and a tablet: a full-screen photo, \"Custom Homes. Tailored To The Way You Live.\" and a Schedule Consultation button", 1200, 533],
@@ -71,7 +71,7 @@ module.exports = [
   {
     slug: "sharjah-optical",
     name: "Sharjah Optical",
-    type: "Client online store · Eyewear",
+    type: "Client online store",
     services: ["web"],
     blurb: "A WooCommerce eyewear store with product variations and one-tap WhatsApp ordering, organised into eyeglasses, sunglasses, blue-light glasses, contact lenses and offers.",
     img: "/images/sharjah-optical.webp",
@@ -81,7 +81,7 @@ module.exports = [
     live: "https://sharjahoptical.online/",
     detail: {
       title: "Sharjah Optical: Eyewear Online Store Case Study | WebersLink",
-      h1: "Sharjah Optical: <em>an eyewear store that takes orders on WhatsApp too.</em>",
+      h1: "Sharjah Optical: an eyewear store that takes orders on WhatsApp too",
       lead: "A WooCommerce online store for an eyewear shop. Customers browse by type of eyewear, choose the options for a product and either check out through the cart or send the order on WhatsApp in one tap.",
       gallery: [
         ["/images/sharjah-optical-site.webp", "Sharjah Optical store on a desktop and a laptop: eyewear categories, an Order WhatsApp button, a shopping cart and a Shop Now button", 1200, 533],
@@ -103,17 +103,17 @@ module.exports = [
   {
     slug: "hurmat-industries",
     name: "Hurmat Industries",
-    type: "Client website · Medical equipment manufacturer",
+    type: "Client website",
     services: ["web"],
-    blurb: "A website for a Pakistani medical equipment manufacturer with a legacy since 1935: services, certifications, a product catalogue and inquiry calls to action built to read as credible to hospital buyers.",
+    blurb: "A catalogue-led website for a company with a legacy since 1935: services, certifications, a product catalogue and inquiry calls to action built to earn a buyer's trust.",
     img: "/images/hurmat-industries.webp",
-    imgAlt: "Hurmat Group of Industries medical equipment website",
+    imgAlt: "Hurmat Group of Industries website",
     stack: ["WordPress", "Product catalogue", "Certifications page", "Enquiry form"],
     stackLabel: "On the site",
     live: "https://hurmatindustries.com/",
     detail: {
       title: "Hurmat Industries: Medical Equipment Website Case Study",
-      h1: "Hurmat Industries: <em>a website that carries a legacy since 1935.</em>",
+      h1: "Hurmat Industries: a website that carries a legacy since 1935",
       lead: "A website for Hurmat Group of Industries, a Pakistani manufacturer and supplier of hospital furniture, surgical equipment, ICU systems, autoclaves and operation theatre equipment. It has to look as established as the company is.",
       gallery: [
         ["/images/hurmat-industries-site.webp", "Hurmat Group of Industries website on a desktop and a laptop: \"Engineering Healthcare Excellence Since 1935\" and a product catalogue", 1200, 533],
@@ -142,7 +142,7 @@ module.exports = [
     imgAlt: "Outreach dashboard showing leads, replies, bounces, mailbox warm-up and subject line test results",
     stack: ["Node.js", "IMAP & SMTP", "Gemini AI", "Installable web app"],
     detail: {
-      h1: "Outreach Engine: <em>cold email that runs itself.</em>",
+      h1: "Outreach Engine: cold email that runs itself",
       lead: "A complete outreach platform we designed, built and run in-house. It finds the right moment to email each lead, follows up in the same thread, stops the instant someone replies, and reports everything on one dashboard.",
       gallery: [
         ["/images/project-outreach-dashboard.webp", "Dashboard: leads, replies, bounces, mailbox warm-up, A/B subject test and sequence progress", 1200, 592],
@@ -166,16 +166,15 @@ module.exports = [
     slug: "booking-platform",
     name: "Online Booking Platform",
     type: "SaaS product",
-    services: ["software", "web", "automation", "ai", "fde"],
-    blurb: "A booking system for salons, clinics and trades: customer booking pages, a staff dashboard, reminders, client records, reports, team logins and Stripe deposits.",
-    img: "/images/project-booking-dashboard.webp",
-    imgAlt: "Booking dashboard showing a dental clinic's day with appointments for three dentists",
+    services: ["software", "saas", "web", "automation", "ai", "fde"],
+    blurb: "A booking system for any business that takes appointments: customer booking pages, a staff dashboard, reminders, client records, reports, team logins and Stripe deposits.",
+    img: "/images/project-booking-customer.webp",
+    imgAlt: "Online booking page where a customer chooses a person or anyone available",
     stack: ["Node.js", "Stripe", "Email & calendar feeds", "Embeddable widget"],
     detail: {
-      h1: "Online Booking Platform: <em>appointments, without the phone tag.</em>",
+      h1: "Online Booking Platform: appointments, without the phone tag",
       lead: "A complete booking product for appointment businesses. Customers book a service, a person and a free time day or night; the business runs its day from a dashboard. One scheduling engine powers both the server and the browser, so it never double-books.",
       gallery: [
-        ["/images/project-booking-dashboard.webp", "Staff dashboard: each person's day, booking details, phone bookings, done and no-show tracking (demo data)", 1200, 620],
         ["/images/project-booking-customer.webp", "Customer booking: choose a service, then a person or \"anyone available\", then a free time (demo data)", 1200, 503],
       ],
       challenge: "Small appointment businesses lose bookings to phone tag and after-hours enquiries, and lose money to no-shows. Most booking tools are either too basic or too expensive per staff member. The goal was a fast, simple system any business could sign up for and use the same day.",
@@ -188,7 +187,7 @@ module.exports = [
         "Stripe deposits to cut no-shows, and Free and Pro plans with limits enforced on the server",
         "Self sign-up with email confirmation and a guided setup, so a business is live in minutes",
       ],
-      outcome: "Shipped as a working product with public demos for a salon, a dental clinic and a home-services business, covered by its own automated test suite.",
+      outcome: "Shipped as a working product with public demos for three different kinds of business, covered by its own automated test suite.",
     },
   },
   {
@@ -202,7 +201,7 @@ module.exports = [
     imgTall: true,
     stack: ["Gemini AI", "Streaming replies", "Tool calling", "Node.js"],
     detail: {
-      h1: "WebersLink AI Assistant: <em>answers in seconds, never invents.</em>",
+      h1: "WebersLink AI Assistant: answers in seconds, never invents",
       lead: "The AI chat agent on this website, built the same way we build agents for clients. It knows our services, prices and process, answers in real time, and hands warm leads to our team.",
       gallery: [
         ["/images/ai-assistant-chat.webp", "The real assistant window, shown with an example conversation", 760, 1200],
