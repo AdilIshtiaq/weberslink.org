@@ -2,9 +2,9 @@ Subject: {store} in January
 
 {greeting}
 
-{custom_line_para}If you could fix one thing at {store} this January, what would it be?
+{custom_line_para}What would you like to build or fix at {store} this January?
 
-Tell us, and we will build the fix for free. It can be anything on the digital side, from how customers find you to the work your team still does by hand.
+Tell us, and we will do it for free. Every service we offer is included, from how customers find you to the work your team still does by hand.
 
 That is how we are opening the year at {company}, and it is open until 5 January. It takes about a minute: {form_link}&offer=new-year
 
